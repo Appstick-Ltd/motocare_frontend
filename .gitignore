@@ -31,12 +31,7 @@ yarn-error.log*
 .pnpm-debug.log*
 
 # env files (NEVER commit secrets to git)
-.env
 .env*.local
-.env.development
-.env.production
-.env.test
-.env*
 !.env.example
 
 # vercel
@@ -45,3 +40,4 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+config.bat
