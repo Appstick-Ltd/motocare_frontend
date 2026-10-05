@@ -68,19 +68,26 @@ export default async function UserDetailPage({ params }: { params: Promise<{ id:
   const rawPlanName = rawUser?.plan_name || matchedPlan?.name || userSub?.plan_name || rawUser?.subscription_plan || rawUser?.plan_type || "Free Plan";
   const billingCycle = matchedPlan?.billing_cycle || userSub?.billing_cycle;
 
-  const isPro = Boolean(
-    rawUser?.is_pro ||
+  const planExpirationDate = rawUser?.plan_expiration_date || rawUser?.subscription_expires_at || userSub?.end_date || userSub?.expires_at || null;
+  const isDateExpired = Boolean(planExpirationDate && new Date(planExpirationDate).getTime() < Date.now());
+  const isStatusExpired = rawUser?.subscription_status === "expired" || userSub?.status === "expired";
+  const isExpired = isDateExpired || isStatusExpired;
+
+  const hasPaidPlan = Boolean(
     (rawUser?.plan_type && String(rawUser.plan_type).toLowerCase() !== "free") ||
-    (rawUser?.subscription_status === "active" && rawUser?.subscription_plan && String(rawUser.subscription_plan).toLowerCase() !== "free") ||
+    (rawUser?.subscription_plan && String(rawUser.subscription_plan).toLowerCase() !== "free" && !String(rawUser.subscription_plan).toLowerCase().includes("free")) ||
     (rawPlanName &&
       String(rawPlanName).toLowerCase() !== "free" &&
       String(rawPlanName).toLowerCase() !== "free plan" &&
-      String(rawPlanName).toLowerCase() !== "free user" &&
-      String(rawPlanName).toLowerCase() !== "standard")
+      String(rawPlanName).toLowerCase() !== "free user")
+  );
+
+  const isPro = !isExpired && Boolean(
+    rawUser?.is_pro || hasPaidPlan
   );
 
   let formattedPlan = "Free Plan";
-  if (isPro) {
+  if (hasPaidPlan) {
     if (billingCycle) {
       formattedPlan = `Pro • ${rawPlanName} (${billingCycle})`;
     } else {
@@ -88,9 +95,10 @@ export default async function UserDetailPage({ params }: { params: Promise<{ id:
     }
   }
 
-  const planStartDate = rawUser?.plan_start_date || userSub?.start_date || (isPro ? rawUser?.created_at : null);
-  const planExpirationDate = rawUser?.plan_expiration_date || rawUser?.subscription_expires_at || userSub?.end_date || userSub?.expires_at || null;
-  const subStatus = rawUser?.subscription_status || userSub?.status || (isPro ? "active" : "inactive");
+  const planStartDate = rawUser?.plan_start_date || userSub?.start_date || (hasPaidPlan ? rawUser?.created_at : null);
+  const subStatus = isExpired
+    ? "expired"
+    : (rawUser?.subscription_status || userSub?.status || (isPro ? "active" : "inactive"));
 
   const profile: Profile = {
     ...(rawUser || {}),
@@ -104,10 +112,10 @@ export default async function UserDetailPage({ params }: { params: Promise<{ id:
     role: rawUser?.role || "user",
     status: rawUser?.status || "active",
     plan_name: isPro ? rawPlanName : "Free Plan",
-    plan_type: rawUser?.plan_type || (isPro ? "pro" : "free"),
+    plan_type: isPro ? "pro" : "free",
     plan_start_date: planStartDate,
     plan_expiration_date: planExpirationDate,
-    subscription_plan: formattedPlan,
+    subscription_plan: isPro ? formattedPlan : "Free Plan",
     subscription_status: subStatus,
     is_pro: isPro,
     vehicles: (vehicles || []) as Vehicle[],
@@ -261,24 +269,28 @@ export default async function UserDetailPage({ params }: { params: Promise<{ id:
                 <div>
                   <h4 className="text-base font-extrabold text-white flex items-center gap-2">
                     <span>{profile.plan_name}</span>
-                    <span className="text-[10px] uppercase font-mono px-2 py-0.5 rounded-md bg-white/10 text-slate-300 font-bold">
+                    <span className={`text-[10px] uppercase font-mono px-2 py-0.5 rounded-md font-bold ${
+                      isExpired ? "bg-rose-500/15 text-rose-300 border border-rose-500/25" : "bg-white/10 text-slate-300"
+                    }`}>
                       {profile.plan_type}
                     </span>
                   </h4>
                   <p className="text-xs text-slate-400">
-                    Status: <strong className="text-white capitalize">{profile.subscription_status || "inactive"}</strong>
+                    Status: <strong className={`capitalize ${subStatus === "active" ? "text-emerald-400" : subStatus === "expired" ? "text-rose-400" : "text-white"}`}>{profile.subscription_status || "inactive"}</strong>
                   </p>
                 </div>
               </div>
               <div className="flex items-center gap-2">
                 <span
                   className={`px-3 py-1 rounded-full text-xs font-bold capitalize border ${
-                    profile.subscription_status === "active"
+                    subStatus === "active"
                       ? "bg-emerald-500/15 text-emerald-400 border-emerald-500/30"
+                      : subStatus === "expired"
+                      ? "bg-rose-500/15 text-rose-400 border-rose-500/30"
                       : "bg-slate-500/15 text-slate-300 border-white/10"
                   }`}
                 >
-                  ● {profile.subscription_status || "inactive"}
+                  ● {subStatus}
                 </span>
                 {priceDisplay && (
                   <span className="px-3 py-1 rounded-full text-xs font-bold bg-amber-500/15 text-amber-400 border border-amber-500/30 font-mono">
@@ -293,17 +305,15 @@ export default async function UserDetailPage({ params }: { params: Promise<{ id:
               <div className="bg-black/30 p-3 rounded-xl border border-white/5">
                 <span className="text-slate-500 text-[10px] block font-medium">Purchase / Start Date</span>
                 <span className="font-bold text-white mt-0.5 block">
-                  {profile.plan_start_date ? formatDate(profile.plan_start_date) : (isPro ? formatDate(profile.created_at) : "N/A")}
+                  {profile.plan_start_date ? formatDate(profile.plan_start_date) : (hasPaidPlan ? formatDate(profile.created_at) : "N/A")}
                 </span>
               </div>
               <div className="bg-black/30 p-3 rounded-xl border border-white/5">
                 <span className="text-slate-500 text-[10px] block font-medium">Expiration Date</span>
-                <span className="font-bold text-orange-400 mt-0.5 block">
+                <span className={`font-bold mt-0.5 block ${isExpired ? "text-rose-400" : "text-orange-400"}`}>
                   {profile.plan_expiration_date
-                    ? formatDate(profile.plan_expiration_date)
-                    : profile.subscription_expires_at
-                    ? formatDate(profile.subscription_expires_at)
-                    : (isPro ? "Lifetime / Ongoing" : "No Expiration (Free)")}
+                    ? `${formatDate(profile.plan_expiration_date)}${isExpired ? " (Expired)" : ""}`
+                    : (hasPaidPlan ? "Lifetime / Ongoing" : "No Expiration (Free)")}
                 </span>
               </div>
               <div className="bg-black/30 p-3 rounded-xl border border-white/5">

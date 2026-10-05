@@ -53,6 +53,11 @@ export function UserTableClient({ initialUsers }: UserTableClientProps) {
   const totalUsers = users.length;
   const totalVehiclesCount = users.reduce((acc, u) => acc + (u.vehicles?.length || 0), 0);
   const proUsers = users.filter((u) => {
+    const expireDate = u.plan_expiration_date || u.subscription_expires_at;
+    const isExpired =
+      Boolean(expireDate && new Date(expireDate).getTime() < Date.now()) ||
+      u.subscription_status === "expired";
+    if (isExpired) return false;
     const isProFlag = Boolean(u.is_pro);
     const planName = (u.plan_name || u.subscription_plan || u.plan_type || "").toLowerCase();
     const isFree =
@@ -129,16 +134,23 @@ export function UserTableClient({ initialUsers }: UserTableClientProps) {
       cell: ({ row }) => {
         const u = row.original;
         const plan = u.plan_name || u.subscription_plan || "Free";
-        const isPro =
-          u.is_pro ||
+        const startDate = u.plan_start_date || u.created_at;
+        const expireDate = u.plan_expiration_date || u.subscription_expires_at;
+
+        const isDateExpired = Boolean(expireDate && new Date(expireDate).getTime() < Date.now());
+        const isStatusExpired = u.subscription_status === "expired";
+        const isExpired = isDateExpired || isStatusExpired;
+
+        const hasPaidPlan =
           (u.plan_type && u.plan_type.toLowerCase() !== "free") ||
           (plan.toLowerCase() !== "free user" &&
             plan.toLowerCase() !== "free plan" &&
             plan.toLowerCase() !== "free");
 
-        const subStatus = u.subscription_status || (isPro ? "active" : "inactive");
-        const startDate = u.plan_start_date || u.created_at;
-        const expireDate = u.plan_expiration_date || u.subscription_expires_at;
+        const isPro = !isExpired && (Boolean(u.is_pro) || hasPaidPlan);
+        const subStatus = isExpired
+          ? "expired"
+          : (u.subscription_status || (isPro ? "active" : "inactive"));
 
         return (
           <div className="space-y-1.5 max-w-xs">
@@ -160,6 +172,8 @@ export function UserTableClient({ initialUsers }: UserTableClientProps) {
                 className={`text-[9.5px] px-1.5 py-0.2 rounded font-bold uppercase ${
                   subStatus === "active"
                     ? "bg-emerald-500/15 text-emerald-400 border border-emerald-500/25"
+                    : subStatus === "expired"
+                    ? "bg-rose-500/15 text-rose-400 border border-rose-500/25"
                     : "bg-slate-500/15 text-slate-400 border border-white/5"
                 }`}
               >
@@ -175,8 +189,17 @@ export function UserTableClient({ initialUsers }: UserTableClientProps) {
               </div>
               <div className="flex items-center gap-1">
                 <span className="text-slate-500 font-sans text-[10px]">Expires:</span>
-                <span className={`font-semibold ${expireDate ? "text-orange-400" : "text-slate-400"}`}>
-                  {expireDate ? formatDate(expireDate) : (isPro ? "Lifetime / Ongoing" : "No Expiry (Free)")}
+                <span
+                  className={`font-semibold ${
+                    isExpired
+                      ? "text-rose-400"
+                      : expireDate
+                      ? "text-orange-400"
+                      : "text-slate-400"
+                  }`}
+                >
+                  {expireDate ? formatDate(expireDate) : (hasPaidPlan ? "Lifetime / Ongoing" : "No Expiry (Free)")}
+                  {isExpired && " (Expired)"}
                 </span>
               </div>
             </div>

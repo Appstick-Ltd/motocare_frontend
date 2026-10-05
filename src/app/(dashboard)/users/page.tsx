@@ -74,12 +74,28 @@ export default async function UsersPage() {
         subPlanLower.includes("premium") ||
         (matchedPlan && matchedPlan.name && !matchedPlan.name.toLowerCase().includes("free"));
 
-      const isPro = Boolean(
+      const planExpirationDate =
+        p.plan_expiration_date ||
+        p.subscription_expires_at ||
+        userSub?.end_date ||
+        userSub?.expires_at ||
+        null;
+
+      const isDateExpired = Boolean(
+        planExpirationDate && new Date(planExpirationDate).getTime() < Date.now()
+      );
+      const isStatusExpired =
+        p.subscription_status === "expired" || userSub?.status === "expired";
+      const isExpired = isDateExpired || isStatusExpired;
+
+      const isPro = !isExpired && Boolean(
         p.is_pro || (!isExplicitlyFree && hasPaidPlanName && (p.subscription_status === "active" || userSub?.status === "active")) || (hasPaidPlanName && !isExplicitlyFree)
       );
 
+      const hasPaidPlan = hasPaidPlanName || isPro;
+
       let formattedPlan = "Free Plan";
-      if (isPro) {
+      if (hasPaidPlan) {
         if (billingCycle) {
           formattedPlan = `Pro • ${rawPlanName} (${billingCycle})`;
         } else {
@@ -87,14 +103,10 @@ export default async function UsersPage() {
         }
       }
 
-      const planStartDate = p.plan_start_date || userSub?.start_date || (isPro ? p.created_at : null);
-      const planExpirationDate =
-        p.plan_expiration_date ||
-        p.subscription_expires_at ||
-        userSub?.end_date ||
-        userSub?.expires_at ||
-        null;
-      const subStatus = p.subscription_status || userSub?.status || (isPro ? "active" : "inactive");
+      const planStartDate = p.plan_start_date || userSub?.start_date || (hasPaidPlan ? p.created_at : null);
+      const subStatus = isExpired
+        ? "expired"
+        : (p.subscription_status || userSub?.status || (isPro ? "active" : "inactive"));
 
       const resolvedCountry = p.subscription_country || userHistory?.country || p.address || null;
       const resolvedCurrency = p.subscription_currency || userHistory?.paid_currency || userHistory?.currency || p.currency_code || "USD";
