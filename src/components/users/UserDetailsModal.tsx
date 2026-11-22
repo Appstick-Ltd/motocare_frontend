@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from "react";
 import { Profile, Vehicle } from "@/types/database.types";
 import { StatusBadge } from "@/components/common/StatusBadge";
-import { formatDate } from "@/lib/utils";
+import { formatDate, formatDateTime } from "@/lib/utils";
 import { updateUserStatusAction } from "@/app/(dashboard)/users/actions";
 import { toast } from "sonner";
 import {
@@ -217,6 +217,20 @@ export function UserDetailsModal({ user, onClose, onStatusUpdated }: UserDetails
               <span className="text-slate-500 text-[10px] block font-medium">Last Profile Update</span>
               <p className="font-bold text-white mt-0.5">
                 {user.updated_at ? formatDate(user.updated_at) : "N/A"}
+              </p>
+            </div>
+            <div>
+              <span className="text-slate-500 text-[10px] block font-medium">Last Active Country</span>
+              <p className="font-bold text-white mt-0.5 flex items-center gap-1.5">
+                <Globe className="w-3 h-3 text-blue-400 shrink-0" />
+                <span>{user.last_active_country || "Not recorded"}</span>
+              </p>
+            </div>
+            <div>
+              <span className="text-slate-500 text-[10px] block font-medium">Last Active Date/Time</span>
+              <p className="font-bold text-emerald-400 mt-0.5 font-mono text-[11px] flex items-center gap-1.5">
+                <Clock className="w-3 h-3 text-emerald-400 shrink-0" />
+                <span>{user.last_active_at ? formatDateTime(user.last_active_at) : "N/A"}</span>
               </p>
             </div>
             <div>

@@ -5,7 +5,7 @@ import { type ColumnDef } from "@tanstack/react-table";
 import { Profile, Vehicle, UserRole, UserStatus } from "@/types/database.types";
 import { DataTable } from "@/components/common/DataTable";
 import { StatusBadge } from "@/components/common/StatusBadge";
-import { formatDate } from "@/lib/utils";
+import { formatDate, formatDateTime } from "@/lib/utils";
 import {
   Users,
   Crown,
@@ -209,11 +209,11 @@ export function UserTableClient({ initialUsers }: UserTableClientProps) {
     },
     {
       accessorKey: "subscription_country",
-      header: "Country / Region",
+      header: "Country & Last Active",
       cell: ({ row }) => {
         const u = row.original;
-        const country = u.subscription_country || u.address;
-        if (!country) {
+        const country = u.last_active_country || u.subscription_country || u.address;
+        if (!country && !u.last_active_at) {
           return (
             <span className="text-slate-500 font-mono text-xs pl-2">—</span>
           );
@@ -225,11 +225,19 @@ export function UserTableClient({ initialUsers }: UserTableClientProps) {
               <Globe className="h-3.5 w-3.5 text-blue-400" />
             </div>
             <div>
-              <span className="font-semibold text-white block">{country}</span>
-              {u.address && u.subscription_country && u.address !== u.subscription_country && (
-                <span className="text-[10px] text-slate-400 truncate block max-w-[130px]" title={u.address}>
-                  {u.address}
+              <span className="font-semibold text-white block">
+                {u.last_active_country || country}
+              </span>
+              {u.last_active_at ? (
+                <span className="text-[10px] text-emerald-400 font-mono block">
+                  Active: {formatDateTime(u.last_active_at)}
                 </span>
+              ) : (
+                u.subscription_country && u.subscription_country !== country && (
+                  <span className="text-[10px] text-slate-400 font-mono block">
+                    Region: {u.subscription_country}
+                  </span>
+                )
               )}
             </div>
           </div>

@@ -4,8 +4,8 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { Profile } from "@/types/database.types";
 import { StatusBadge } from "@/components/common/StatusBadge";
-import { formatDate } from "@/lib/utils";
-import { UserCheck, ChevronRight, ArrowRight } from "lucide-react";
+import { formatDate, formatDateTime } from "@/lib/utils";
+import { UserCheck, ChevronRight, ArrowRight, Globe } from "lucide-react";
 import { UserDetailsModal } from "@/components/users/UserDetailsModal";
 
 interface RecentActivityTableProps {
@@ -43,6 +43,7 @@ export function RecentActivityTable({ recentUsers }: RecentActivityTableProps) {
                   <tr>
                     <th className="px-6 py-3.5">User</th>
                     <th className="px-6 py-3.5">Activity</th>
+                    <th className="px-6 py-3.5">Last Active (Country &amp; Time)</th>
                     <th className="px-6 py-3.5">Registered Date</th>
                     <th className="px-6 py-3.5">Status</th>
                     <th className="px-6 py-3.5 text-right">Action</th>
@@ -68,6 +69,25 @@ export function RecentActivityTable({ recentUsers }: RecentActivityTableProps) {
                         <span className="font-medium text-slate-200">
                           Account Created &amp; Profile Setup
                         </span>
+                      </td>
+                      <td className="px-6 py-4">
+                        {u.last_active_country || u.last_active_at ? (
+                          <div className="flex items-center gap-2">
+                            <div className="h-7 w-7 rounded-lg bg-blue-500/10 border border-blue-500/20 flex items-center justify-center shrink-0">
+                              <Globe className="h-3.5 w-3.5 text-blue-400" />
+                            </div>
+                            <div>
+                              <span className="font-bold text-xs text-white block">
+                                {u.last_active_country || "Unknown Country"}
+                              </span>
+                              <span className="text-[10px] text-emerald-400 font-mono block">
+                                {u.last_active_at ? formatDateTime(u.last_active_at) : "N/A"}
+                              </span>
+                            </div>
+                          </div>
+                        ) : (
+                          <span className="text-slate-500 font-mono text-[11px] pl-2">—</span>
+                        )}
                       </td>
                       <td className="px-6 py-4 font-mono text-[11px] text-slate-400">
                         {formatDate(u.created_at)}

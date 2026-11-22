@@ -27,6 +27,8 @@ export interface Profile {
   subscription_amount?: number | null;
   subscription_currency?: string | null;
   subscription_country?: string | null;
+  last_active_country?: string | null;
+  last_active_at?: string | null;
   base_amount?: number | null;
   base_currency?: string | null;
   paid_amount?: number | null;
