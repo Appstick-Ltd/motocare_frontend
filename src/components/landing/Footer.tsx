@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Mail, MessageCircle } from "lucide-react";
+import { Mail, MapPin, MessageCircle } from "lucide-react";
 import { useState } from "react";
 import { EMAIL, FOOTER, WHATSAPP } from "./content";
 import { Logo } from "./Header";
@@ -90,6 +90,12 @@ export function Footer() {
                   <MessageCircle aria-hidden />
                   WhatsApp +880 1404-049797
                 </a>
+              </li>
+              <li className="flex gap-3 text-[#c9d1e6]">
+                <MapPin aria-hidden />
+                <address className="not-italic">
+                  50, KDA Outer Bypass Rd, Khulna 9100, Bangladesh
+                </address>
               </li>
             </ul>
           </div>
