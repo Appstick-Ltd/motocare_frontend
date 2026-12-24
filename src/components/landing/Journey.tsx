@@ -10,7 +10,6 @@ import {
 } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import type { City } from "./cityScene";
-import { AiNotice } from "./MotoAi";
 import { MOMENTS } from "./content";
 import { DRIVE_ID } from "./goTo";
 import { HOLD, STOPS, kmAt } from "./trip";
@@ -25,8 +24,7 @@ const HEADLINE = ["Know what", "every kilometre", "costs you"];
 function Hero({ still = false }: { still?: boolean }) {
   return (
     <>
-      <AiNotice />
-      <h1 className="font-display mt-5 text-[clamp(3.6rem,min(7.4vw,12.5svh),7rem)] [@media(max-height:820px)]:text-[clamp(2.6rem,min(9.5svh,13.5vw),5rem)] leading-[0.98] tracking-[-0.01em] text-(--navy)">
+      <h1 className="font-display text-[clamp(3.6rem,min(7.4vw,12.5svh),7rem)] [@media(max-height:820px)]:text-[clamp(2.6rem,min(9.5svh,13.5vw),5rem)] leading-[0.98] tracking-[-0.01em] text-(--navy)">
         {HEADLINE.map((line, i) => (
           <span key={line} className="block overflow-hidden pb-[0.12em] -mb-[0.12em]">
             <span

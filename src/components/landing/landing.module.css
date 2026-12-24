@@ -102,10 +102,6 @@ body:has(.root) {
   animation: dial 2.4s cubic-bezier(0.35, 0.1, 0.2, 1) both;
 }
 
-.signal {
-  animation: signal 0.75s steps(1) 0.8s 8;
-}
-
 .asleep :is(.roll, .needle, .dial) {
   animation-play-state: paused;
 }
@@ -128,17 +124,10 @@ body:has(.root) {
   }
 }
 
-@keyframes signal {
-  50% {
-    opacity: 0.15;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .roll,
   .needle,
-  .dial,
-  .signal {
+  .dial {
     animation: none;
   }
 }

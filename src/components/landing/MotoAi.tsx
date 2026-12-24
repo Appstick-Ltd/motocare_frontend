@@ -3,11 +3,8 @@
 import { AnimatePresence, motion, useInView } from "framer-motion";
 import { useRef, useState } from "react";
 import { AI_QUESTIONS } from "./content";
-import { goTo } from "./goTo";
 import styles from "./landing.module.css";
 import { PlayButton, Sign } from "./parts";
-
-const SECTION = "#moto-ai";
 
 /** Two drums of an odometer that run through their digits and stop at "AI". */
 function AiDrums({ className = "" }: { className?: string }) {
@@ -38,23 +35,6 @@ function AiDrums({ className = "" }: { className?: string }) {
         );
       })}
     </span>
-  );
-}
-
-/** The news above the headline of the page; leads to the section below. */
-export function AiNotice() {
-  return (
-    <a
-      href={SECTION}
-      onClick={(e) => goTo(e, SECTION)}
-      className="flex w-fit items-center gap-3 rounded-[10px] bg-white py-2 pl-2 pr-4 shadow-[0_10px_30px_-12px_rgba(23,36,76,.5)] transition-transform hover:-translate-y-0.5"
-    >
-      <AiDrums className="text-[1.45rem]" />
-      <span className="text-[0.95rem] leading-tight">
-        <strong className="font-semibold">Moto AI</strong> is coming very soon
-      </span>
-      <span aria-hidden className={`size-2.5 rounded-full bg-(--amber) ${styles.signal}`} />
-    </a>
   );
 }
 
@@ -109,7 +89,7 @@ export function MotoAi() {
   const { question, answer } = AI_QUESTIONS[asked];
   return (
     <section
-      id={SECTION.slice(1)}
+      id="moto-ai"
       className="scroll-mt-16 overflow-hidden bg-(--deep) py-20 text-white md:py-28"
     >
       <div className="landing-wrap grid items-center gap-x-16 gap-y-14 lg:grid-cols-[1fr_1.05fr]">
