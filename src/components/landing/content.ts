@@ -1,0 +1,109 @@
+export const PLAY_URL =
+  "https://play.google.com/store/apps/details?id=com.appstick.motocare.motocare";
+export const EMAIL = "motocare@appstick.com.bd";
+export const WHATSAPP = "https://wa.me/8801404049797";
+
+export const NAV = [
+  { href: "#features", label: "Features" },
+  { href: "#vehicles", label: "Vehicles" },
+  { href: "#service-history", label: "Service history" },
+  { href: "#how-it-works", label: "How it works" },
+  { href: "/blog", label: "Guides" },
+];
+
+/** One per entry of STOPS in trip.ts. */
+export const MOMENTS = [
+  {
+    sign: "24,850 km",
+    title: "You fill the tank",
+    text: "Type the litres and the price. Mileage and cost per kilometre are worked out for you.",
+    screen: "fuel",
+    alt: "Add Fuel Log screen: 8.2 litres at 120 taka, total 984 taka",
+  },
+  {
+    sign: "25,100 km",
+    title: "The brake pads are due",
+    text: "Reminders go by distance or by date, whichever you set.",
+    screen: "reminders",
+    alt: "Smart Reminders screen with an oil change and a brake pad check",
+  },
+  {
+    sign: "25,162 km",
+    title: "You reach Jessore",
+    text: "The route was planned with its fuel cost, and with pumps and garages along the way.",
+    screen: "map",
+    alt: "Live map screen with a 62.4 km route to Jessore",
+  },
+  {
+    sign: "Month end",
+    title: "You see where it went",
+    text: "Fuel, servicing and every other cost, with your cost per kilometre.",
+    screen: "insight",
+    alt: "Vehicle Analytics screen with the cost per kilometre and a cost breakdown",
+  },
+];
+
+/** The figures of the Vehicle Analytics screen above. */
+export const COSTS = [
+  { label: "Fuel", amount: 18420, colour: "#EB8D00" },
+  { label: "Servicing", amount: 4900, colour: "#3A5FC4" },
+  { label: "Maintenance", amount: 3200, colour: "#0F9B7E" },
+  { label: "Other", amount: 1480, colour: "#8691AB" },
+];
+export const COST_DISTANCE = 2100;
+
+export const VEHICLES = [
+  { id: "bike", name: "Bike", note: "Logged in km and km/L, with chain, tyres and oil on their own reminders." },
+  { id: "car", name: "Car", note: "Logged in km and km/L, with fuel, servicing and papers side by side." },
+  { id: "cng", name: "CNG", note: "Logged in km and km/L, with every fill-up and repair in one place." },
+  { id: "bus", name: "Bus", note: "Logged in km and km/L, with running cost for each kilometre." },
+  { id: "truck", name: "Truck", note: "Logged in km and km/L, with running cost for each kilometre." },
+  { id: "machine", name: "Machine", note: "Generators and other machines count hours and litres per hour instead of km." },
+];
+
+export const LOGBOOK = [
+  { date: "12 Jul 2026", km: 17900, work: "Front brake pads", cost: 4500 },
+  { date: "5 Sep 2026", km: 19850, work: "Engine oil and filter", cost: 3200 },
+  { date: "21 Oct 2026", km: 21400, work: "Wheel alignment", cost: 1200 },
+  { date: "30 Nov 2026", km: 23150, work: "Air filter", cost: 900 },
+];
+
+export const STEPS = [
+  { title: "Download the app", text: "MotoCare is on Google Play. The iPhone version is on its way." },
+  { title: "Add your vehicle", text: "Pick the type and model, then enter today’s odometer reading." },
+  { title: "Set your reminders", text: "Choose a distance, a date or both for services and papers." },
+  { title: "Log as you go", text: "Add each fill-up and repair. Your costs and mileage stay up to date." },
+];
+
+export const GUIDES = [
+  { href: "/how-to-calculate-bike-mileage", label: "Work out your mileage with the calculator" },
+  { href: "/bike-maintenance-schedule-bangladesh", label: "Bike maintenance schedule" },
+  { href: "/blog/brta-vehicle-document-renewal-guide", label: "How to renew your vehicle documents" },
+  { href: "/blog/why-bike-mileage-drops-solutions", label: "Why mileage drops, and how to fix it" },
+];
+
+export const FOOTER = [
+  {
+    title: "Features",
+    links: [
+      { href: "/fuel-mileage-tracker", label: "Fuel and mileage tracker" },
+      { href: "/vehicle-service-reminder", label: "Engine oil reminder" },
+      { href: "/tax-insurance-fitness-reminder", label: "Tax and insurance reminder" },
+      { href: "/motorcycle-maintenance-app", label: "Motorcycle maintenance" },
+      { href: "/car-expense-tracker", label: "Car expense tracker" },
+      { href: "/vehicle-service-history", label: "Service history log" },
+    ],
+  },
+  {
+    title: "Guides",
+    links: [
+      { href: "/blog", label: "All guides" },
+      { href: "/how-to-calculate-bike-mileage", label: "Mileage calculator" },
+      { href: "/bike-maintenance-schedule-bangladesh", label: "Maintenance schedule" },
+      { href: "/blog/brta-vehicle-document-renewal-guide", label: "Document renewal" },
+      { href: "/blog/why-bike-mileage-drops-solutions", label: "Why mileage drops" },
+    ],
+  },
+];
+
+export const number = (value: number) => value.toLocaleString("en-US");

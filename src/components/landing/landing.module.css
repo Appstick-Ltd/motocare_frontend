@@ -1,0 +1,71 @@
+.root {
+  --navy: #17244c;
+  --ink: #3d4867;
+  --soft: #56607c;
+  --amber: #eb8d00;
+  --glow: #ffb84d;
+  --peach: #ffe3b8;
+  --sky: #ebeff6;
+  --line: #d3dae7;
+  --deep: #0f1938;
+  --dim: #a6b0cc;
+
+  background: var(--sky);
+  color: var(--navy);
+  font-family: var(--font-taka), var(--font-inter), system-ui, sans-serif;
+}
+
+.root :global(.landing-wrap) {
+  width: 100%;
+  max-width: 84rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .root :global(.landing-wrap) {
+    padding-inline: 2rem;
+  }
+}
+
+.root :global(.font-display) {
+  font-family: var(--font-taka), var(--font-display), sans-serif;
+  font-weight: 600;
+}
+
+.root :is(a, button, input):focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 3px;
+}
+
+/* The rest of the site is dark; without this it shows when pulling the page. */
+body:has(.root) {
+  background: #ebeff6;
+}
+
+.rise {
+  animation: rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.appear {
+  animation: appear 0.7s 0.45s ease-out both;
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(110%);
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise,
+  .appear {
+    animation: none;
+  }
+}

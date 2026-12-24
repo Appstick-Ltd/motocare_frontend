@@ -1,6 +1,10 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  images: {
+    // 95 is for the app screens, where compression blurs the small text.
+    qualities: [75, 95],
+  },
   async headers() {
     return [
       {
