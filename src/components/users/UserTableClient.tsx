@@ -83,44 +83,44 @@ export function UserTableClient({ initialUsers }: UserTableClientProps) {
 
         return (
           <div className="flex items-center gap-3">
-            <div className="h-10 w-10 rounded-xl bg-gradient-to-tr from-orange-600 via-amber-500 to-orange-500 text-white font-extrabold flex items-center justify-center text-xs shadow-md ring-1 ring-orange-500/30 shrink-0">
+            <div className="h-10 w-10 rounded-xl text-primary-foreground font-bold flex items-center justify-center text-xs ring-1 ring-brand/25 shrink-0 bg-primary">
               {initials}
             </div>
             <div>
               <div className="flex items-center gap-1.5 flex-wrap">
-                <p className="font-bold text-xs text-white">{name}</p>
+                <p className="font-bold text-xs text-foreground">{name}</p>
                 {isVerified ? (
-                  <span className="text-[9.5px] px-1.5 py-0.2 rounded bg-emerald-500/20 text-emerald-400 font-bold border border-emerald-500/30">
+                  <span className="text-[11px] px-1.5 py-0.2 rounded bg-good-soft text-good font-bold border border-good/25">
                     ✓ Verified
                   </span>
                 ) : (
-                  <span className="text-[9.5px] px-1.5 py-0.2 rounded bg-slate-500/10 text-slate-400 font-normal">
+                  <span className="text-[11px] px-1.5 py-0.2 rounded bg-muted text-muted-foreground font-normal">
                     Unverified
                   </span>
                 )}
                 {/* Account Status Badge (Active / Deactivated) */}
                 {isActive ? (
-                  <span className="text-[9.5px] px-1.5 py-0.2 rounded bg-emerald-500/15 text-emerald-400 font-bold border border-emerald-500/25 inline-flex items-center gap-1 shadow-xs">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                  <span className="text-[11px] px-1.5 py-0.2 rounded bg-good-soft text-good font-bold border border-good/25 inline-flex items-center gap-1">
+                    <span className="w-1.5 h-1.5 rounded-full bg-good-solid animate-pulse" />
                     Active
                   </span>
                 ) : (
-                  <span className="text-[9.5px] px-1.5 py-0.2 rounded bg-rose-500/15 text-rose-400 font-bold border border-rose-500/25 inline-flex items-center gap-1 capitalize shadow-xs">
-                    <span className="w-1.5 h-1.5 rounded-full bg-rose-400" />
+                  <span className="text-[11px] px-1.5 py-0.2 rounded bg-bad-soft text-bad font-bold border border-bad/25 inline-flex items-center gap-1 capitalize">
+                    <span className="w-1.5 h-1.5 rounded-full bg-bad-solid" />
                     {accountStatus === "deactivated" ? "Deactivated" : (accountStatus === "suspended" ? "Suspended" : accountStatus)}
                   </span>
                 )}
               </div>
-              <p className="text-[11px] text-slate-400">{u.email}</p>
-              <div className="flex items-center gap-2 mt-0.5 text-[10.5px] text-slate-400">
+              <p className="text-[12px] text-muted-foreground">{u.email}</p>
+              <div className="flex items-center gap-2 mt-0.5 text-[12px] text-muted-foreground">
                 {u.phone && (
-                  <span className="flex items-center gap-1 font-mono">
-                    <Phone className="w-2.5 h-2.5 text-orange-400 shrink-0" />
+                  <span className="flex items-center gap-1 tabular-nums">
+                    <Phone className="w-2.5 h-2.5 text-brand shrink-0" />
                     <span>{u.phone}</span>
                   </span>
                 )}
                 {u.gender && (
-                  <span className="text-slate-500 capitalize">({u.gender})</span>
+                  <span className="text-muted-foreground capitalize">({u.gender})</span>
                 )}
               </div>
             </div>
@@ -157,24 +157,24 @@ export function UserTableClient({ initialUsers }: UserTableClientProps) {
             {/* Plan Badge */}
             <div className="flex items-center gap-1.5">
               {isPro ? (
-                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-gradient-to-r from-amber-500/20 via-orange-500/20 to-amber-500/10 text-orange-400 border border-orange-500/35 shadow-xs">
-                  <Crown className="h-3 w-3 text-orange-400 fill-orange-400 shrink-0" />
+                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[12px] font-bold text-brand border border-brand/25 whitespace-nowrap">
+                  <Crown className="h-3 w-3 text-brand fill-brand-solid shrink-0" />
                   <span>{plan.startsWith("Pro") ? plan : `Pro • ${plan}`}</span>
                 </span>
               ) : (
-                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-white/5 text-slate-300 border border-white/10">
-                  <UserIcon className="h-3 w-3 text-slate-400 shrink-0" />
+                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[12px] font-semibold bg-muted text-foreground/80 border border-border whitespace-nowrap">
+                  <UserIcon className="h-3 w-3 text-muted-foreground shrink-0" />
                   <span>Free Plan</span>
                 </span>
               )}
 
               <span
-                className={`text-[9.5px] px-1.5 py-0.2 rounded font-bold uppercase ${
+                className={`text-[11px] px-1.5 py-0.2 rounded font-bold ${
                   subStatus === "active"
-                    ? "bg-emerald-500/15 text-emerald-400 border border-emerald-500/25"
+                    ? "bg-good-soft text-good border border-good/25"
                     : subStatus === "expired"
-                    ? "bg-rose-500/15 text-rose-400 border border-rose-500/25"
-                    : "bg-slate-500/15 text-slate-400 border border-white/5"
+                    ? "bg-bad-soft text-bad border border-bad/25"
+                    : "bg-muted text-muted-foreground border border-border"
                 }`}
               >
                 {subStatus}
@@ -182,20 +182,20 @@ export function UserTableClient({ initialUsers }: UserTableClientProps) {
             </div>
 
             {/* Purchase & Expiration Timeline */}
-            <div className="text-[10.5px] space-y-0.5 font-mono">
-              <div className="flex items-center gap-1 text-slate-300">
-                <span className="text-slate-500 font-sans text-[10px]">Purchase:</span>
-                <span className="text-white font-medium">{formatDate(startDate)}</span>
+            <div className="text-[12px] space-y-0.5 tabular-nums">
+              <div className="flex items-center gap-1 text-foreground/80">
+                <span className="text-muted-foreground font-sans text-[11px]">Purchase:</span>
+                <span className="text-foreground font-medium">{formatDate(startDate)}</span>
               </div>
               <div className="flex items-center gap-1">
-                <span className="text-slate-500 font-sans text-[10px]">Expires:</span>
+                <span className="text-muted-foreground font-sans text-[11px]">Expires:</span>
                 <span
                   className={`font-semibold ${
                     isExpired
-                      ? "text-rose-400"
+                      ? "text-bad"
                       : expireDate
-                      ? "text-orange-400"
-                      : "text-slate-400"
+                      ? "text-brand"
+                      : "text-muted-foreground"
                   }`}
                 >
                   {expireDate ? formatDate(expireDate) : (hasPaidPlan ? "Lifetime / Ongoing" : "No Expiry (Free)")}
@@ -215,26 +215,26 @@ export function UserTableClient({ initialUsers }: UserTableClientProps) {
         const country = u.last_active_country || u.subscription_country || u.address;
         if (!country && !u.last_active_at) {
           return (
-            <span className="text-slate-500 font-mono text-xs pl-2">—</span>
+            <span className="text-muted-foreground tabular-nums text-xs pl-2">—</span>
           );
         }
 
         return (
           <div className="flex items-center gap-2 text-xs">
-            <div className="h-7 w-7 rounded-lg bg-blue-500/10 border border-blue-500/20 flex items-center justify-center shrink-0">
-              <Globe className="h-3.5 w-3.5 text-blue-400" />
+            <div className="h-7 w-7 rounded-lg bg-note-soft border border-note/25 flex items-center justify-center shrink-0">
+              <Globe className="h-3.5 w-3.5 text-note" />
             </div>
             <div>
-              <span className="font-semibold text-white block">
+              <span className="font-semibold text-foreground block">
                 {u.last_active_country || country}
               </span>
               {u.last_active_at ? (
-                <span className="text-[10px] text-emerald-400 font-mono block">
+                <span className="text-[11px] text-good tabular-nums block">
                   Active: {formatDateTime(u.last_active_at)}
                 </span>
               ) : (
                 u.subscription_country && u.subscription_country !== country && (
-                  <span className="text-[10px] text-slate-400 font-mono block">
+                  <span className="text-[11px] text-muted-foreground tabular-nums block">
                     Region: {u.subscription_country}
                   </span>
                 )
@@ -263,9 +263,9 @@ export function UserTableClient({ initialUsers }: UserTableClientProps) {
 
         return (
           <div className="flex items-center">
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg bg-emerald-500/15 text-emerald-400 font-mono font-bold text-xs border border-emerald-500/25 shadow-xs">
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg bg-good-soft text-good tabular-nums font-bold text-xs border border-good/25">
               <span>{code}</span>
-              <span className="text-emerald-300/70 font-sans text-[11px]">({symbol})</span>
+              <span className="text-good font-sans text-[12px]">({symbol})</span>
             </span>
           </div>
         );
@@ -281,7 +281,7 @@ export function UserTableClient({ initialUsers }: UserTableClientProps) {
 
         if (count === 0) {
           return (
-            <div className="flex items-center gap-1.5 text-xs text-slate-500">
+            <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
               <Car className="h-3.5 w-3.5 opacity-50" />
               <span className="italic">0 Vehicles</span>
             </div>
@@ -292,11 +292,11 @@ export function UserTableClient({ initialUsers }: UserTableClientProps) {
           <div className="space-y-1.5 max-w-sm">
             <button
               onClick={() => setSelectedUserForDetails(u)}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-orange-500/15 hover:bg-orange-500/25 border border-orange-500/30 text-orange-400 text-xs font-bold transition-all group"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-brand-soft hover:border-brand-solid border border-brand/25 text-brand text-xs font-bold transition-all group"
             >
-              <Car className="h-3.5 w-3.5 group-hover:scale-110 transition-transform" />
+              <Car className="h-3.5 w-3.5 transition-transform" />
               <span>{count} {count === 1 ? "Vehicle" : "Vehicles"}</span>
-              <span className="text-[10px] bg-orange-500 text-black font-extrabold px-1 rounded-sm ml-0.5">View All Specs</span>
+              <span className="text-[11px] bg-primary text-primary-foreground font-bold px-1 rounded-sm ml-0.5">View All Specs</span>
             </button>
 
             {/* Quick Preview of Vehicle Models & Numbers */}
@@ -309,19 +309,19 @@ export function UserTableClient({ initialUsers }: UserTableClientProps) {
                 return (
                   <div
                     key={v.id || idx}
-                    className="flex items-center gap-1.5 text-[11px] text-slate-200 truncate"
+                    className="flex items-center gap-1.5 text-[12px] text-foreground truncate"
                   >
                     {isBike ? (
-                      <Bike className="h-3.5 w-3.5 text-orange-400 shrink-0" />
+                      <Bike className="h-3.5 w-3.5 text-brand shrink-0" />
                     ) : (
-                      <Car className="h-3.5 w-3.5 text-blue-400 shrink-0" />
+                      <Car className="h-3.5 w-3.5 text-note shrink-0" />
                     )}
-                    <span className="font-bold text-white truncate">{modelName}</span>
+                    <span className="font-bold text-foreground truncate">{modelName}</span>
                     {v.vehicle_type && (
-                      <span className="text-[10px] text-slate-400 capitalize">({v.vehicle_type})</span>
+                      <span className="text-[11px] text-muted-foreground capitalize">({v.vehicle_type})</span>
                     )}
                     {number && (
-                      <span className="px-1.5 py-0.2 rounded bg-white/5 border border-white/10 font-mono text-[9.5px] text-slate-300">
+                      <span className="px-1.5 py-0.2 rounded bg-muted border border-border tabular-nums text-[11px] text-foreground/80">
                         {number}
                       </span>
                     )}
@@ -329,7 +329,7 @@ export function UserTableClient({ initialUsers }: UserTableClientProps) {
                 );
               })}
               {count > 2 && (
-                <p className="text-[10px] text-orange-400/90 pl-5 font-semibold">
+                <p className="text-[11px] text-brand pl-5 font-semibold">
                   +{count - 2} more vehicle(s)...
                 </p>
               )}
@@ -347,8 +347,8 @@ export function UserTableClient({ initialUsers }: UserTableClientProps) {
       accessorKey: "created_at",
       header: "Joined Date",
       cell: ({ row }) => (
-        <div className="flex items-center gap-1.5 text-xs text-slate-400">
-          <Calendar className="h-3 w-3 text-slate-500 shrink-0" />
+        <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
+          <Calendar className="h-3 w-3 text-muted-foreground shrink-0" />
           <span>{formatDate(row.original.created_at)}</span>
         </div>
       ),
@@ -361,9 +361,9 @@ export function UserTableClient({ initialUsers }: UserTableClientProps) {
         return (
           <button
             onClick={() => setSelectedUserForDetails(u)}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-orange-500/10 hover:bg-orange-500/20 border border-orange-500/25 text-xs font-bold text-orange-400 hover:text-orange-300 transition-colors shadow-xs"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-brand-soft hover:border-brand-solid border border-brand/25 text-xs font-bold text-brand hover:text-brand transition-colors"
           >
-            <Info className="h-3.5 w-3.5 text-orange-400" />
+            <Info className="h-3.5 w-3.5 text-brand" />
             <span>Full Profile</span>
           </button>
         );
@@ -375,50 +375,50 @@ export function UserTableClient({ initialUsers }: UserTableClientProps) {
     <div className="space-y-6">
       {/* 4 Clean Metric Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="rounded-2xl p-5 bg-slate-900/70 border border-white/10 backdrop-blur-md shadow-xl flex items-center justify-between">
+        <div className="rounded-2xl p-5 bg-card border border-border flex items-center justify-between">
           <div>
-            <span className="text-xs font-bold uppercase tracking-wider text-slate-400">
+            <span className="text-xs font-bold text-muted-foreground">
               Total Users
             </span>
-            <p className="text-2xl font-extrabold text-white mt-1">{totalUsers}</p>
+            <p className="font-heading text-[2rem] leading-tight font-semibold text-foreground mt-1">{totalUsers}</p>
           </div>
-          <div className="h-10 w-10 rounded-xl bg-orange-500/15 border border-orange-500/30 flex items-center justify-center text-orange-400">
+          <div className="h-10 w-10 rounded-xl bg-brand-soft border border-brand/25 flex items-center justify-center text-brand">
             <Users className="h-5 w-5" />
           </div>
         </div>
 
-        <div className="rounded-2xl p-5 bg-slate-900/70 border border-white/10 backdrop-blur-md shadow-xl flex items-center justify-between">
+        <div className="rounded-2xl p-5 bg-card border border-border flex items-center justify-between">
           <div>
-            <span className="text-xs font-bold uppercase tracking-wider text-slate-400">
+            <span className="text-xs font-bold text-muted-foreground">
               Total Tracked Vehicles
             </span>
-            <p className="text-2xl font-extrabold text-blue-400 mt-1">{totalVehiclesCount}</p>
+            <p className="font-heading text-[2rem] leading-tight font-semibold text-foreground mt-1">{totalVehiclesCount}</p>
           </div>
-          <div className="h-10 w-10 rounded-xl bg-blue-500/15 border border-blue-500/30 flex items-center justify-center text-blue-400">
+          <div className="h-10 w-10 rounded-xl bg-note-soft border border-note/25 flex items-center justify-center text-note">
             <Car className="h-5 w-5" />
           </div>
         </div>
 
-        <div className="rounded-2xl p-5 bg-slate-900/70 border border-white/10 backdrop-blur-md shadow-xl flex items-center justify-between">
+        <div className="rounded-2xl p-5 bg-card border border-border flex items-center justify-between">
           <div>
-            <span className="text-xs font-bold uppercase tracking-wider text-slate-400">
+            <span className="text-xs font-bold text-muted-foreground">
               Pro Members
             </span>
-            <p className="text-2xl font-extrabold text-amber-400 mt-1">{proUsers}</p>
+            <p className="font-heading text-[2rem] leading-tight font-semibold text-foreground mt-1">{proUsers}</p>
           </div>
-          <div className="h-10 w-10 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400">
+          <div className="h-10 w-10 rounded-xl bg-brand-soft border border-brand/25 flex items-center justify-center text-brand">
             <Crown className="h-5 w-5" />
           </div>
         </div>
 
-        <div className="rounded-2xl p-5 bg-slate-900/70 border border-white/10 backdrop-blur-md shadow-xl flex items-center justify-between">
+        <div className="rounded-2xl p-5 bg-card border border-border flex items-center justify-between">
           <div>
-            <span className="text-xs font-bold uppercase tracking-wider text-slate-400">
+            <span className="text-xs font-bold text-muted-foreground">
               Free Plan Users
             </span>
-            <p className="text-2xl font-extrabold text-slate-300 mt-1">{freeUsers}</p>
+            <p className="font-heading text-[2rem] leading-tight font-semibold text-foreground mt-1">{freeUsers}</p>
           </div>
-          <div className="h-10 w-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-slate-400">
+          <div className="h-10 w-10 rounded-xl bg-muted border border-border flex items-center justify-center text-muted-foreground">
             <UserIcon className="h-5 w-5" />
           </div>
         </div>

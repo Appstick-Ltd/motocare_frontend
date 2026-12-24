@@ -34,10 +34,10 @@ export function AuditLogsTableClient({ initialLogs }: AuditLogsTableClientProps)
         return (
           <div className="space-y-0.5">
             <div className="font-semibold text-xs text-foreground flex items-center gap-1.5">
-              <Clock className="h-3.5 w-3.5 text-blue-500" />
+              <Clock className="h-3.5 w-3.5 text-note" />
               {date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })}
             </div>
-            <p className="text-[10px] text-muted-foreground font-mono">
+            <p className="text-[11px] text-muted-foreground tabular-nums">
               {date.toLocaleDateString()}
             </p>
           </div>
@@ -54,12 +54,12 @@ export function AuditLogsTableClient({ initialLogs }: AuditLogsTableClientProps)
 
         return (
           <div className="flex items-center gap-2.5">
-            <div className="h-8 w-8 rounded-full bg-gradient-to-tr from-blue-600 to-indigo-600 flex items-center justify-center text-white font-bold text-xs shadow-xs shrink-0">
+            <div className="h-8 w-8 rounded-full flex items-center justify-center text-white font-bold text-xs shrink-0 bg-note-solid">
               {userName.slice(0, 2).toUpperCase()}
             </div>
             <div>
               <p className="font-bold text-xs text-foreground leading-none">{userName}</p>
-              <p className="text-[11px] text-muted-foreground mt-0.5">{email}</p>
+              <p className="text-[12px] text-muted-foreground mt-0.5">{email}</p>
             </div>
           </div>
         );
@@ -72,20 +72,20 @@ export function AuditLogsTableClient({ initialLogs }: AuditLogsTableClientProps)
         const action = row.original.action;
         if (action === "USER_LOGIN") {
           return (
-            <Badge variant="outline" className="bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20 gap-1 text-[11px]">
+            <Badge variant="outline" className="bg-good-soft text-good border-good/25 gap-1 text-[12px]">
               <LogIn className="h-3 w-3" /> Logged In
             </Badge>
           );
         }
         if (action === "USER_LOGOUT") {
           return (
-            <Badge variant="outline" className="bg-slate-500/10 text-slate-600 dark:text-slate-400 border-slate-500/20 gap-1 text-[11px]">
+            <Badge variant="outline" className="bg-muted text-muted-foreground border-border gap-1 text-[12px]">
               <LogOut className="h-3 w-3" /> Logged Out
             </Badge>
           );
         }
         return (
-          <Badge variant="outline" className="bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/20 gap-1 text-[11px] font-mono">
+          <Badge variant="outline" className="bg-note-soft text-note border-note/25 gap-1 text-[12px] tabular-nums">
             <Shield className="h-3 w-3" /> {action}
           </Badge>
         );
@@ -103,10 +103,10 @@ export function AuditLogsTableClient({ initialLogs }: AuditLogsTableClientProps)
         return (
           <div className="space-y-0.5 text-xs">
             <div className="flex items-center gap-1.5 font-medium text-foreground">
-              {isMobile ? <Smartphone className="h-3.5 w-3.5 text-purple-500" /> : <Laptop className="h-3.5 w-3.5 text-blue-500" />}
+              {isMobile ? <Smartphone className="h-3.5 w-3.5 text-note" /> : <Laptop className="h-3.5 w-3.5 text-note" />}
               <span>{device}</span>
             </div>
-            <p className="text-[10px] font-mono text-muted-foreground">IP: {ip}</p>
+            <p className="text-[11px] tabular-nums text-muted-foreground">IP: {ip}</p>
           </div>
         );
       },
@@ -119,7 +119,7 @@ export function AuditLogsTableClient({ initialLogs }: AuditLogsTableClientProps)
         return (
           <button
             onClick={() => setSelectedDetails(details)}
-            className="text-[11px] font-mono text-blue-600 dark:text-blue-400 hover:underline flex items-center gap-1"
+            className="text-[12px] tabular-nums text-note hover:underline flex items-center gap-1"
           >
             <Terminal className="h-3 w-3" /> View Details
           </button>
@@ -136,7 +136,7 @@ export function AuditLogsTableClient({ initialLogs }: AuditLogsTableClientProps)
           onClick={() => setActiveTab("all")}
           className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors flex items-center gap-1.5 ${
             activeTab === "all"
-              ? "bg-blue-600 text-white shadow-xs"
+              ? "bg-primary text-primary-foreground"
               : "bg-muted/60 text-muted-foreground hover:bg-muted"
           }`}
         >
@@ -146,7 +146,7 @@ export function AuditLogsTableClient({ initialLogs }: AuditLogsTableClientProps)
           onClick={() => setActiveTab("login")}
           className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors flex items-center gap-1.5 ${
             activeTab === "login"
-              ? "bg-emerald-600 text-white shadow-xs"
+              ? "bg-primary text-primary-foreground"
               : "bg-muted/60 text-muted-foreground hover:bg-muted"
           }`}
         >
@@ -156,7 +156,7 @@ export function AuditLogsTableClient({ initialLogs }: AuditLogsTableClientProps)
           onClick={() => setActiveTab("admin")}
           className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors flex items-center gap-1.5 ${
             activeTab === "admin"
-              ? "bg-indigo-600 text-white shadow-xs"
+              ? "bg-primary text-primary-foreground"
               : "bg-muted/60 text-muted-foreground hover:bg-muted"
           }`}
         >
@@ -169,11 +169,11 @@ export function AuditLogsTableClient({ initialLogs }: AuditLogsTableClientProps)
 
       {/* JSON Payload Modal */}
       {selectedDetails && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xs p-4 animate-in fade-in">
-          <div className="w-full max-w-lg rounded-xl border bg-card p-6 shadow-2xl space-y-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0f1938]/60 backdrop-blur-[2px] p-4 overlay-enter">
+          <div className="w-full max-w-lg rounded-xl border bg-card p-6 dialog-enter shadow-2xl space-y-4">
             <div className="flex items-center justify-between">
               <h3 className="text-base font-semibold flex items-center gap-2">
-                <Terminal className="h-4 w-4 text-blue-500" /> Activity Details Payload
+                <Terminal className="h-4 w-4 text-note" /> Activity Details Payload
               </h3>
               <button
                 onClick={() => setSelectedDetails(null)}

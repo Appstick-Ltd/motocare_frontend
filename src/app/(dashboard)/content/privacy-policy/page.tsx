@@ -21,9 +21,9 @@ export default async function PrivacyPolicyPage() {
   const defaultDoc = `# MotoCare Privacy Policy\n\nEffective Date: January 1, 2026\n\nAt MotoCare, we prioritize user data confidentiality and vehicle telemetry security. This Privacy Policy details how we collect, store, and process your telemetry data...`;
 
   return (
-    <div className="space-y-6 animate-in fade-in duration-200">
+    <div className="space-y-6 page-enter">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight">Privacy Policy</h1>
+        <h1 className="page-title">Privacy Policy</h1>
         <p className="text-xs text-muted-foreground mt-1">Manage public privacy terms for MotoCare mobile app.</p>
       </div>
 

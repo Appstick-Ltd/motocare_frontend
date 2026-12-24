@@ -51,14 +51,14 @@ export default async function VehiclesPage() {
   }
 
   return (
-    <div className="space-y-6 animate-in fade-in duration-200">
+    <div className="space-y-6 page-enter">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-extrabold tracking-tight text-white">
+          <h1 className="page-title">
             Vehicle Inventory &amp; Registry
           </h1>
-          <p className="text-xs text-slate-400 mt-1">
-            Real-time telemetry, model specifications, odometer readings, and owner profiles from <span className="font-mono text-orange-400">public.vehicles</span>.
+          <p className="text-xs text-muted-foreground mt-1">
+            Real-time telemetry, model specifications, odometer readings, and owner profiles from <span className="tabular-nums text-brand">public.vehicles</span>.
           </p>
         </div>
       </div>

@@ -23,17 +23,17 @@ export default async function AdminsPage() {
     .order("created_at", { ascending: false });
 
   return (
-    <div className="space-y-6 animate-in fade-in duration-200">
+    <div className="space-y-6 page-enter">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-extrabold tracking-tight text-white">
+          <h1 className="page-title">
             Administrative Privileges &amp; Access Control
           </h1>
-          <p className="text-xs text-slate-400 mt-1">
+          <p className="text-xs text-muted-foreground mt-1">
             Restricted area: Read-only overview of Super Admin, Admin, and Moderator records from the database.
           </p>
         </div>
-        <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-purple-500/10 text-purple-400 font-semibold text-xs border border-purple-500/20 shadow-xs">
+        <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-note-soft text-note font-semibold text-xs border border-note/25 whitespace-nowrap">
           <ShieldAlert className="h-4 w-4" /> Super Admin Access Verified
         </div>
       </div>

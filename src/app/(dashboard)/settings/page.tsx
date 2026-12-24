@@ -13,9 +13,9 @@ export default async function SettingsPage() {
   await requireAdminSession();
 
   return (
-    <div className="space-y-6 animate-in fade-in duration-200">
+    <div className="space-y-6 page-enter">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight">System & Telemetry Settings</h1>
+        <h1 className="page-title">System & Telemetry Settings</h1>
         <p className="text-xs text-muted-foreground mt-1">
           Global application flags, environment metadata, and security parameters.
         </p>
@@ -25,7 +25,7 @@ export default async function SettingsPage() {
         <Card>
           <CardHeader>
             <CardTitle className="text-base flex items-center gap-2">
-              <Database className="h-4 w-4 text-blue-500" /> Backend Infrastructure
+              <Database className="h-4 w-4 text-note" /> Backend Infrastructure
             </CardTitle>
             <CardDescription>Supabase PostgreSQL & Auth telemetry configuration</CardDescription>
           </CardHeader>
@@ -40,7 +40,7 @@ export default async function SettingsPage() {
             </div>
             <div className="flex justify-between py-2 border-b">
               <span className="text-muted-foreground">Auth Client Strategy:</span>
-              <span className="font-mono text-[11px]">@supabase/ssr Cookie Session</span>
+              <span className="tabular-nums text-[12px]">@supabase/ssr Cookie Session</span>
             </div>
             <div className="flex justify-between py-2">
               <span className="text-muted-foreground">Service Role Key Isolation:</span>
@@ -52,7 +52,7 @@ export default async function SettingsPage() {
         <Card>
           <CardHeader>
             <CardTitle className="text-base flex items-center gap-2">
-              <Smartphone className="h-4 w-4 text-purple-500" /> MotoCare Mobile Platform
+              <Smartphone className="h-4 w-4 text-note" /> MotoCare Mobile Platform
             </CardTitle>
             <CardDescription>Target client app integration settings</CardDescription>
           </CardHeader>
@@ -71,7 +71,7 @@ export default async function SettingsPage() {
             </div>
             <div className="flex justify-between py-2">
               <span className="text-muted-foreground">Audit Trail Log Mode:</span>
-              <span className="font-semibold text-emerald-500">Full Comprehensive</span>
+              <span className="font-semibold text-good">Full Comprehensive</span>
             </div>
           </CardContent>
         </Card>

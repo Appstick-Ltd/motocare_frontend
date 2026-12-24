@@ -50,8 +50,8 @@ export function ConfirmDialog({
     isLoading || (requireTypingConfirmation && typedInput.trim() !== expectedText);
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xs p-4 animate-in fade-in duration-200">
-      <div className="w-full max-w-md rounded-xl border bg-card p-6 shadow-2xl space-y-4">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0f1938]/60 backdrop-blur-[2px] p-4 overlay-enter">
+      <div className="w-full max-w-md rounded-xl border bg-card p-6 dialog-enter shadow-2xl space-y-4">
         <div className="flex items-center gap-3">
           <div
             className={`p-2.5 rounded-full ${
@@ -76,7 +76,7 @@ export function ConfirmDialog({
               value={typedInput}
               onChange={(e) => setTypedInput(e.target.value)}
               placeholder={`Type "${expectedText}"`}
-              className="w-full h-9 rounded-md border border-input bg-transparent px-3 py-1 text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-ring"
+              className="w-full h-9 rounded-md border border-input bg-transparent px-3 py-1 text-sm focus:outline-none focus:ring-2 focus:ring-ring"
             />
           </div>
         )}

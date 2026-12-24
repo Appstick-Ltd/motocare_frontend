@@ -2,6 +2,7 @@
 
 import React, { useEffect } from "react";
 import { Button } from "@/components/ui/button";
+import { siteFonts } from "@/components/landing/theme";
 import { AlertCircle, RefreshCw } from "lucide-react";
 
 export default function ErrorPage({
@@ -16,14 +17,14 @@ export default function ErrorPage({
   }, [error]);
 
   return (
-    <div className="min-h-screen w-full flex items-center justify-center bg-background p-4 text-foreground">
-      <div className="max-w-md w-full text-center space-y-6 bg-card border p-8 rounded-2xl shadow-xl">
-        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-destructive/15 text-destructive">
+    <div className={`${siteFonts} min-h-screen w-full flex items-center justify-center bg-background p-4 text-foreground`}>
+      <div className="max-w-md w-full text-center space-y-6 page-enter rounded-2xl bg-card p-8">
+        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-lg bg-bad-soft text-bad">
           <AlertCircle className="h-8 w-8" />
         </div>
         <div className="space-y-2">
-          <h1 className="text-2xl font-bold tracking-tight">An Error Occurred</h1>
-          <p className="text-xs text-muted-foreground">
+          <h1 className="page-title">An Error Occurred</h1>
+          <p className="text-sm text-muted-foreground">
             A system runtime exception occurred while rendering this view.
           </p>
         </div>

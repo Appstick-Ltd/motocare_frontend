@@ -10,13 +10,13 @@ export function Providers({ children }: { children: ReactNode }) {
   return (
     <ThemeProvider
       attribute="class"
-      defaultTheme="dark"
+      defaultTheme="light"
       enableSystem={false}
       disableTransitionOnChange
     >
       <QueryProvider>
         <NextTopLoader
-          color="#f97316"
+          color="#eb8d00"
           initialPosition={0.08}
           crawlSpeed={200}
           height={3.5}
@@ -24,7 +24,7 @@ export function Providers({ children }: { children: ReactNode }) {
           showSpinner={true}
           easing="ease"
           speed={200}
-          shadow="0 0 12px #f97316,0 0 6px #ea580c"
+          shadow={false}
           zIndex={99999}
         />
         {children}

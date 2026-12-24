@@ -1,35 +1,23 @@
-import React from "react";
 import Image from "next/image";
+import { siteFonts } from "@/components/landing/theme";
 
 export default function RootLoading() {
   return (
-    <div className="min-h-screen w-full flex flex-col items-center justify-center bg-[#06080F] relative overflow-hidden">
-      {/* Dynamic Glow */}
-      <div
-        className="absolute w-72 h-72 rounded-full pointer-events-none opacity-20 blur-3xl animate-pulse"
-        style={{ background: "radial-gradient(circle, #EB8D00 0%, transparent 70%)" }}
-      />
-
-      <div className="relative z-10 flex flex-col items-center gap-5">
-        <div className="relative h-16 w-16 flex items-center justify-center rounded-2xl bg-white/5 border border-white/10 shadow-2xl p-2.5">
-          <Image
-            src="/logo.png"
-            alt="MotoCare Logo"
-            width={48}
-            height={48}
-            className="h-full w-full object-contain animate-bounce"
-            priority
-          />
-          <div className="absolute -inset-1 rounded-2xl border border-orange-500/40 animate-ping pointer-events-none opacity-40" />
-        </div>
-
-        <div className="flex items-center gap-2">
-          <div className="w-4 h-4 border-2 border-orange-500 border-t-transparent rounded-full animate-spin" />
-          <span className="text-sm font-bold text-slate-300 tracking-wide">
-            Loading Moto<span className="text-orange-500">Care</span>...
-          </span>
-        </div>
-      </div>
+    <div
+      role="status"
+      className={`${siteFonts} flex min-h-screen w-full flex-col items-center justify-center gap-6 bg-background text-foreground`}
+    >
+      <Image src="/logo.png" alt="MotoCare Logo" width={72} height={72} className="size-18" priority />
+      {/* A road that keeps moving while the page is on its way. */}
+      <span className="block h-3.5 w-56 overflow-hidden rounded-full bg-[#17244c]">
+        <span
+          className="road-run block h-full w-[calc(100%+2rem)]"
+          style={{
+            background: "linear-gradient(90deg, #ffb84d 55%, transparent 55%) 0 50% / 2rem 2px repeat-x",
+          }}
+        />
+      </span>
+      <span className="font-semibold">Loading MotoCare...</span>
     </div>
   );
 }

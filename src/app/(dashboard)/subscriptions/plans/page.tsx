@@ -97,9 +97,9 @@ export default async function SubscriptionPlansPage() {
   ];
 
   return (
-    <div className="space-y-8 animate-in fade-in duration-200 pb-8">
+    <div className="space-y-8 page-enter pb-8">
       <div>
-        <h1 className="text-2xl font-black tracking-tight text-foreground">
+        <h1 className="page-title">
           Subscription Plans & Multi-Currency Pricing
         </h1>
         <p className="text-xs text-muted-foreground mt-1 font-medium">

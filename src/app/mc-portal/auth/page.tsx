@@ -10,23 +10,19 @@ import { loginSchema, LoginInput } from "@/lib/validations";
 import { createClient } from "@/lib/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import {
-  ShieldCheck,
-  Lock,
-  Mail,
-  AlertCircle,
-  ArrowRight,
-  Shield,
-  FileText,
-  Info,
-} from "lucide-react";
+import { ShieldCheck, AlertCircle, ArrowRight } from "lucide-react";
 import { toast } from "sonner";
 import { motion } from "framer-motion";
+import { LoginDrive, type LoginStep } from "@/components/auth/LoginDrive";
+import { siteTheme } from "@/components/landing/theme";
+import { useCalm } from "@/components/landing/useCalm";
 
 export default function AdminAuthPage() {
   const router = useRouter();
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
+  const [focused, setFocused] = useState<LoginStep>("start");
+  const calm = useCalm();
 
   const {
     register,
@@ -85,167 +81,125 @@ export default function AdminAuthPage() {
     }
   };
 
+  const field =
+    "h-13 rounded-lg border-transparent bg-(--sky) px-4 text-base shadow-none placeholder:text-(--soft) focus-visible:ring-0";
+  const step = isLoading ? "entering" : focused;
+
   return (
-    <div className="min-h-screen w-full flex flex-col items-center justify-center relative overflow-hidden bg-[#06080F]">
-      {/* Dynamic Background Glows */}
-      <div
-        className="absolute -top-32 -left-32 w-96 h-96 rounded-full pointer-events-none opacity-30 blur-3xl"
-        style={{ background: "radial-gradient(circle, #EB8D00 0%, transparent 70%)" }}
-      />
-      <div
-        className="absolute -bottom-32 -right-32 w-96 h-96 rounded-full pointer-events-none opacity-25 blur-3xl"
-        style={{ background: "radial-gradient(circle, #FF5E13 0%, transparent 70%)" }}
-      />
-      <div
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full pointer-events-none opacity-10 blur-3xl"
-        style={{ background: "radial-gradient(circle, #3B82F6 0%, transparent 70%)" }}
-      />
+    <div className={`${siteTheme} relative min-h-svh overflow-hidden`}>
+      <div className="absolute inset-x-0 top-0 h-[44svh] lg:h-full">
+        <LoginDrive step={step} />
+        {/* Keeps the form readable on top of the city. */}
+        <div className="absolute inset-0 bg-[linear-gradient(transparent_55%,var(--sky))] lg:bg-[linear-gradient(90deg,var(--sky)_14%,color-mix(in_srgb,var(--sky)_70%,transparent)_36%,transparent_56%)]" />
+        <div className="absolute inset-x-0 top-0 h-40 bg-[linear-gradient(var(--peach),transparent)]" />
+      </div>
 
-      {/* Grid Overlay */}
-      <div
-        className="absolute inset-0 pointer-events-none opacity-[0.04]"
-        style={{
-          backgroundSize: "40px 40px",
-          backgroundImage:
-            "linear-gradient(to right, rgba(255,255,255,0.6) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.6) 1px, transparent 1px)",
-        }}
-      />
-
-      {/* Card Container */}
-      <motion.div
-        initial={{ opacity: 0, y: 20, scale: 0.98 }}
-        animate={{ opacity: 1, y: 0, scale: 1 }}
-        transition={{ duration: 0.45, ease: "easeOut" }}
-        className="relative z-10 w-full max-w-md px-4"
-      >
-        <div className="relative rounded-3xl p-8 backdrop-blur-2xl bg-slate-900/80 border border-white/10 shadow-2xl">
+      <div className="landing-wrap relative flex min-h-svh flex-col justify-between gap-8 pb-7 pt-[28svh] lg:pt-10">
+        <motion.main
+          initial={calm ? false : { opacity: 0, y: 28 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+          className="mx-auto w-full max-w-[27rem] rounded-[10px] bg-white p-7 shadow-[0_30px_60px_-24px_rgba(23,36,76,.45)] md:p-9 lg:mx-0 lg:my-auto"
+        >
           {/* Header & Logo */}
-          <div className="text-center mb-8">
-            <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl p-2.5 bg-white/5 border border-white/10 shadow-inner">
-              <Image
-                src="/logo.png"
-                alt="MotoCare Logo"
-                width={52}
-                height={52}
-                className="h-full w-full object-contain drop-shadow"
-                priority
-              />
-            </div>
-
-            <h1 className="text-2xl font-bold tracking-tight text-white">
-              Moto<span className="text-orange-500">Care</span> Admin
-            </h1>
-            <p className="text-xs text-slate-400 mt-1 font-medium tracking-wide">
-              Authorized Administrative Access Portal
-            </p>
-          </div>
+          <Image src="/logo.png" alt="MotoCare Logo" width={56} height={56} className="size-14" priority />
+          <h1 className="font-display mt-5 text-[3.2rem] leading-none">MotoCare Admin</h1>
+          <p className="mt-2 text-(--soft)">Authorized Administrative Access Portal</p>
 
           {/* Error Message */}
           {errorMsg && (
             <motion.div
-              initial={{ opacity: 0, y: -6 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="flex items-center gap-2 p-3 rounded-xl mb-5 text-xs bg-red-500/10 border border-red-500/20 text-red-300"
+              role="alert"
+              initial={calm ? false : { x: -10 }}
+              animate={{ x: 0 }}
+              transition={{ type: "spring", stiffness: 700, damping: 12 }}
+              className="mt-6 flex items-center gap-2.5 rounded-[10px] bg-[#fdeaea] p-3.5 text-sm font-medium text-[#b4232a]"
             >
-              <AlertCircle className="h-4 w-4 shrink-0 text-red-400" />
+              <AlertCircle className="size-4.5 shrink-0" />
               <span>{errorMsg}</span>
             </motion.div>
           )}
 
           {/* Form */}
-          <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" suppressHydrationWarning>
-            <div className="space-y-1.5">
-              <label className="text-xs font-semibold text-slate-300 flex items-center gap-1.5 uppercase tracking-wider">
-                <Mail className="h-3.5 w-3.5 text-orange-500" />
+          <form onSubmit={handleSubmit(onSubmit)} className="mt-7 grid gap-5" suppressHydrationWarning>
+            <div>
+              <label htmlFor="admin-email" className="font-semibold">
                 Admin Email
               </label>
               <Input
                 {...register("email")}
+                id="admin-email"
                 type="email"
                 placeholder="admin@motocare.com"
-                className="h-11 bg-black/40 border-white/10 text-white placeholder:text-slate-500 focus:border-orange-500 focus:ring-1 focus:ring-orange-500 rounded-xl text-sm"
+                onFocus={() => setFocused("email")}
+                aria-invalid={Boolean(errors.email)}
+                className={`mt-2 ${field}`}
               />
               {errors.email && (
-                <p className="text-[11px] text-red-400">{errors.email.message}</p>
+                <p className="mt-1.5 text-sm text-[#b4232a]">{errors.email.message}</p>
               )}
             </div>
 
-            <div className="space-y-1.5">
-              <label className="text-xs font-semibold text-slate-300 flex items-center gap-1.5 uppercase tracking-wider">
-                <Lock className="h-3.5 w-3.5 text-orange-500" />
+            <div>
+              <label htmlFor="admin-password" className="font-semibold">
                 Password
               </label>
               <Input
                 {...register("password")}
+                id="admin-password"
                 type="password"
                 placeholder="••••••••••••"
-                className="h-11 bg-black/40 border-white/10 text-white placeholder:text-slate-500 focus:border-orange-500 focus:ring-1 focus:ring-orange-500 rounded-xl text-sm"
+                onFocus={() => setFocused("password")}
+                aria-invalid={Boolean(errors.password)}
+                className={`mt-2 ${field}`}
               />
               {errors.password && (
-                <p className="text-[11px] text-red-400">{errors.password.message}</p>
+                <p className="mt-1.5 text-sm text-[#b4232a]">{errors.password.message}</p>
               )}
             </div>
 
             <Button
               type="submit"
               disabled={isLoading}
-              className="w-full h-11 rounded-xl font-bold text-sm text-white mt-3 bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 transition-all duration-200 shadow-lg shadow-orange-500/20 cursor-pointer border-0"
+              className="mt-1 h-13 w-full cursor-pointer rounded-lg bg-(--navy) text-base font-semibold text-white shadow-none hover:bg-[#243569] active:scale-100"
             >
               {isLoading ? (
-                <span className="flex items-center justify-center gap-2">
-                  <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                <>
+                  <span className="size-4 animate-spin rounded-full border-2 border-white/30 border-t-(--glow)" />
                   Authenticating...
-                </span>
+                </>
               ) : (
-                <span className="flex items-center justify-center gap-2">
-                  Sign In to Dashboard <ArrowRight className="h-4 w-4" />
-                </span>
+                <>
+                  Sign In to Dashboard <ArrowRight className="text-(--glow)" />
+                </>
               )}
             </Button>
           </form>
 
           {/* Security badge */}
-          <div className="mt-6 pt-5 text-center border-t border-white/5">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-medium text-slate-400 bg-white/5 border border-white/5">
-              <ShieldCheck className="h-3.5 w-3.5 text-emerald-400" />
-              <span>Protected by Supabase SSR & RLS</span>
-            </div>
-          </div>
-        </div>
-      </motion.div>
+          <p className="mt-6 flex items-center gap-2 text-sm text-(--soft)">
+            <ShieldCheck className="size-4.5 text-[#0f9b7e]" /> Protected by Supabase SSR &amp; RLS
+          </p>
+        </motion.main>
 
-      {/* Footer Legal Links */}
-      <footer className="relative z-10 mt-8 flex flex-col items-center gap-3">
-        <div className="flex items-center gap-4 text-xs font-medium">
-          <Link
-            href="/privacy-policy"
-            className="flex items-center gap-1 text-slate-400 hover:text-orange-400 transition-colors"
-          >
-            <Shield className="h-3.5 w-3.5" />
-            Privacy Policy
-          </Link>
-          <span className="text-slate-700">•</span>
-          <Link
-            href="/terms-condition"
-            className="flex items-center gap-1 text-slate-400 hover:text-orange-400 transition-colors"
-          >
-            <FileText className="h-3.5 w-3.5" />
-            Terms & Conditions
-          </Link>
-          <span className="text-slate-700">•</span>
-          <Link
-            href="/about-us"
-            className="flex items-center gap-1 text-slate-400 hover:text-orange-400 transition-colors"
-          >
-            <Info className="h-3.5 w-3.5" />
-            About Us
-          </Link>
-        </div>
-
-        <p className="text-[11px] text-slate-500">
-          © {new Date().getFullYear()} MotoCare · All rights reserved
-        </p>
-      </footer>
+        {/* Footer Legal Links */}
+        <footer className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm lg:max-w-[27rem] lg:justify-start">
+          {[
+            ["/privacy-policy", "Privacy Policy"],
+            ["/terms-condition", "Terms & Conditions"],
+            ["/about-us", "About Us"],
+          ].map(([href, label]) => (
+            <Link
+              key={href}
+              href={href}
+              className="font-medium decoration-(--amber) decoration-2 underline-offset-6 hover:underline"
+            >
+              {label}
+            </Link>
+          ))}
+          <p className="text-(--soft)">© {new Date().getFullYear()} MotoCare. All rights reserved</p>
+        </footer>
+      </div>
     </div>
   );
 }

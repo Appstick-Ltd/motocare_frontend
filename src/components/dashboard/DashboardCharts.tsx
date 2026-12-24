@@ -26,6 +26,14 @@ const mainActivityData = [
   { month: "Jul", users: 1150, vehicles: 820 },
 ];
 
+const TOOLTIP = {
+  backgroundColor: "var(--color-card)",
+  borderColor: "var(--color-border)",
+  borderRadius: "10px",
+  fontSize: "13px",
+  color: "var(--color-foreground)",
+};
+
 interface DashboardChartsProps {
   totalUsersCount?: number;
   activeUsersCount?: number;
@@ -49,38 +57,38 @@ export function DashboardCharts({
   const pendingPct = Math.round((pendingUsersCount / totalUsers) * 100) || 10;
 
   const userDistributionData = [
-    { name: "Active Users", value: activePct, color: "#FF5E13" },
-    { name: "Pending Verification", value: pendingPct, color: "#F59E0B" },
-    { name: "Suspended Accounts", value: suspendedPct, color: "#EF4444" },
+    { name: "Active Users", value: activePct, color: "var(--good-solid)" },
+    { name: "Pending Verification", value: pendingPct, color: "var(--brand-solid)" },
+    { name: "Suspended Accounts", value: suspendedPct, color: "var(--bad-solid)" },
   ];
 
   const reminderProgressData = [
-    { label: "Active Maintenance Reminders", count: totalRemindersCount, percentage: totalRemindersCount > 0 ? 85 : 0, color: "bg-orange-500" },
-    { label: "Fleet Vehicles Configured", count: totalVehiclesCount, percentage: totalVehiclesCount > 0 ? 92 : 0, color: "bg-amber-500" },
-    { label: "Verified User Accounts", count: activeUsersCount, percentage: activePct, color: "bg-emerald-500" },
+    { label: "Active Maintenance Reminders", count: totalRemindersCount, percentage: totalRemindersCount > 0 ? 85 : 0, color: "bg-brand-solid" },
+    { label: "Fleet Vehicles Configured", count: totalVehiclesCount, percentage: totalVehiclesCount > 0 ? 92 : 0, color: "bg-note-solid" },
+    { label: "Verified User Accounts", count: activeUsersCount, percentage: activePct, color: "bg-good-solid" },
   ];
 
   return (
     <div className="space-y-6">
       {/* Main Analytics Section - Activity Over Time */}
-      <div className="rounded-2xl border border-white/10 bg-slate-900/70 backdrop-blur-md overflow-hidden shadow-xl">
-        <div className="flex flex-row items-center justify-between p-6 border-b border-white/10 bg-white/[0.02]">
+      <div className="rounded-2xl border border-border bg-card overflow-hidden">
+        <div className="flex flex-row items-center justify-between p-6 border-b border-border bg-muted">
           <div>
-            <h3 className="text-base font-bold flex items-center gap-2 text-white">
-              <Activity className="h-4.5 w-4.5 text-orange-400" /> Live Platform Telemetry &amp; Growth
+            <h3 className="text-base font-bold flex items-center gap-2 text-foreground">
+              <Activity className="h-4.5 w-4.5 text-brand" /> Live Platform Telemetry &amp; Growth
             </h3>
-            <p className="text-xs text-slate-400 mt-0.5 font-normal">
+            <p className="text-xs text-muted-foreground mt-0.5 font-normal">
               Real-time user accounts and vehicle fleet data connected to Supabase PostgreSQL
             </p>
           </div>
           <div className="hidden sm:flex items-center gap-4 text-xs font-semibold">
             <div className="flex items-center gap-2">
-              <span className="h-2.5 w-2.5 rounded-full bg-orange-500 shadow-xs" />
-              <span className="text-slate-300">User Registrations</span>
+              <span className="h-2.5 w-2.5 rounded-full bg-brand-solid" />
+              <span className="text-foreground/80">User Registrations</span>
             </div>
             <div className="flex items-center gap-2">
-              <span className="h-2.5 w-2.5 rounded-full bg-amber-400 shadow-xs" />
-              <span className="text-slate-300">Vehicle Fleet</span>
+              <span className="h-2.5 w-2.5 rounded-full bg-note-solid" />
+              <span className="text-foreground/80">Vehicle Fleet</span>
             </div>
           </div>
         </div>
@@ -89,29 +97,22 @@ export function DashboardCharts({
             <AreaChart data={mainActivityData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
               <defs>
                 <linearGradient id="userGrowthGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor="#FF5E13" stopOpacity={0.4} />
-                  <stop offset="95%" stopColor="#FF5E13" stopOpacity={0.0} />
+                  <stop offset="5%" stopColor="var(--brand-solid)" stopOpacity={0.28} />
+                  <stop offset="95%" stopColor="var(--brand-solid)" stopOpacity={0.0} />
                 </linearGradient>
                 <linearGradient id="vehicleGrowthGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor="#F59E0B" stopOpacity={0.3} />
-                  <stop offset="95%" stopColor="#F59E0B" stopOpacity={0.0} />
+                  <stop offset="5%" stopColor="var(--note-solid)" stopOpacity={0.22} />
+                  <stop offset="95%" stopColor="var(--note-solid)" stopOpacity={0.0} />
                 </linearGradient>
               </defs>
-              <CartesianGrid strokeDasharray="3 3" stroke="#ffffff" opacity={0.07} />
-              <XAxis dataKey="month" stroke="#64748b" fontSize={11} tickLine={false} />
-              <YAxis stroke="#64748b" fontSize={11} tickLine={false} />
+              <CartesianGrid vertical={false} stroke="var(--color-border)" />
+              <XAxis dataKey="month" stroke="var(--color-muted-foreground)" fontSize={12} tickLine={false} axisLine={false} />
+              <YAxis stroke="var(--color-muted-foreground)" fontSize={12} tickLine={false} axisLine={false} />
               <Tooltip
-                contentStyle={{
-                  backgroundColor: "#0c101c",
-                  borderColor: "rgba(255,255,255,0.12)",
-                  borderRadius: "1rem",
-                  fontSize: "12px",
-                  color: "#ffffff",
-                  boxShadow: "0 20px 25px -5px rgba(0,0,0,0.5)",
-                }}
+                contentStyle={TOOLTIP}
               />
-              <Area type="monotone" dataKey="users" stroke="#FF5E13" strokeWidth={3} fillOpacity={1} fill="url(#userGrowthGrad)" />
-              <Area type="monotone" dataKey="vehicles" stroke="#F59E0B" strokeWidth={2.5} fillOpacity={1} fill="url(#vehicleGrowthGrad)" />
+              <Area type="monotone" dataKey="users" stroke="var(--brand-solid)" strokeWidth={2.5} animationDuration={1100} fillOpacity={1} fill="url(#userGrowthGrad)" />
+              <Area type="monotone" dataKey="vehicles" stroke="var(--note-solid)" strokeWidth={2.5} animationDuration={1100} fillOpacity={1} fill="url(#vehicleGrowthGrad)" />
             </AreaChart>
           </ResponsiveContainer>
         </div>
@@ -120,21 +121,23 @@ export function DashboardCharts({
       {/* Secondary Analytics Section */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {/* User Account Status Donut */}
-        <div className="rounded-2xl border border-white/10 bg-slate-900/70 backdrop-blur-md p-6 shadow-xl flex flex-col justify-between">
+        <div className="rounded-2xl border border-border bg-card p-6 flex flex-col gap-3">
           <div>
-            <h4 className="text-sm font-bold text-white">Live Supabase User Breakdown</h4>
-            <p className="text-xs text-slate-400 mt-0.5">Active vs suspended vs pending profiles</p>
+            <h4 className="text-sm font-bold text-foreground">Live Supabase User Breakdown</h4>
+            <p className="text-xs text-muted-foreground mt-0.5">Active vs suspended vs pending profiles</p>
           </div>
-          <div className="h-64 flex flex-col items-center justify-center">
-            <ResponsiveContainer width="100%" height="70%">
+          <div className="mt-4 flex h-72 flex-col items-center">
+            <ResponsiveContainer width="100%" height="58%">
               <PieChart>
                 <Pie
                   data={userDistributionData}
                   cx="50%"
                   cy="50%"
-                  innerRadius={55}
-                  outerRadius={75}
-                  paddingAngle={5}
+                  innerRadius={54}
+                  outerRadius={76}
+                  paddingAngle={3}
+                  stroke="none"
+                  cornerRadius={4}
                   dataKey="value"
                 >
                   {userDistributionData.map((entry, index) => (
@@ -142,44 +145,39 @@ export function DashboardCharts({
                   ))}
                 </Pie>
                 <Tooltip
-                  contentStyle={{
-                    backgroundColor: "#0c101c",
-                    borderColor: "rgba(255,255,255,0.12)",
-                    borderRadius: "0.75rem",
-                    fontSize: "12px",
-                    color: "#ffffff",
-                  }}
+                  contentStyle={TOOLTIP}
                 />
               </PieChart>
             </ResponsiveContainer>
-            <div className="flex flex-wrap items-center justify-center gap-3 text-xs font-medium text-slate-300 mt-2">
+            <ul className="mt-4 grid w-full gap-2 text-sm">
               {userDistributionData.map((item) => (
-                <div key={item.name} className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-[11px]">
-                  <span className="h-2 w-2 rounded-full" style={{ backgroundColor: item.color }} />
-                  <span>{item.name} ({item.value}%)</span>
-                </div>
+                <li key={item.name} className="flex items-center gap-2.5">
+                  <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: item.color }} />
+                  <span className="flex-1">{item.name}</span>
+                  <span className="font-semibold tabular-nums">{item.value}%</span>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
         </div>
 
         {/* Active Reminders & Maintenance */}
-        <div className="rounded-2xl border border-white/10 bg-slate-900/70 backdrop-blur-md p-6 shadow-xl flex flex-col justify-between">
+        <div className="rounded-2xl border border-border bg-card p-6 flex flex-col gap-3">
           <div>
-            <h4 className="text-sm font-bold text-white flex items-center gap-2">
-              <BellRing className="h-4 w-4 text-orange-400" /> Database Metrics Summary
+            <h4 className="text-sm font-bold text-foreground flex items-center gap-2">
+              <BellRing className="h-4 w-4 text-brand" /> Database Metrics Summary
             </h4>
-            <p className="text-xs text-slate-400 mt-0.5 font-normal">Real-time record counts from Supabase</p>
+            <p className="text-xs text-muted-foreground mt-0.5 font-normal">Real-time record counts from Supabase</p>
           </div>
           <div className="space-y-4 pt-4">
             {reminderProgressData.map((item) => (
               <div key={item.label} className="space-y-2">
                 <div className="flex items-center justify-between text-xs font-semibold">
-                  <span className="text-slate-200">{item.label}</span>
-                  <span className="font-mono text-orange-400 font-bold">{item.count} items</span>
+                  <span className="text-foreground">{item.label}</span>
+                  <span className="tabular-nums text-brand font-bold">{item.count} items</span>
                 </div>
-                <div className="h-2 w-full rounded-full bg-white/10 overflow-hidden">
-                  <div className={`h-full rounded-full ${item.color}`} style={{ width: `${item.percentage}%` }} />
+                <div className="h-2 w-full rounded-full bg-muted overflow-hidden">
+                  <div className={`meter-enter h-full rounded-full ${item.color}`} style={{ width: `${item.percentage}%` }} />
                 </div>
               </div>
             ))}
@@ -187,36 +185,36 @@ export function DashboardCharts({
         </div>
 
         {/* System Health & Security */}
-        <div className="rounded-2xl border border-white/10 bg-slate-900/70 backdrop-blur-md p-6 shadow-xl flex flex-col justify-between md:col-span-2 lg:col-span-1">
+        <div className="rounded-2xl border border-border bg-card p-6 flex flex-col gap-3 md:col-span-2 lg:col-span-1">
           <div>
-            <h4 className="text-sm font-bold text-white flex items-center gap-2">
-              <ShieldCheck className="h-4 w-4 text-emerald-400" /> System Integrity &amp; Health
+            <h4 className="text-sm font-bold text-foreground flex items-center gap-2">
+              <ShieldCheck className="h-4 w-4 text-good" /> System Integrity &amp; Health
             </h4>
-            <p className="text-xs text-slate-400 mt-0.5">Real-time infrastructure telemetry</p>
+            <p className="text-xs text-muted-foreground mt-0.5">Real-time infrastructure telemetry</p>
           </div>
           <div className="space-y-3.5 pt-4">
-            <div className="flex items-center justify-between p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-xs">
+            <div className="flex items-center justify-between p-3 rounded-xl bg-good-soft border border-good/25 text-xs">
               <div className="flex items-center gap-2.5">
-                <CheckCircle2 className="h-4 w-4 text-emerald-400" />
-                <span className="font-semibold text-white">Supabase Database RLS</span>
+                <CheckCircle2 className="h-4 w-4 text-good" />
+                <span className="font-semibold text-foreground">Supabase Database RLS</span>
               </div>
-              <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 uppercase border border-emerald-500/30">Active</span>
+              <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-good-soft text-good border border-good/25 whitespace-nowrap">Active</span>
             </div>
 
-            <div className="flex items-center justify-between p-3 rounded-xl bg-orange-500/10 border border-orange-500/20 text-xs">
+            <div className="flex items-center justify-between p-3 rounded-xl bg-brand-soft border border-brand/25 text-xs">
               <div className="flex items-center gap-2.5">
-                <Wrench className="h-4 w-4 text-orange-400" />
-                <span className="font-semibold text-white">API Connection</span>
+                <Wrench className="h-4 w-4 text-brand" />
+                <span className="font-semibold text-foreground">API Connection</span>
               </div>
-              <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-orange-500/20 text-orange-400 uppercase border border-orange-500/30">Connected</span>
+              <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-brand-soft text-brand border border-brand/25 whitespace-nowrap">Connected</span>
             </div>
 
-            <div className="flex items-center justify-between p-3 rounded-xl bg-blue-500/10 border border-blue-500/20 text-xs">
+            <div className="flex items-center justify-between p-3 rounded-xl bg-note-soft border border-note/25 text-xs">
               <div className="flex items-center gap-2.5">
-                <TrendingUp className="h-4 w-4 text-blue-400" />
-                <span className="font-semibold text-white">Live Telemetry Mode</span>
+                <TrendingUp className="h-4 w-4 text-note" />
+                <span className="font-semibold text-foreground">Live Telemetry Mode</span>
               </div>
-              <span className="text-[10px] font-bold font-mono px-2.5 py-0.5 rounded-full bg-blue-500/20 text-blue-400 border border-blue-500/30">100% Genuine</span>
+              <span className="text-[11px] font-bold tabular-nums px-2.5 py-0.5 rounded-full bg-note-soft text-note border border-note/25 whitespace-nowrap">100% Genuine</span>
             </div>
           </div>
         </div>

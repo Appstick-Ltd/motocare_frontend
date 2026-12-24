@@ -233,14 +233,14 @@ export function CurrencyPricingManagerClient({ initialPricings }: CurrencyPricin
   return (
     <div className="space-y-6">
       {/* Header Bar */}
-      <Card className="border-border/70 shadow-sm overflow-hidden">
+      <Card className="border-border/70 overflow-hidden">
         <CardHeader className="p-6 border-b border-border/60 flex flex-col md:flex-row md:items-center justify-between gap-4 bg-card">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-500/10 text-orange-600 dark:text-orange-400 text-xs font-bold border border-orange-500/20 shadow-2xs mb-2">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-soft text-brand text-xs font-bold border border-brand/25 mb-2 whitespace-nowrap">
               <Globe className="h-3.5 w-3.5" /> Country-Wise Subscription Manager
             </div>
-            <CardTitle className="text-xl font-black tracking-tight text-foreground flex items-center gap-2">
-              <Coins className="h-5 w-5 text-orange-500" /> Multi-Currency Pricing Setup
+            <CardTitle className="text-xl font-bold tracking-tight text-foreground flex items-center gap-2">
+              <Coins className="h-5 w-5 text-brand" /> Multi-Currency Pricing Setup
             </CardTitle>
             <CardDescription className="text-xs mt-0.5 font-medium">
               Set custom Free, Standard, and Premium prices for Bangladesh (BDT), India (INR), US (USD), UK (GBP), and global markets.
@@ -255,7 +255,7 @@ export function CurrencyPricingManagerClient({ initialPricings }: CurrencyPricin
                 placeholder="Search country or currency (e.g. Bangladesh, BDT, INR)..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="pl-9 text-xs h-9 w-64 rounded-xl border-border/70 focus:ring-orange-500"
+                className="pl-9 text-xs h-9 w-64 rounded-xl border-border/70 focus:ring-brand-solid/40"
               />
             </div>
 
@@ -287,18 +287,18 @@ export function CurrencyPricingManagerClient({ initialPricings }: CurrencyPricin
               {filteredPricings.map((item) => {
                 const meta = countryMap[item.currency_code] || { flag: "🌐", country: item.currency_code };
                 return (
-                  <Card key={item.id} className="relative overflow-hidden border border-border/70 hover:border-orange-500/40 transition-all duration-300 shadow-xs hover:shadow-md">
+                  <Card key={item.id} className="relative overflow-hidden border border-border/70 hover:border-brand-solid transition-all duration-300">
                     <CardHeader className="p-4 border-b border-border/60 bg-muted/30 flex flex-row items-center justify-between">
                       <div className="flex items-center gap-2.5">
                         <span className="text-2xl">{meta.flag}</span>
                         <div>
-                          <h4 className="font-extrabold text-sm text-foreground flex items-center gap-1.5">
+                          <h4 className="font-bold text-sm text-foreground flex items-center gap-1.5">
                             {meta.country}
-                            <span className="px-2 py-0.5 rounded-md bg-orange-500/10 text-orange-600 dark:text-orange-400 font-mono text-[10px] font-black border border-orange-500/20">
+                            <span className="px-2 py-0.5 rounded-md bg-brand-soft text-brand tabular-nums text-[11px] font-bold border border-brand/25">
                               {item.currency_code} ({item.currency_symbol})
                             </span>
                           </h4>
-                          <p className="text-[11px] text-muted-foreground font-medium">Currency Symbol: {item.currency_symbol}</p>
+                          <p className="text-[12px] text-muted-foreground font-medium">Currency Symbol: {item.currency_symbol}</p>
                         </div>
                       </div>
 
@@ -307,7 +307,7 @@ export function CurrencyPricingManagerClient({ initialPricings }: CurrencyPricin
                           variant="ghost"
                           size="icon"
                           onClick={() => openEditModal(item)}
-                          className="h-7 w-7 text-muted-foreground hover:text-orange-500"
+                          className="h-7 w-7 text-muted-foreground hover:text-brand"
                           title="Full Edit Modal"
                         >
                           <Pencil className="h-3.5 w-3.5" />
@@ -316,7 +316,7 @@ export function CurrencyPricingManagerClient({ initialPricings }: CurrencyPricin
                           variant="ghost"
                           size="icon"
                           onClick={() => handleDelete(item.id, item.currency_code)}
-                          className="h-7 w-7 text-rose-500 hover:bg-rose-500/10"
+                          className="h-7 w-7 text-bad hover:bg-bad-soft"
                           title="Delete Pricing"
                         >
                           <Trash2 className="h-3.5 w-3.5" />
@@ -326,7 +326,7 @@ export function CurrencyPricingManagerClient({ initialPricings }: CurrencyPricin
 
                     <CardContent className="p-4 space-y-3.5">
                       <div className="space-y-1">
-                        <label className="text-[11px] font-bold text-muted-foreground uppercase tracking-wider">Free Tier Price</label>
+                        <label className="text-[12px] font-bold text-muted-foreground">Free Tier Price</label>
                         <div className="relative">
                           <span className="absolute left-3 top-2 text-xs font-bold text-muted-foreground">{item.currency_symbol}</span>
                           <Input
@@ -334,35 +334,35 @@ export function CurrencyPricingManagerClient({ initialPricings }: CurrencyPricin
                             step="0.01"
                             value={item.free_price}
                             onChange={(e) => handlePriceChange(item.id, "free_price", parseFloat(e.target.value) || 0)}
-                            className="pl-8 text-xs font-mono h-8 bg-card"
+                            className="pl-12 text-xs tabular-nums h-8 bg-card"
                           />
                         </div>
                       </div>
 
                       <div className="space-y-1">
-                        <label className="text-[11px] font-extrabold text-orange-600 dark:text-orange-400 uppercase tracking-wider">Standard Plan Price</label>
+                        <label className="text-[12px] font-bold text-brand">Standard Plan Price</label>
                         <div className="relative">
-                          <span className="absolute left-3 top-2 text-xs font-bold text-orange-500">{item.currency_symbol}</span>
+                          <span className="absolute left-3 top-2 text-xs font-bold text-brand">{item.currency_symbol}</span>
                           <Input
                             type="number"
                             step="0.01"
                             value={item.standard_price}
                             onChange={(e) => handlePriceChange(item.id, "standard_price", parseFloat(e.target.value) || 0)}
-                            className="pl-8 text-xs font-mono font-bold h-8 border-orange-500/30 focus:ring-orange-500 bg-card"
+                            className="pl-12 text-xs tabular-nums font-bold h-8 border-brand/25 focus:ring-brand-solid/40 bg-card"
                           />
                         </div>
                       </div>
 
                       <div className="space-y-1">
-                        <label className="text-[11px] font-extrabold text-amber-600 dark:text-amber-400 uppercase tracking-wider">Premium Plan Price</label>
+                        <label className="text-[12px] font-bold text-brand">Premium Plan Price</label>
                         <div className="relative">
-                          <span className="absolute left-3 top-2 text-xs font-bold text-amber-500">{item.currency_symbol}</span>
+                          <span className="absolute left-3 top-2 text-xs font-bold text-brand">{item.currency_symbol}</span>
                           <Input
                             type="number"
                             step="0.01"
                             value={item.premium_price}
                             onChange={(e) => handlePriceChange(item.id, "premium_price", parseFloat(e.target.value) || 0)}
-                            className="pl-8 text-xs font-mono font-bold h-8 border-amber-500/30 focus:ring-amber-500 bg-card"
+                            className="pl-12 text-xs tabular-nums font-bold h-8 border-brand/25 focus:ring-brand-solid/40 bg-card"
                           />
                         </div>
                       </div>
@@ -370,9 +370,9 @@ export function CurrencyPricingManagerClient({ initialPricings }: CurrencyPricin
                       <div className="pt-2 border-t border-border/60 flex items-center justify-between">
                         <span className="text-xs font-medium text-muted-foreground flex items-center gap-1">
                           {item.is_active ? (
-                            <span className="text-emerald-500 font-bold flex items-center gap-1"><CheckCircle2 className="h-3 w-3" /> Active</span>
+                            <span className="text-good font-bold flex items-center gap-1"><CheckCircle2 className="h-3 w-3" /> Active</span>
                           ) : (
-                            <span className="text-rose-500 font-bold flex items-center gap-1"><XCircle className="h-3 w-3" /> Inactive</span>
+                            <span className="text-bad font-bold flex items-center gap-1"><XCircle className="h-3 w-3" /> Inactive</span>
                           )}
                         </span>
 
@@ -380,7 +380,7 @@ export function CurrencyPricingManagerClient({ initialPricings }: CurrencyPricin
                           size="sm"
                           disabled={savingId === item.id}
                           onClick={() => handleInlineSave(item)}
-                          className="h-8 px-3 text-xs bg-orange-500 hover:bg-orange-600 text-white font-bold gap-1.5 shadow-xs"
+                          className="h-8 px-3 text-xs bg-primary hover:bg-primary/90 text-primary-foreground font-bold gap-1.5"
                         >
                           <Save className="h-3.5 w-3.5" /> {savingId === item.id ? "Saving..." : "Save Pricing"}
                         </Button>
@@ -398,7 +398,7 @@ export function CurrencyPricingManagerClient({ initialPricings }: CurrencyPricin
           <CardContent className="p-0">
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="bg-muted/50 text-[10px] font-extrabold text-muted-foreground uppercase tracking-wider border-b border-border/60">
+                <thead className="bg-muted/50 text-[11px] font-bold text-muted-foreground border-b border-border/60">
                   <tr>
                     <th className="px-6 py-3.5">Country / Currency</th>
                     <th className="px-6 py-3.5">Symbol</th>
@@ -418,12 +418,12 @@ export function CurrencyPricingManagerClient({ initialPricings }: CurrencyPricin
                           <div className="flex items-center gap-2.5">
                             <span className="text-xl">{meta.flag}</span>
                             <div>
-                              <p className="font-extrabold text-xs text-foreground">{meta.country}</p>
-                              <p className="text-[11px] font-mono text-muted-foreground">{item.currency_code}</p>
+                              <p className="font-bold text-xs text-foreground">{meta.country}</p>
+                              <p className="text-[12px] tabular-nums text-muted-foreground">{item.currency_code}</p>
                             </div>
                           </div>
                         </td>
-                        <td className="px-6 py-4 font-mono font-bold text-sm text-foreground">
+                        <td className="px-6 py-4 tabular-nums font-bold text-sm text-foreground">
                           {item.currency_symbol}
                         </td>
                         <td className="px-6 py-4">
@@ -432,7 +432,7 @@ export function CurrencyPricingManagerClient({ initialPricings }: CurrencyPricin
                             step="0.01"
                             value={item.free_price}
                             onChange={(e) => handlePriceChange(item.id, "free_price", parseFloat(e.target.value) || 0)}
-                            className="w-24 text-xs font-mono h-8"
+                            className="w-24 text-xs tabular-nums h-8"
                           />
                         </td>
                         <td className="px-6 py-4">
@@ -441,7 +441,7 @@ export function CurrencyPricingManagerClient({ initialPricings }: CurrencyPricin
                             step="0.01"
                             value={item.standard_price}
                             onChange={(e) => handlePriceChange(item.id, "standard_price", parseFloat(e.target.value) || 0)}
-                            className="w-28 text-xs font-mono font-bold border-orange-500/30 text-orange-600 h-8"
+                            className="w-28 text-xs tabular-nums font-bold border-brand/25 text-brand h-8"
                           />
                         </td>
                         <td className="px-6 py-4">
@@ -450,16 +450,16 @@ export function CurrencyPricingManagerClient({ initialPricings }: CurrencyPricin
                             step="0.01"
                             value={item.premium_price}
                             onChange={(e) => handlePriceChange(item.id, "premium_price", parseFloat(e.target.value) || 0)}
-                            className="w-28 text-xs font-mono font-bold border-amber-500/30 text-amber-600 h-8"
+                            className="w-28 text-xs tabular-nums font-bold border-brand/25 text-brand h-8"
                           />
                         </td>
                         <td className="px-6 py-4">
                           {item.is_active ? (
-                            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+                            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[12px] font-bold bg-good-soft text-good border border-good/25 whitespace-nowrap">
                               <CheckCircle2 className="h-3 w-3" /> Active
                             </span>
                           ) : (
-                            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20">
+                            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[12px] font-semibold bg-bad-soft text-bad border border-bad/25 whitespace-nowrap">
                               <XCircle className="h-3 w-3" /> Inactive
                             </span>
                           )}
@@ -470,7 +470,7 @@ export function CurrencyPricingManagerClient({ initialPricings }: CurrencyPricin
                               size="sm"
                               disabled={savingId === item.id}
                               onClick={() => handleInlineSave(item)}
-                              className="h-8 px-3 text-xs bg-orange-500 hover:bg-orange-600 text-white font-bold gap-1 shadow-xs"
+                              className="h-8 px-3 text-xs bg-primary hover:bg-primary/90 text-primary-foreground font-bold gap-1"
                             >
                               <Save className="h-3.5 w-3.5" /> Save
                             </Button>
@@ -478,7 +478,7 @@ export function CurrencyPricingManagerClient({ initialPricings }: CurrencyPricin
                               variant="ghost"
                               size="icon"
                               onClick={() => handleDelete(item.id, item.currency_code)}
-                              className="h-8 w-8 text-rose-500 hover:bg-rose-500/10"
+                              className="h-8 w-8 text-bad hover:bg-bad-soft"
                               title="Delete Pricing"
                             >
                               <Trash2 className="h-3.5 w-3.5" />
@@ -497,14 +497,14 @@ export function CurrencyPricingManagerClient({ initialPricings }: CurrencyPricin
 
       {/* Add / Edit Currency Pricing Modal */}
       {(isAddModalOpen || editingPricing) && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 backdrop-blur-xs p-4 animate-in fade-in">
-          <div className="w-full max-w-lg rounded-3xl border border-border/70 bg-card p-6 md:p-8 shadow-2xl space-y-6">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0f1938]/60 backdrop-blur-[2px] p-4 overlay-enter">
+          <div className="w-full max-w-lg rounded-3xl border border-border/70 bg-card p-6 md:p-8 dialog-enter shadow-2xl space-y-6">
             <div className="flex items-center gap-3 border-b border-border/60 pb-4">
-              <div className="p-3 rounded-2xl bg-orange-500/10 text-orange-500 border border-orange-500/20 shadow-2xs">
+              <div className="p-3 rounded-2xl bg-brand-soft text-brand border border-brand/25">
                 <Coins className="h-6 w-6" />
               </div>
               <div>
-                <h3 className="text-lg font-black text-foreground">
+                <h3 className="text-lg font-bold text-foreground">
                   {editingPricing ? `Edit Pricing for ${formData.currency_code}` : "Add Country / Currency Pricing"}
                 </h3>
                 <p className="text-xs text-muted-foreground font-medium">
@@ -523,7 +523,7 @@ export function CurrencyPricingManagerClient({ initialPricings }: CurrencyPricin
                     placeholder="e.g. BDT, USD, INR, EUR"
                     value={formData.currency_code}
                     onChange={(e) => setFormData({ ...formData, currency_code: e.target.value.toUpperCase() })}
-                    className="text-xs font-mono font-bold uppercase"
+                    className="text-xs tabular-nums font-bold"
                   />
                 </div>
 
@@ -535,7 +535,7 @@ export function CurrencyPricingManagerClient({ initialPricings }: CurrencyPricin
                     placeholder="e.g. ৳, $, ₹, €, £"
                     value={formData.currency_symbol}
                     onChange={(e) => setFormData({ ...formData, currency_symbol: e.target.value })}
-                    className="text-xs font-mono font-bold"
+                    className="text-xs tabular-nums font-bold"
                   />
                 </div>
               </div>
@@ -550,37 +550,37 @@ export function CurrencyPricingManagerClient({ initialPricings }: CurrencyPricin
                     required
                     value={formData.free_price}
                     onChange={(e) => setFormData({ ...formData, free_price: parseFloat(e.target.value) || 0 })}
-                    className="pl-8 text-xs font-mono"
+                    className="pl-12 text-xs tabular-nums"
                   />
                 </div>
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-xs font-bold text-orange-600 dark:text-orange-400">Standard Tier Price</label>
+                <label className="text-xs font-bold text-brand">Standard Tier Price</label>
                 <div className="relative">
-                  <span className="absolute left-3 top-2.5 text-xs font-bold text-orange-500">{formData.currency_symbol}</span>
+                  <span className="absolute left-3 top-2.5 text-xs font-bold text-brand">{formData.currency_symbol}</span>
                   <Input
                     type="number"
                     step="0.01"
                     required
                     value={formData.standard_price}
                     onChange={(e) => setFormData({ ...formData, standard_price: parseFloat(e.target.value) || 0 })}
-                    className="pl-8 text-xs font-mono font-bold border-orange-500/30 focus:ring-orange-500"
+                    className="pl-12 text-xs tabular-nums font-bold border-brand/25 focus:ring-brand-solid/40"
                   />
                 </div>
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-xs font-bold text-amber-600 dark:text-amber-400">Premium Tier Price</label>
+                <label className="text-xs font-bold text-brand">Premium Tier Price</label>
                 <div className="relative">
-                  <span className="absolute left-3 top-2.5 text-xs font-bold text-amber-500">{formData.currency_symbol}</span>
+                  <span className="absolute left-3 top-2.5 text-xs font-bold text-brand">{formData.currency_symbol}</span>
                   <Input
                     type="number"
                     step="0.01"
                     required
                     value={formData.premium_price}
                     onChange={(e) => setFormData({ ...formData, premium_price: parseFloat(e.target.value) || 0 })}
-                    className="pl-8 text-xs font-mono font-bold border-amber-500/30 focus:ring-amber-500"
+                    className="pl-12 text-xs tabular-nums font-bold border-brand/25 focus:ring-brand-solid/40"
                   />
                 </div>
               </div>
@@ -591,7 +591,7 @@ export function CurrencyPricingManagerClient({ initialPricings }: CurrencyPricin
                   type="checkbox"
                   checked={formData.is_active}
                   onChange={(e) => setFormData({ ...formData, is_active: e.target.checked })}
-                  className="h-4 w-4 rounded border-border text-orange-500 focus:ring-orange-500"
+                  className="h-4 w-4 rounded border-border text-brand focus:ring-brand-solid/40"
                 />
               </div>
 
@@ -612,7 +612,7 @@ export function CurrencyPricingManagerClient({ initialPricings }: CurrencyPricin
                   type="submit"
                   disabled={isSubmitting}
                   size="sm"
-                  className="h-9 px-5 bg-orange-500 hover:bg-orange-600 text-white font-bold text-xs gap-1.5 shadow-md"
+                  className="h-9 px-5 bg-primary hover:bg-primary/90 text-primary-foreground font-bold text-xs gap-1.5"
                 >
                   <Save className="h-3.5 w-3.5" /> {isSubmitting ? "Saving..." : "Save Pricing Entry"}
                 </Button>

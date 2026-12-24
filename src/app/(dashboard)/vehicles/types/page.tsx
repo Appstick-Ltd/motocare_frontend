@@ -25,9 +25,9 @@ export default async function VehicleTypesPage() {
   ];
 
   return (
-    <div className="space-y-6 animate-in fade-in duration-200">
+    <div className="space-y-6 page-enter">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight">Vehicle Types & Classifications</h1>
+        <h1 className="page-title">Vehicle Types & Classifications</h1>
         <p className="text-xs text-muted-foreground mt-1">
           Supported vehicle categories within MotoCare platform.
         </p>
@@ -39,7 +39,7 @@ export default async function VehicleTypesPage() {
           return (
             <Card key={t.name}>
               <CardContent className="p-5 flex items-start gap-4">
-                <div className="p-3 rounded-xl bg-blue-500/10 text-blue-500">
+                <div className="p-3 rounded-xl bg-note-soft text-note">
                   <Icon className="h-6 w-6" />
                 </div>
                 <div>

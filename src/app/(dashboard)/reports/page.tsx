@@ -56,10 +56,10 @@ export default async function ReportsPage() {
   ];
 
   return (
-    <div className="space-y-6 animate-in fade-in duration-200">
+    <div className="space-y-6 page-enter">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight">Executive Reports & System Intelligence</h1>
+          <h1 className="page-title">Executive Reports & System Intelligence</h1>
           <p className="text-xs text-muted-foreground mt-1">
             Exportable analytics reports for business development, fleet telemetry, and revenue monitoring.
           </p>
@@ -73,19 +73,19 @@ export default async function ReportsPage() {
             <Card key={m.title} className="flex flex-col justify-between">
               <CardHeader>
                 <div className="flex items-center gap-3">
-                  <div className="p-2.5 rounded-xl bg-blue-500/10 text-blue-500">
+                  <div className="p-2.5 rounded-xl bg-note-soft text-note">
                     <Icon className="h-5 w-5" />
                   </div>
                   <div>
                     <CardTitle className="text-base">{m.title}</CardTitle>
-                    <p className="text-xs font-bold text-emerald-500 mt-0.5">{m.stat}</p>
+                    <p className="text-xs font-bold text-good mt-0.5">{m.stat}</p>
                   </div>
                 </div>
                 <CardDescription className="text-xs mt-2">{m.description}</CardDescription>
               </CardHeader>
               <CardContent className="pt-0">
                 <Button variant="outline" size="sm" className="w-full gap-2 text-xs">
-                  <Download className="h-4 w-4 text-blue-500" /> Export Summary CSV Data
+                  <Download className="h-4 w-4 text-note" /> Export Summary CSV Data
                 </Button>
               </CardContent>
             </Card>

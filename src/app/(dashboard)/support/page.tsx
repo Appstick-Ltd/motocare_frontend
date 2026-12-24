@@ -14,11 +14,11 @@ export default async function SupportPage() {
   const initialMessages = await fetchContactMessages();
 
   return (
-    <div className="space-y-6 animate-in fade-in duration-200">
+    <div className="space-y-6 page-enter">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight flex items-center gap-2.5">
-            <Headphones className="h-6 w-6 text-orange-500" /> Help & Support Management
+          <h1 className="page-title flex items-center gap-2.5">
+            <Headphones className="h-6 w-6 text-brand" /> Help & Support Management
           </h1>
           <p className="text-xs text-muted-foreground mt-1">
             Review mobile app contact inquiries and send email responses directly to users.

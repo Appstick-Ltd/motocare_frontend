@@ -17,5 +17,8 @@ const taka = localFont({
   declarations: [{ prop: "unicode-range", value: "U+09F3" }],
 });
 
+/** The fonts alone, for the admin panel. */
+export const siteFonts = `${display.variable} ${taka.variable}`;
+
 /** Colours and fonts of the public website; goes on the outermost element. */
-export const siteTheme = `${styles.root} ${display.variable} ${taka.variable}`;
+export const siteTheme = `${styles.root} ${siteFonts}`;

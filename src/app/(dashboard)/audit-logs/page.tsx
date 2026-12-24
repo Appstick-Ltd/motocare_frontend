@@ -26,9 +26,9 @@ export default async function AuditLogsPage() {
   }
 
   return (
-    <div className="space-y-6 animate-in fade-in duration-200">
+    <div className="space-y-6 page-enter">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight">User Activity & Login Activity Logs</h1>
+        <h1 className="page-title">User Activity & Login Activity Logs</h1>
         <p className="text-xs text-muted-foreground mt-1">
           Real-time tracking of user logins, active authentication sessions, device IPs, and administrative activity.
         </p>

@@ -21,9 +21,9 @@ export default async function AboutPage() {
   const defaultDoc = `# About MotoCare\n\nMotoCare is a next-generation smart vehicle management and maintenance ecosystem empowering automobile owners with automated service tracking, telemetry metrics, and certified repair networks...`;
 
   return (
-    <div className="space-y-6 animate-in fade-in duration-200">
+    <div className="space-y-6 page-enter">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight">About Us</h1>
+        <h1 className="page-title">About Us</h1>
         <p className="text-xs text-muted-foreground mt-1">Manage corporate about page and brand information.</p>
       </div>
 

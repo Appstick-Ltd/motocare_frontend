@@ -91,12 +91,12 @@ export function MaintenanceTableClient({ initialRecords }: MaintenanceTableClien
       header: "Service Category & Details",
       cell: ({ row }) => (
         <div className="flex items-center gap-3">
-          <div className="h-10 w-10 rounded-xl bg-gradient-to-br from-emerald-500/15 to-teal-500/15 text-emerald-500 font-bold flex items-center justify-center border border-emerald-500/20 shadow-xs">
+          <div className="h-10 w-10 rounded-xl text-good font-bold flex items-center justify-center border border-good/25">
             <Wrench className="h-5 w-5" />
           </div>
           <div>
             <p className="font-semibold text-xs text-foreground">{row.original.service_type || row.original.service_category}</p>
-            <p className="text-[11px] text-muted-foreground">{row.original.notes || "No additional notes"}</p>
+            <p className="text-[12px] text-muted-foreground">{row.original.notes || "No additional notes"}</p>
           </div>
         </div>
       ),
@@ -110,7 +110,7 @@ export function MaintenanceTableClient({ initialRecords }: MaintenanceTableClien
         return (
           <div className="text-xs">
             <p className="font-semibold text-foreground">{v.brand} {v.model}</p>
-            <p className="text-[10px] text-muted-foreground font-mono">{v.license_plate || "No plate"}</p>
+            <p className="text-[11px] text-muted-foreground tabular-nums">{v.license_plate || "No plate"}</p>
           </div>
         );
       },
@@ -124,7 +124,7 @@ export function MaintenanceTableClient({ initialRecords }: MaintenanceTableClien
         return (
           <div className="text-xs">
             <p className="font-semibold text-foreground">{u.full_name || "Unnamed"}</p>
-            <p className="text-[10px] text-muted-foreground">{u.email}</p>
+            <p className="text-[11px] text-muted-foreground">{u.email}</p>
           </div>
         );
       },
@@ -133,7 +133,7 @@ export function MaintenanceTableClient({ initialRecords }: MaintenanceTableClien
       accessorKey: "cost",
       header: "Service Cost",
       cell: ({ row }) => (
-        <span className="font-bold text-xs text-emerald-500">
+        <span className="font-bold text-xs text-good">
           {formatCurrency(row.original.cost || 0)}
         </span>
       ),
@@ -153,15 +153,15 @@ export function MaintenanceTableClient({ initialRecords }: MaintenanceTableClien
   return (
     <div className="space-y-4">
       {initialRecords.length === 0 && (
-        <Card className="border-blue-500/20 bg-blue-500/5 dark:bg-blue-500/10">
+        <Card className="border-note/25 bg-note-soft">
           <CardContent className="p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
             <div className="flex items-center gap-3">
-              <div className="p-2 rounded-lg bg-blue-500/15 text-blue-500">
+              <div className="p-2 rounded-lg bg-note-soft text-note">
                 <Database className="h-4 w-4" />
               </div>
               <div className="text-xs">
                 <p className="font-semibold text-foreground flex items-center gap-1.5">
-                  Live Supabase DB Status: <span className="text-blue-500 font-bold">0 Rows in `service_records` table</span>
+                  Live Supabase DB Status: <span className="text-note font-bold">0 Rows in `service_records` table</span>
                 </p>
                 <p className="text-muted-foreground mt-0.5">
                   No maintenance records logged in database yet. Toggle sample maintenance jobs to preview UI.

@@ -106,13 +106,13 @@ export default async function PaymentsPage() {
   }
 
   return (
-    <div className="space-y-6 animate-in fade-in duration-200">
+    <div className="space-y-6 page-enter">
       <div>
-        <h1 className="text-2xl font-extrabold tracking-tight text-white">
+        <h1 className="page-title">
           Subscription Revenue &amp; Purchases
         </h1>
-        <p className="text-xs text-slate-400 mt-1">
-          Real-time customer billing invoices, Google Play in-app purchases, and revenue metrics from <span className="font-mono text-orange-400">public.subscription_history</span>.
+        <p className="text-xs text-muted-foreground mt-1">
+          Real-time customer billing invoices, Google Play in-app purchases, and revenue metrics from <span className="tabular-nums text-brand">public.subscription_history</span>.
         </p>
       </div>
 

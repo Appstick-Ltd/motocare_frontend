@@ -43,55 +43,55 @@ export function NotificationForm() {
   };
 
   return (
-    <div className="rounded-3xl p-6 bg-slate-900/70 border border-white/10 backdrop-blur-md shadow-xl space-y-5">
+    <div className="rounded-3xl p-6 bg-card border border-border space-y-5">
       <div className="space-y-1">
-        <h3 className="text-base font-extrabold text-white flex items-center gap-2">
-          <Send className="h-4 w-4 text-orange-400" />
+        <h3 className="text-base font-bold text-foreground flex items-center gap-2">
+          <Send className="h-4 w-4 text-brand" />
           <span>Compose Push Broadcast</span>
         </h3>
-        <p className="text-xs text-slate-400">
+        <p className="text-xs text-muted-foreground">
           Target active mobile app users or specific user groups with instant notifications.
         </p>
       </div>
 
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-4 text-xs">
         <div className="space-y-1.5">
-          <label className="font-semibold text-slate-200">Notification Title</label>
+          <label className="font-semibold text-foreground">Notification Title</label>
           <Input
             {...register("title")}
             placeholder="e.g. Scheduled Service Reminder"
-            className="bg-black/30 border-white/10 text-white placeholder:text-slate-500 rounded-xl focus:border-orange-500"
+            className="bg-muted border-border text-foreground placeholder:text-muted-foreground rounded-xl focus:border-brand-solid"
           />
-          {errors.title && <p className="text-red-400 text-[11px]">{errors.title.message}</p>}
+          {errors.title && <p className="text-bad text-[12px]">{errors.title.message}</p>}
         </div>
 
         <div className="space-y-1.5">
-          <label className="font-semibold text-slate-200">Target Audience</label>
+          <label className="font-semibold text-foreground">Target Audience</label>
           <select
             {...register("target_audience")}
-            className="w-full h-10 rounded-xl border border-white/10 bg-black/40 px-3 text-xs text-white focus:outline-hidden focus:border-orange-500"
+            className="w-full h-10 rounded-xl border border-border bg-muted px-3 text-xs text-foreground focus:outline-hidden focus:border-brand-solid"
           >
-            <option value="all" className="bg-slate-900 text-white">All Registered Mobile App Users</option>
-            <option value="active_users" className="bg-slate-900 text-white">Active App Users Only</option>
-            <option value="super_admins" className="bg-slate-900 text-white">Admins &amp; Fleet Staff</option>
+            <option value="all" className="bg-card text-foreground">All Registered Mobile App Users</option>
+            <option value="active_users" className="bg-card text-foreground">Active App Users Only</option>
+            <option value="super_admins" className="bg-card text-foreground">Admins &amp; Fleet Staff</option>
           </select>
         </div>
 
         <div className="space-y-1.5">
-          <label className="font-semibold text-slate-200">Push Message Body</label>
+          <label className="font-semibold text-foreground">Push Message Body</label>
           <textarea
             {...register("message")}
             rows={4}
             placeholder="Enter the push notification message body to be broadcasted..."
-            className="w-full rounded-xl border border-white/10 bg-black/30 p-3 text-xs text-white placeholder:text-slate-500 focus:outline-hidden focus:border-orange-500"
+            className="w-full rounded-xl border border-border bg-muted p-3 text-xs text-foreground placeholder:text-muted-foreground focus:outline-hidden focus:border-brand-solid"
           />
-          {errors.message && <p className="text-red-400 text-[11px]">{errors.message.message}</p>}
+          {errors.message && <p className="text-bad text-[12px]">{errors.message.message}</p>}
         </div>
 
         <Button
           type="submit"
           disabled={isLoading}
-          className="w-full h-11 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white font-extrabold text-xs shadow-lg shadow-orange-500/20 transition-all gap-2"
+          className="w-full h-11 rounded-xl text-primary-foreground font-bold text-xs transition-all gap-2 bg-primary hover:bg-primary/90"
         >
           {isLoading ? "Broadcasting..." : (
             <>

@@ -21,9 +21,9 @@ export default async function TermsPage() {
   const defaultDoc = `# MotoCare Terms & Conditions\n\nEffective Date: January 1, 2026\n\nBy accessing or registering with MotoCare, you agree to comply with all terms governing vehicle service bookings, payments, and account responsibilities...`;
 
   return (
-    <div className="space-y-6 animate-in fade-in duration-200">
+    <div className="space-y-6 page-enter">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight">Terms & Conditions</h1>
+        <h1 className="page-title">Terms & Conditions</h1>
         <p className="text-xs text-muted-foreground mt-1">Manage public terms of service agreement for MotoCare users.</p>
       </div>
 

@@ -4,29 +4,22 @@ import React, { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
+import { AnimatePresence, motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 import {
   LayoutDashboard,
   Users,
   Car,
-  Wrench,
   CreditCard,
-  Receipt,
   Bell,
-  BarChart3,
   FileText,
-  ShieldCheck,
-  History,
   Settings,
   ChevronDown,
-  ChevronRight,
-  ShieldAlert,
+  ShieldCheck,
   Menu,
   X,
-  Sparkles,
   Headphones,
 } from "lucide-react";
-
 
 interface NavItem {
   title: string;
@@ -113,11 +106,12 @@ const navItems: { group: string; items: NavItem[] }[] = [
   },
 ];
 
+const EASE = [0.16, 1, 0.3, 1] as const;
 
 export function Sidebar({ className }: { className?: string }) {
   const pathname = usePathname();
-  const [mounted, setMounted] = useState(false);
-  const [isCollapsed, setIsCollapsed] = useState(false);
+  // Only matters on small screens, where the menu slides in over the page.
+  const [isShown, setIsShown] = useState(false);
   const [openSubmenus, setOpenSubmenus] = useState<Record<string, boolean>>({
     "Users / Customers": false,
     "Vehicles / Products": false,
@@ -125,143 +119,180 @@ export function Sidebar({ className }: { className?: string }) {
     "Content Pages": false,
   });
 
-  React.useEffect(() => {
-    setMounted(true);
-  }, []);
-
   const toggleSubmenu = (title: string) => {
     setOpenSubmenus((prev) => ({ ...prev, [title]: !prev[title] }));
   };
 
+  const row =
+    "relative flex w-full cursor-pointer items-center gap-3 rounded-lg px-3.5 py-2.5 text-left text-sm font-medium transition-colors";
+
   return (
-    <aside
-      className={cn(
-        "flex flex-col h-screen border-r border-white/10 bg-[#05070d]/95 backdrop-blur-2xl text-slate-200 select-none shrink-0 transition-all duration-300 relative z-20 shadow-2xl",
-        isCollapsed ? "w-20" : "w-64",
-        className
+    <>
+      <button
+        type="button"
+        onClick={() => setIsShown(true)}
+        aria-label="Open menu"
+        className="fixed left-4 top-3.5 z-30 grid h-11 w-11 cursor-pointer place-items-center rounded-lg bg-card lg:hidden"
+      >
+        <Menu className="h-5 w-5" />
+      </button>
+      {isShown && (
+        <div
+          onClick={() => setIsShown(false)}
+          className="overlay-enter fixed inset-0 z-40 bg-[#0f1938]/60 lg:hidden"
+        />
       )}
-    >
-      {/* Brand Header */}
-      <div className="flex items-center gap-3 px-5 py-5 border-b border-white/10">
-        <div className="h-10 w-10 rounded-2xl bg-gradient-to-tr from-orange-500 to-amber-500 p-0.5 shadow-lg shadow-orange-500/20 shrink-0">
-          <div className="h-full w-full bg-[#0d1222] rounded-[14px] flex items-center justify-center p-1.5">
-            <Image
-              src="/logo.png"
-              alt="MotoCare Logo"
-              width={32}
-              height={32}
-              className="h-full w-full object-contain"
-            />
+
+      <aside
+        className={cn(
+          "fixed inset-y-0 left-0 z-50 flex h-screen w-68 shrink-0 select-none flex-col bg-rail text-[#c9d1e6] transition-[translate,visibility] duration-300 lg:visible lg:relative lg:z-20 lg:translate-x-0",
+          isShown ? "visible translate-x-0" : "invisible -translate-x-full",
+          className
+        )}
+      >
+        {/* Brand Header */}
+        <div className="flex h-18 shrink-0 items-center gap-3 px-5">
+          <span className="h-10 w-10 shrink-0 rounded-full bg-white p-0.5">
+            <Image src="/logo.png" alt="MotoCare Logo" width={40} height={40} className="h-full w-full object-contain" />
+          </span>
+          <div className="min-w-0 flex-1">
+            <h1 className="flex items-center gap-2 text-base font-bold text-white">
+              MotoCare
+              <span className="rounded-sm bg-[#ffb84d] px-1.5 py-0.5 text-[11px] font-semibold leading-none text-[#17244c]">
+                Admin
+              </span>
+            </h1>
+            <p className="truncate text-[12px] text-[#a6b0cc]">Fleet &amp; Maintenance OS</p>
           </div>
+          <button
+            type="button"
+            onClick={() => setIsShown(false)}
+            aria-label="Close menu"
+            className="grid h-10 w-10 cursor-pointer place-items-center rounded-lg hover:bg-rail-raised lg:hidden"
+          >
+            <X className="h-5 w-5" />
+          </button>
         </div>
-        <div>
-          <h1 className="font-extrabold text-base tracking-tight text-white flex items-center gap-1.5">
-            Moto<span className="text-orange-500">Care</span>
-            <span className="text-[9px] px-1.5 py-0.5 rounded-full bg-gradient-to-r from-orange-500 to-amber-500 text-white font-extrabold uppercase shadow-sm">Admin</span>
-          </h1>
-          <p className="text-[10px] font-medium text-slate-400">Fleet &amp; Maintenance OS</p>
-        </div>
-      </div>
 
-      {/* Navigation Links */}
-      <div className="flex-1 overflow-y-auto px-3.5 py-5 space-y-6">
-        {navItems.map((group) => (
-          <div key={group.group} className="space-y-1.5">
-            <h2 className="px-3 text-[10px] font-extrabold text-slate-400 uppercase tracking-widest">
-              {group.group}
-            </h2>
+        {/* Navigation Links */}
+        <nav aria-label="Admin" className="flex-1 space-y-6 overflow-y-auto px-3.5 py-5">
+          {navItems.map((group) => (
+            <div key={group.group}>
+              <h2 className="px-3.5 text-[12px] font-medium text-[#8f9cc4]">{group.group}</h2>
 
-            <div className="space-y-1 pt-1">
-              {group.items.map((item) => {
-                const Icon = item.icon;
-                const hasChildren = Boolean(item.children?.length);
-                const isOpen = Boolean(openSubmenus[item.title]);
-                const isActive = item.href ? pathname === item.href || pathname.startsWith(item.href + "/") : false;
+              <div className="mt-2 space-y-1">
+                {group.items.map((item) => {
+                  const Icon = item.icon;
+                  const hasChildren = Boolean(item.children?.length);
+                  const isOpen = Boolean(openSubmenus[item.title]);
+                  const isActive = item.href
+                    ? pathname === item.href || pathname.startsWith(item.href + "/")
+                    : false;
+                  const content = (
+                    <>
+                      {/* Drives from the last page to the new one. */}
+                      {isActive && (
+                        <motion.span
+                          layoutId="admin-page"
+                          className="absolute inset-0 rounded-lg bg-[#ffb84d]"
+                          transition={{ type: "spring", stiffness: 420, damping: 38 }}
+                        />
+                      )}
+                      <Icon className="relative h-4.5 w-4.5 shrink-0" />
+                      <span className="relative flex-1">{item.title}</span>
+                    </>
+                  );
+                  const rowClass = cn(
+                    row,
+                    isActive
+                      ? "font-semibold text-[#17244c]"
+                      : "hover:bg-rail-raised hover:text-white"
+                  );
 
-                return (
-                  <div key={item.title}>
-                    {hasChildren ? (
-                      <button
-                        onClick={() => toggleSubmenu(item.title)}
-                        className={cn(
-                          "w-full flex items-center justify-between px-3.5 py-2.5 text-xs font-semibold rounded-xl transition-all duration-200",
-                          isActive
-                            ? "bg-gradient-to-r from-orange-500 via-orange-600 to-amber-600 text-white shadow-lg shadow-orange-500/25 font-bold"
-                            : "text-slate-300 hover:bg-white/5 hover:text-white"
-                        )}
-                      >
-                        <div className="flex items-center gap-3">
-                          <Icon className={cn("h-4 w-4 transition-transform group-hover:scale-110", isActive ? "text-white" : "text-orange-400")} />
-                          <span>{item.title}</span>
-                        </div>
-                        {isOpen ? (
-                          <ChevronDown className={cn("h-3.5 w-3.5", isActive ? "text-white/80" : "text-slate-500")} />
-                        ) : (
-                          <ChevronRight className={cn("h-3.5 w-3.5", isActive ? "text-white/80" : "text-slate-500")} />
-                        )}
-                      </button>
-                    ) : (
-                      <Link
-                        href={item.href || "#"}
-                        className={cn(
-                          "flex items-center justify-between px-3.5 py-2.5 text-xs font-semibold rounded-xl transition-all duration-200",
-                          isActive
-                            ? "bg-gradient-to-r from-orange-500 via-orange-600 to-amber-600 text-white shadow-lg shadow-orange-500/25 font-bold"
-                            : "text-slate-300 hover:bg-white/5 hover:text-white"
-                        )}
-                      >
-                        <div className="flex items-center gap-3">
-                          <Icon className={cn("h-4 w-4 transition-transform group-hover:scale-110", isActive ? "text-white" : "text-orange-400")} />
-                          <span>{item.title}</span>
-                        </div>
-                        {item.badge && (
-                          <span className={cn("px-2 py-0.5 text-[10px] rounded-full font-extrabold shadow-sm", isActive ? "bg-white/20 text-white" : "bg-orange-500/15 text-orange-400 border border-orange-500/30")}>
-                            {item.badge}
-                          </span>
-                        )}
-                      </Link>
-                    )}
+                  return (
+                    <div key={item.title}>
+                      {hasChildren ? (
+                        <button
+                          type="button"
+                          aria-expanded={isOpen}
+                          onClick={() => toggleSubmenu(item.title)}
+                          className={rowClass}
+                        >
+                          {content}
+                          <ChevronDown
+                            className={cn(
+                              "relative h-4 w-4 transition-transform duration-300",
+                              !isOpen && "-rotate-90"
+                            )}
+                          />
+                        </button>
+                      ) : (
+                        <Link
+                          href={item.href || "#"}
+                          onClick={() => setIsShown(false)}
+                          aria-current={isActive ? "page" : undefined}
+                          className={rowClass}
+                        >
+                          {content}
+                          {item.badge && (
+                            <span className="relative rounded-sm bg-rail-raised px-2 py-0.5 text-[11px] font-semibold text-[#ffb84d]">
+                              {item.badge}
+                            </span>
+                          )}
+                        </Link>
+                      )}
 
-                    {/* Submenu links */}
-                    {hasChildren && isOpen && (
-                      <div className="ml-7 pl-3 border-l-2 border-orange-500/30 mt-1.5 space-y-1">
-                        {item.children?.map((child) => {
-                          const isChildActive = pathname === child.href;
-                          return (
-                            <Link
-                              key={child.title}
-                              href={child.href}
-                              className={cn(
-                                "block px-3 py-1.5 text-[11.5px] font-medium rounded-lg transition-all duration-150",
-                                isChildActive
-                                  ? "text-orange-400 font-extrabold bg-orange-500/10 border-l-2 border-orange-500"
-                                  : "text-slate-400 hover:text-white hover:bg-white/5"
-                              )}
-                            >
-                              {child.title}
-                            </Link>
-                          );
-                        })}
-                      </div>
-                    )}
-                  </div>
-                );
-              })}
+                      {/* Submenu links */}
+                      <AnimatePresence initial={false}>
+                        {hasChildren && isOpen && (
+                          <motion.div
+                            initial={{ height: 0, opacity: 0 }}
+                            animate={{ height: "auto", opacity: 1 }}
+                            exit={{ height: 0, opacity: 0 }}
+                            transition={{ duration: 0.3, ease: EASE }}
+                            className="overflow-hidden"
+                          >
+                            <div className="ml-5.5 mt-1 space-y-0.5 border-l border-[#33457c] pl-3">
+                              {item.children?.map((child) => {
+                                const isChildActive = pathname === child.href;
+                                return (
+                                  <Link
+                                    key={child.title}
+                                    href={child.href}
+                                    onClick={() => setIsShown(false)}
+                                    aria-current={isChildActive ? "page" : undefined}
+                                    className={cn(
+                                      "block rounded-md px-3 py-2 text-[13px] transition-colors",
+                                      isChildActive
+                                        ? "bg-rail-raised font-semibold text-[#ffb84d]"
+                                        : "text-[#a6b0cc] hover:bg-rail-raised hover:text-white"
+                                    )}
+                                  >
+                                    {child.title}
+                                  </Link>
+                                );
+                              })}
+                            </div>
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
+                    </div>
+                  );
+                })}
+              </div>
             </div>
-          </div>
-        ))}
-      </div>
+          ))}
+        </nav>
 
-      {/* Footer / System Security Indicator */}
-      <div className="p-3.5 border-t border-white/10 bg-black/20">
-        <div className="flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-900/80 border border-white/10">
-          <ShieldAlert className="h-4 w-4 text-emerald-400 shrink-0" />
-          <div className="text-[11px]">
-            <p className="font-bold text-white">RLS Protected</p>
-            <p className="text-slate-400 text-[10px]">Supabase TLS Server Session</p>
+        {/* Footer / System Security Indicator */}
+        <div className="flex items-center gap-3 border-t border-[#26376b] px-6 py-4">
+          <ShieldCheck className="h-5 w-5 shrink-0 text-[#4fd1b0]" />
+          <div className="text-[12px]">
+            <p className="font-semibold text-white">RLS Protected</p>
+            <p className="text-[#a6b0cc]">Supabase TLS Server Session</p>
           </div>
         </div>
-      </div>
-    </aside>
+      </aside>
+    </>
   );
 }

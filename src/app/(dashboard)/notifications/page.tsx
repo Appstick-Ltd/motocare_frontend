@@ -47,13 +47,13 @@ export default async function NotificationsPage() {
   }
 
   return (
-    <div className="space-y-6 animate-in fade-in duration-200">
+    <div className="space-y-6 page-enter">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-extrabold tracking-tight text-white">
+          <h1 className="page-title">
             Push Notification Broadcasts
           </h1>
-          <p className="text-xs text-slate-400 mt-1">
+          <p className="text-xs text-muted-foreground mt-1">
             Dispatch real-time broadcast alerts and review push message delivery logs.
           </p>
         </div>
@@ -67,32 +67,32 @@ export default async function NotificationsPage() {
 
         {/* Delivery History Log */}
         <div className="lg:col-span-2">
-          <div className="rounded-3xl p-6 bg-slate-900/70 border border-white/10 backdrop-blur-md shadow-xl space-y-5">
+          <div className="rounded-3xl p-6 bg-card border border-border space-y-5">
             <div className="space-y-1">
-              <h3 className="text-base font-extrabold text-white flex items-center gap-2">
-                <Bell className="h-4 w-4 text-orange-400" />
+              <h3 className="text-base font-bold text-foreground flex items-center gap-2">
+                <Bell className="h-4 w-4 text-brand" />
                 <span>Notification Delivery History</span>
               </h3>
-              <p className="text-xs text-slate-400">
+              <p className="text-xs text-muted-foreground">
                 Log of recent push notification broadcasts dispatched to app users.
               </p>
             </div>
 
             {notificationsList.length > 0 ? (
-              <div className="divide-y divide-white/5 text-xs">
+              <div className="divide-y divide-border text-xs">
                 {notificationsList.map((n: any) => (
                   <div key={n.id} className="py-4 space-y-2 first:pt-0 last:pb-0">
                     <div className="flex items-center justify-between">
-                      <h4 className="font-bold text-sm text-white">{n.title}</h4>
-                      <span className="text-[10px] px-2.5 py-0.5 rounded-full bg-orange-500/15 text-orange-400 font-bold border border-orange-500/25 uppercase">
+                      <h4 className="font-bold text-sm text-foreground">{n.title}</h4>
+                      <span className="text-[11px] px-2.5 py-0.5 rounded-full bg-brand-soft text-brand font-bold border border-brand/25 whitespace-nowrap">
                         Audience: {String(n.target_audience || "all").replace("_", " ")}
                       </span>
                     </div>
-                    <p className="text-slate-300 text-xs leading-relaxed bg-black/20 p-3 rounded-xl border border-white/5">
+                    <p className="text-foreground/80 text-xs leading-relaxed bg-muted p-3 rounded-xl border border-border">
                       {n.message}
                     </p>
-                    <div className="flex items-center justify-between text-[11px] text-slate-400 pt-1">
-                      <span className="flex items-center gap-1.5 text-emerald-400 font-semibold">
+                    <div className="flex items-center justify-between text-[12px] text-muted-foreground pt-1">
+                      <span className="flex items-center gap-1.5 text-good font-semibold">
                         <CheckCircle2 className="h-3.5 w-3.5" /> Dispatched Successfully
                       </span>
                       <span>{formatDate(n.sent_at)}</span>
@@ -101,10 +101,10 @@ export default async function NotificationsPage() {
                 ))}
               </div>
             ) : (
-              <div className="py-14 text-center text-xs text-slate-400 space-y-2 bg-black/20 rounded-2xl border border-white/5">
-                <Bell className="h-9 w-9 mx-auto text-slate-600 mb-1" />
-                <p className="font-semibold text-slate-300">No Notifications Sent Yet</p>
-                <p className="text-[11px] text-slate-500">
+              <div className="py-14 text-center text-xs text-muted-foreground space-y-2 bg-muted rounded-2xl border border-border">
+                <Bell className="h-9 w-9 mx-auto text-muted-foreground mb-1" />
+                <p className="font-semibold text-foreground/80">No Notifications Sent Yet</p>
+                <p className="text-[12px] text-muted-foreground">
                   Compose and dispatch your first push notification broadcast using the form on the left.
                 </p>
               </div>

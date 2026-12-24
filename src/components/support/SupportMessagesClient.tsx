@@ -171,21 +171,21 @@ export function SupportMessagesClient({
     switch (s) {
       case "replied":
         return (
-          <Badge className="bg-blue-500/10 text-blue-600 dark:text-blue-400 hover:bg-blue-500/20 border-blue-500/20 gap-1.5 py-0.5 font-bold">
-            <CheckCircle2 className="h-3 w-3 text-blue-500" /> Replied
+          <Badge className="bg-note-soft text-note hover:border-note-solid border-note/25 gap-1.5 py-0.5 font-bold">
+            <CheckCircle2 className="h-3 w-3 text-note" /> Replied
           </Badge>
         );
       case "resolved":
         return (
-          <Badge className="bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/20 border-emerald-500/20 gap-1.5 py-0.5 font-bold">
-            <CheckCheck className="h-3 w-3 text-emerald-500" /> Resolved
+          <Badge className="bg-good-soft text-good hover:border-good-solid border-good/25 gap-1.5 py-0.5 font-bold">
+            <CheckCheck className="h-3 w-3 text-good" /> Resolved
           </Badge>
         );
       case "pending":
       default:
         return (
-          <Badge className="bg-amber-500/10 text-amber-600 dark:text-amber-400 hover:bg-amber-500/20 border-amber-500/20 gap-1.5 py-0.5 font-bold">
-            <Clock className="h-3 w-3 text-amber-500 animate-pulse" /> Pending Response
+          <Badge className="bg-brand-soft text-brand hover:border-brand-solid border-brand/25 gap-1.5 py-0.5 font-bold">
+            <Clock className="h-3 w-3 text-brand animate-pulse" /> Pending Response
           </Badge>
         );
     }
@@ -198,21 +198,21 @@ export function SupportMessagesClient({
         <Card
           className={`cursor-pointer transition-all duration-200 border-l-4 ${
             statusFilter === "all"
-              ? "border-l-orange-500 bg-orange-500/5 shadow-sm"
-              : "border-l-muted hover:border-l-orange-500/50"
+              ? "border-l-brand-solid bg-brand-soft"
+              : "border-l-muted hover:border-l-brand-solid"
           }`}
           onClick={() => setStatusFilter("all")}
         >
           <CardContent className="p-5 flex items-center justify-between">
             <div>
-              <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">
+              <p className="text-xs font-semibold text-muted-foreground">
                 Total Inquiries
               </p>
-              <h3 className="text-2xl font-black tracking-tight text-foreground mt-1">
+              <h3 className="font-heading text-[2rem] leading-tight font-semibold tracking-tight text-foreground mt-1">
                 {totalCount}
               </h3>
             </div>
-            <div className="p-3 rounded-2xl bg-orange-500/10 text-orange-500">
+            <div className="p-3 rounded-2xl bg-brand-soft text-brand">
               <Inbox className="h-5 w-5" />
             </div>
           </CardContent>
@@ -221,21 +221,21 @@ export function SupportMessagesClient({
         <Card
           className={`cursor-pointer transition-all duration-200 border-l-4 ${
             statusFilter === "pending"
-              ? "border-l-amber-500 bg-amber-500/5 shadow-sm"
-              : "border-l-muted hover:border-l-amber-500/50"
+              ? "border-l-brand-solid bg-brand-soft"
+              : "border-l-muted hover:border-l-brand-solid"
           }`}
           onClick={() => setStatusFilter("pending")}
         >
           <CardContent className="p-5 flex items-center justify-between">
             <div>
-              <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">
+              <p className="text-xs font-semibold text-muted-foreground">
                 Pending Response
               </p>
-              <h3 className="text-2xl font-black tracking-tight text-amber-600 dark:text-amber-400 mt-1">
+              <h3 className="font-heading text-[2rem] leading-tight font-semibold tracking-tight text-foreground mt-1">
                 {pendingCount}
               </h3>
             </div>
-            <div className="p-3 rounded-2xl bg-amber-500/10 text-amber-500">
+            <div className="p-3 rounded-2xl bg-brand-soft text-brand">
               <Clock className="h-5 w-5" />
             </div>
           </CardContent>
@@ -244,21 +244,21 @@ export function SupportMessagesClient({
         <Card
           className={`cursor-pointer transition-all duration-200 border-l-4 ${
             statusFilter === "replied"
-              ? "border-l-blue-500 bg-blue-500/5 shadow-sm"
-              : "border-l-muted hover:border-l-blue-500/50"
+              ? "border-l-note-solid bg-note-soft"
+              : "border-l-muted hover:border-l-note-solid"
           }`}
           onClick={() => setStatusFilter("replied")}
         >
           <CardContent className="p-5 flex items-center justify-between">
             <div>
-              <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">
+              <p className="text-xs font-semibold text-muted-foreground">
                 Replied via Email
               </p>
-              <h3 className="text-2xl font-black tracking-tight text-blue-600 dark:text-blue-400 mt-1">
+              <h3 className="font-heading text-[2rem] leading-tight font-semibold tracking-tight text-foreground mt-1">
                 {repliedCount}
               </h3>
             </div>
-            <div className="p-3 rounded-2xl bg-blue-500/10 text-blue-500">
+            <div className="p-3 rounded-2xl bg-note-soft text-note">
               <Send className="h-5 w-5" />
             </div>
           </CardContent>
@@ -267,21 +267,21 @@ export function SupportMessagesClient({
         <Card
           className={`cursor-pointer transition-all duration-200 border-l-4 ${
             statusFilter === "resolved"
-              ? "border-l-emerald-500 bg-emerald-500/5 shadow-sm"
-              : "border-l-muted hover:border-l-emerald-500/50"
+              ? "border-l-good-solid bg-good-soft"
+              : "border-l-muted hover:border-l-good-solid"
           }`}
           onClick={() => setStatusFilter("resolved")}
         >
           <CardContent className="p-5 flex items-center justify-between">
             <div>
-              <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">
+              <p className="text-xs font-semibold text-muted-foreground">
                 Resolved Issues
               </p>
-              <h3 className="text-2xl font-black tracking-tight text-emerald-600 dark:text-emerald-400 mt-1">
+              <h3 className="font-heading text-[2rem] leading-tight font-semibold tracking-tight text-foreground mt-1">
                 {resolvedCount}
               </h3>
             </div>
-            <div className="p-3 rounded-2xl bg-emerald-500/10 text-emerald-500">
+            <div className="p-3 rounded-2xl bg-good-soft text-good">
               <CheckCheck className="h-5 w-5" />
             </div>
           </CardContent>
@@ -313,7 +313,7 @@ export function SupportMessagesClient({
                 onClick={() => setStatusFilter(st)}
                 className={`text-xs capitalize h-8 ${
                   statusFilter === st
-                    ? "bg-gradient-to-r from-orange-500 to-amber-500 text-white font-bold"
+                    ? "text-primary-foreground font-bold bg-primary"
                     : "text-muted-foreground"
                 }`}
               >
@@ -328,7 +328,7 @@ export function SupportMessagesClient({
       <Card>
         <CardHeader className="pb-3 border-b border-border/60">
           <CardTitle className="text-base flex items-center gap-2">
-            <MessageSquare className="h-4.5 w-4.5 text-orange-500" />
+            <MessageSquare className="h-4.5 w-4.5 text-brand" />
             Contact Messages & User Inquiries
           </CardTitle>
           <CardDescription>
@@ -339,7 +339,7 @@ export function SupportMessagesClient({
           {filteredMessages.length > 0 ? (
             <div className="overflow-x-auto">
               <table className="w-full text-xs text-left">
-                <thead className="bg-muted/40 text-muted-foreground font-bold border-b uppercase tracking-wider text-[10px]">
+                <thead className="bg-muted/40 text-muted-foreground font-bold border-b text-[11px]">
                   <tr>
                     <th className="px-6 py-3.5">User Info</th>
                     <th className="px-6 py-3.5">Subject & Preview</th>
@@ -367,14 +367,14 @@ export function SupportMessagesClient({
                       >
                         <td className="px-6 py-4">
                           <div className="flex items-center gap-3">
-                            <div className="h-9 w-9 rounded-full bg-gradient-to-tr from-orange-500 to-amber-500 text-white font-bold flex items-center justify-center text-xs shrink-0 shadow-xs">
+                            <div className="h-9 w-9 rounded-full text-primary-foreground font-bold flex items-center justify-center text-xs shrink-0 bg-primary">
                               {initials}
                             </div>
                             <div>
-                              <div className="font-bold text-foreground text-sm group-hover:text-orange-600 dark:group-hover:text-orange-400 transition-colors">
+                              <div className="font-bold text-foreground text-sm group-hover:text-brand transition-colors">
                                 {msg.name || "Anonymous User"}
                               </div>
-                              <div className="text-muted-foreground text-[11px] flex items-center gap-1">
+                              <div className="text-muted-foreground text-[12px] flex items-center gap-1">
                                 <Mail className="h-3 w-3" /> {msg.email}
                               </div>
                             </div>
@@ -385,7 +385,7 @@ export function SupportMessagesClient({
                           <div className="font-bold text-foreground truncate">
                             {msg.subject || "No Subject"}
                           </div>
-                          <div className="text-muted-foreground text-[11px] line-clamp-1 mt-0.5">
+                          <div className="text-muted-foreground text-[12px] line-clamp-1 mt-0.5">
                             {msg.message}
                           </div>
                         </td>
@@ -394,7 +394,7 @@ export function SupportMessagesClient({
                           {getStatusBadge(msg.status)}
                         </td>
 
-                        <td className="px-6 py-4 whitespace-nowrap text-muted-foreground text-[11px]">
+                        <td className="px-6 py-4 whitespace-nowrap text-muted-foreground text-[12px]">
                           <div className="flex items-center gap-1.5">
                             <Calendar className="h-3.5 w-3.5 text-muted-foreground/70" />
                             {formatDate(msg.created_at)}
@@ -410,7 +410,7 @@ export function SupportMessagesClient({
                               variant="outline"
                               size="sm"
                               onClick={() => handleOpenReply(msg)}
-                              className="h-8 px-2.5 text-xs gap-1.5 border-orange-500/30 text-orange-600 dark:text-orange-400 hover:bg-orange-500/10 font-bold"
+                              className="h-8 px-2.5 text-xs gap-1.5 border-brand/25 text-brand hover:bg-brand-soft font-bold"
                             >
                               <Send className="h-3.5 w-3.5" /> Reply
                             </Button>
@@ -429,7 +429,7 @@ export function SupportMessagesClient({
                               variant="ghost"
                               size="sm"
                               onClick={() => handleDelete(msg.id)}
-                              className="h-8 w-8 p-0 text-muted-foreground hover:text-red-500 hover:bg-red-500/10"
+                              className="h-8 w-8 p-0 text-muted-foreground hover:text-bad hover:bg-bad-soft"
                               title="Delete Message"
                             >
                               <Trash2 className="h-3.5 w-3.5" />
@@ -462,12 +462,12 @@ export function SupportMessagesClient({
 
       {/* ─── MESSAGE DETAILS MODAL ─── */}
       {isDetailsOpen && selectedMessage && (
-        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 animate-in fade-in duration-200">
-          <div className="bg-card text-card-foreground border border-border/80 rounded-2xl max-w-2xl w-full shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+        <div className="fixed inset-0 z-50 bg-[#0f1938]/60 backdrop-blur-[2px] flex items-center justify-center p-4 overlay-enter">
+          <div className="bg-card text-card-foreground border border-border/80 rounded-2xl max-w-2xl w-full dialog-enter shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
             {/* Modal Header */}
             <div className="p-5 border-b border-border flex items-center justify-between bg-muted/30">
               <div className="flex items-center gap-3">
-                <div className="h-10 w-10 rounded-2xl bg-orange-500/10 text-orange-500 flex items-center justify-center font-bold">
+                <div className="h-10 w-10 rounded-2xl bg-brand-soft text-brand flex items-center justify-center font-bold">
                   <Mail className="h-5 w-5" />
                 </div>
                 <div>
@@ -494,7 +494,7 @@ export function SupportMessagesClient({
             <div className="p-6 overflow-y-auto space-y-5 flex-1">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 rounded-xl bg-muted/40 border border-border/50 text-xs">
                 <div>
-                  <span className="text-muted-foreground font-semibold uppercase text-[10px] block">
+                  <span className="text-muted-foreground font-semibold text-[11px] block">
                     Sender Name
                   </span>
                   <span className="font-bold text-foreground text-sm">
@@ -502,7 +502,7 @@ export function SupportMessagesClient({
                   </span>
                 </div>
                 <div>
-                  <span className="text-muted-foreground font-semibold uppercase text-[10px] block">
+                  <span className="text-muted-foreground font-semibold text-[11px] block">
                     Email Address
                   </span>
                   <span className="font-bold text-foreground text-sm flex items-center gap-1">
@@ -510,15 +510,15 @@ export function SupportMessagesClient({
                   </span>
                 </div>
                 <div>
-                  <span className="text-muted-foreground font-semibold uppercase text-[10px] block">
+                  <span className="text-muted-foreground font-semibold text-[11px] block">
                     User ID
                   </span>
-                  <span className="font-mono text-muted-foreground">
+                  <span className="tabular-nums text-muted-foreground">
                     {selectedMessage.user_id || "N/A (Guest)"}
                   </span>
                 </div>
                 <div>
-                  <span className="text-muted-foreground font-semibold uppercase text-[10px] block">
+                  <span className="text-muted-foreground font-semibold text-[11px] block">
                     Current Status
                   </span>
                   <div className="mt-1">
@@ -528,16 +528,16 @@ export function SupportMessagesClient({
               </div>
 
               <div className="space-y-1.5">
-                <span className="text-xs font-bold text-muted-foreground uppercase tracking-wider">
+                <span className="text-xs font-bold text-muted-foreground">
                   Subject
                 </span>
-                <h4 className="text-base font-extrabold text-foreground p-3 rounded-xl bg-background border border-border/60">
+                <h4 className="text-base font-bold text-foreground p-3 rounded-xl bg-background border border-border/60">
                   {selectedMessage.subject || "No Subject"}
                 </h4>
               </div>
 
               <div className="space-y-1.5">
-                <span className="text-xs font-bold text-muted-foreground uppercase tracking-wider">
+                <span className="text-xs font-bold text-muted-foreground">
                   User Message
                 </span>
                 <div className="p-4 rounded-xl bg-muted/30 border border-border text-sm leading-relaxed whitespace-pre-wrap text-foreground">
@@ -568,7 +568,7 @@ export function SupportMessagesClient({
                     handleStatusChange(selectedMessage.id, "resolved")
                   }
                   disabled={isPending}
-                  className="h-8 text-xs text-emerald-600 border-emerald-500/30"
+                  className="h-8 text-xs text-good border-good/25"
                 >
                   Resolved
                 </Button>
@@ -589,7 +589,7 @@ export function SupportMessagesClient({
                     setIsDetailsOpen(false);
                     handleOpenReply(selectedMessage);
                   }}
-                  className="h-9 px-4 text-xs bg-gradient-to-r from-orange-500 to-amber-500 text-white font-bold gap-2 shadow-md shadow-orange-500/20"
+                  className="h-9 px-4 text-xs text-primary-foreground font-bold gap-2 bg-primary"
                 >
                   <Send className="h-3.5 w-3.5" /> Send Email Reply
                 </Button>
@@ -601,12 +601,12 @@ export function SupportMessagesClient({
 
       {/* ─── EMAIL REPLY MODAL ─── */}
       {isReplyOpen && selectedMessage && (
-        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 animate-in fade-in duration-200">
-          <div className="bg-card text-card-foreground border border-border/80 rounded-2xl max-w-2xl w-full shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+        <div className="fixed inset-0 z-50 bg-[#0f1938]/60 backdrop-blur-[2px] flex items-center justify-center p-4 overlay-enter">
+          <div className="bg-card text-card-foreground border border-border/80 rounded-2xl max-w-2xl w-full dialog-enter shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
             {/* Reply Header */}
-            <div className="p-5 border-b border-border flex items-center justify-between bg-gradient-to-r from-orange-500/10 to-amber-500/10">
+            <div className="p-5 border-b border-border flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <div className="h-10 w-10 rounded-2xl bg-gradient-to-tr from-orange-500 to-amber-500 text-white flex items-center justify-center font-bold shadow-md shadow-orange-500/20">
+                <div className="h-10 w-10 rounded-2xl text-primary-foreground flex items-center justify-center font-bold bg-primary">
                   <Send className="h-5 w-5" />
                 </div>
                 <div>
@@ -633,7 +633,7 @@ export function SupportMessagesClient({
             <div className="p-6 overflow-y-auto space-y-4 flex-1">
               {/* Original Query Snapshot */}
               <div className="p-3.5 rounded-xl bg-muted/40 border border-border/60 text-xs space-y-1">
-                <span className="font-bold text-muted-foreground uppercase text-[10px] tracking-wider block">
+                <span className="font-bold text-muted-foreground text-[11px] block">
                   Original Query: {selectedMessage.subject}
                 </span>
                 <p className="text-muted-foreground line-clamp-3 italic">
@@ -643,8 +643,8 @@ export function SupportMessagesClient({
 
               {/* Quick Reply Templates */}
               <div className="space-y-1.5">
-                <label className="text-[11px] font-bold text-muted-foreground uppercase tracking-wider flex items-center gap-1.5">
-                  <Sparkles className="h-3.5 w-3.5 text-orange-500" /> Quick Reply Templates (Click to fill):
+                <label className="text-[12px] font-bold text-muted-foreground flex items-center gap-1.5">
+                  <Sparkles className="h-3.5 w-3.5 text-brand" /> Quick Reply Templates (Click to fill):
                 </label>
                 <div className="flex flex-wrap items-center gap-2">
                   <button
@@ -654,7 +654,7 @@ export function SupportMessagesClient({
                         `We have investigated and resolved the issue regarding "${selectedMessage.subject || "your inquiry"}". Please check the MotoCare app and confirm if everything works as expected.\n\nThank you for reaching out to MotoCare Support!`
                       )
                     }
-                    className="px-2.5 py-1 text-[11px] font-medium rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/20 border border-emerald-500/20 transition-all cursor-pointer"
+                    className="px-2.5 py-1 text-[12px] font-medium rounded-lg bg-good-soft text-good hover:border-good-solid border border-good/25 transition-all cursor-pointer"
                   >
                     ✅ Issue Resolved
                   </button>
@@ -666,7 +666,7 @@ export function SupportMessagesClient({
                         `We have received your inquiry regarding "${selectedMessage.subject || "your issue"}" and our technical team is actively investigating it. We will notify you as soon as an update is available.\n\nThank you for your patience!`
                       )
                     }
-                    className="px-2.5 py-1 text-[11px] font-medium rounded-lg bg-amber-500/10 text-amber-600 dark:text-amber-400 hover:bg-amber-500/20 border border-amber-500/20 transition-all cursor-pointer"
+                    className="px-2.5 py-1 text-[12px] font-medium rounded-lg bg-brand-soft text-brand hover:border-brand-solid border border-brand/25 transition-all cursor-pointer"
                   >
                     🔍 In Progress
                   </button>
@@ -678,7 +678,7 @@ export function SupportMessagesClient({
                         `Regarding your inquiry "${selectedMessage.subject || "your issue"}", could you please share a bit more detail or a screenshot of the issue you are experiencing?\n\nThis will help our team assist you faster!`
                       )
                     }
-                    className="px-2.5 py-1 text-[11px] font-medium rounded-lg bg-blue-500/10 text-blue-600 dark:text-blue-400 hover:bg-blue-500/20 border border-blue-500/20 transition-all cursor-pointer"
+                    className="px-2.5 py-1 text-[12px] font-medium rounded-lg bg-note-soft text-note hover:border-note-solid border border-note/25 transition-all cursor-pointer"
                   >
                     ❓ Need More Info
                   </button>
@@ -690,7 +690,7 @@ export function SupportMessagesClient({
                         `We appreciate your feedback and cooperation regarding "${selectedMessage.subject || "your inquiry"}". If you have any further questions, feel free to reach out anytime.\n\nBest regards,\nMotoCare Support Team`
                       )
                     }
-                    className="px-2.5 py-1 text-[11px] font-medium rounded-lg bg-purple-500/10 text-purple-600 dark:text-purple-400 hover:bg-purple-500/20 border border-purple-500/20 transition-all cursor-pointer"
+                    className="px-2.5 py-1 text-[12px] font-medium rounded-lg bg-note-soft text-note hover:border-note-solid border border-note/25 transition-all cursor-pointer"
                   >
                     🙏 General Thanks
                   </button>
@@ -701,7 +701,7 @@ export function SupportMessagesClient({
               <div className="space-y-1.5">
                 <label className="text-xs font-bold text-foreground flex items-center justify-between">
                   <span>Your Email Response (HTML Formatted Template)</span>
-                  <span className="text-[10px] text-muted-foreground font-normal">
+                  <span className="text-[11px] text-muted-foreground font-normal">
                     This reply will be emailed directly to user
                   </span>
                 </label>
@@ -710,15 +710,15 @@ export function SupportMessagesClient({
                   value={replyText}
                   onChange={(e) => setReplyText(e.target.value)}
                   placeholder={`Hello ${selectedMessage.name},\n\nThank you for reaching out. Regarding your query...`}
-                  className="w-full rounded-xl border border-input bg-background p-3.5 text-xs text-foreground focus:outline-none focus:ring-2 focus:ring-orange-500/50 resize-y"
+                  className="w-full rounded-xl border border-input bg-background p-3.5 text-xs text-foreground focus:outline-none focus:ring-2 focus:ring-brand-solid/40 resize-y"
                 />
               </div>
             </div>
 
             {/* Reply Footer */}
             <div className="p-4 border-t border-border bg-muted/20 flex items-center justify-between gap-3">
-              <span className="text-[11px] text-muted-foreground flex items-center gap-1.5">
-                <Sparkles className="h-3.5 w-3.5 text-orange-500" /> Uses MotoCare Branded Email Template
+              <span className="text-[12px] text-muted-foreground flex items-center gap-1.5">
+                <Sparkles className="h-3.5 w-3.5 text-brand" /> Uses MotoCare Branded Email Template
               </span>
 
               <div className="flex items-center gap-2">
@@ -736,7 +736,7 @@ export function SupportMessagesClient({
                   size="sm"
                   onClick={handleSendReply}
                   disabled={isPending || !replyText.trim()}
-                  className="h-9 px-5 text-xs bg-gradient-to-r from-orange-500 to-amber-500 text-white font-bold gap-2 shadow-md shadow-orange-500/20"
+                  className="h-9 px-5 text-xs text-primary-foreground font-bold gap-2 bg-primary"
                 >
                   {isPending ? (
                     <>

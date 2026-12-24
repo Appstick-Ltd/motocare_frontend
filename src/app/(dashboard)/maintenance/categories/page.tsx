@@ -23,9 +23,9 @@ export default async function ServiceCategoriesPage() {
   ];
 
   return (
-    <div className="space-y-6 animate-in fade-in duration-200">
+    <div className="space-y-6 page-enter">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight">Service Categories</h1>
+        <h1 className="page-title">Service Categories</h1>
         <p className="text-xs text-muted-foreground mt-1">
           Catalog of standardized maintenance tasks and service items available in MotoCare.
         </p>

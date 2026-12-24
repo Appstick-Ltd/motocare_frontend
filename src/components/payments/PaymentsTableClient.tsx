@@ -221,15 +221,15 @@ export function PaymentsTableClient({ initialHistory }: PaymentsTableClientProps
 
         return (
           <div className="flex items-center gap-3">
-            <div className="h-10 w-10 rounded-xl bg-gradient-to-tr from-orange-600 via-amber-500 to-orange-500 text-white font-extrabold flex items-center justify-center text-xs shadow-md ring-1 ring-orange-500/30 shrink-0">
+            <div className="h-10 w-10 rounded-xl text-primary-foreground font-bold flex items-center justify-center text-xs ring-1 ring-brand/25 shrink-0 bg-primary">
               {initials}
             </div>
             <div>
-              <p className="font-bold text-xs text-white">{name}</p>
-              <p className="text-[11px] text-slate-400">{email}</p>
+              <p className="font-bold text-xs text-foreground">{name}</p>
+              <p className="text-[12px] text-muted-foreground">{email}</p>
               {u?.phone && (
-                <p className="text-[10px] text-slate-400 font-mono flex items-center gap-1 mt-0.5">
-                  <Phone className="h-2.5 w-2.5 text-orange-400" /> {u.phone}
+                <p className="text-[11px] text-muted-foreground tabular-nums flex items-center gap-1 mt-0.5">
+                  <Phone className="h-2.5 w-2.5 text-brand" /> {u.phone}
                 </p>
               )}
             </div>
@@ -243,9 +243,9 @@ export function PaymentsTableClient({ initialHistory }: PaymentsTableClientProps
       cell: ({ row }) => {
         const country = row.original.country || "Global / Android";
         return (
-          <div className="flex items-center gap-1.5 text-xs text-slate-300">
-            <Globe className="h-3.5 w-3.5 text-blue-400 shrink-0" />
-            <span className="font-medium text-white">{country}</span>
+          <div className="flex items-center gap-1.5 text-xs text-foreground/80">
+            <Globe className="h-3.5 w-3.5 text-note shrink-0" />
+            <span className="font-medium text-foreground">{country}</span>
           </div>
         );
       },
@@ -259,16 +259,16 @@ export function PaymentsTableClient({ initialHistory }: PaymentsTableClientProps
 
         return (
           <div className="space-y-1">
-            <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold shadow-xs ${
+            <span className={`inline-flex items-center gap-1.5 whitespace-nowrap px-3 py-1 rounded-full text-xs font-bold ${
               isPremium
-                ? "bg-gradient-to-r from-amber-500/20 via-orange-500/20 to-amber-500/10 text-orange-400 border border-orange-500/35"
-                : "bg-blue-500/15 text-blue-400 border border-blue-500/25"
+                ? "text-brand border border-brand/25"
+                : "bg-note-soft text-note border border-note/25"
             }`}>
               <Crown className="h-3.5 w-3.5 shrink-0" />
               <span>{h.plan_name || (isPremium ? "Premium Plan (Annual)" : "Standard Plan (Monthly)")}</span>
             </span>
-            <p className="text-[10px] font-mono text-slate-400 pl-1">
-              Key: <span className="text-slate-300 font-bold">{h.plan_key}</span>
+            <p className="text-[11px] tabular-nums text-muted-foreground pl-1">
+              Key: <span className="text-foreground/80 font-bold">{h.plan_key}</span>
             </p>
           </div>
         );
@@ -286,11 +286,11 @@ export function PaymentsTableClient({ initialHistory }: PaymentsTableClientProps
 
         return (
           <div className="space-y-0.5">
-            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-emerald-500/15 text-emerald-400 font-extrabold text-xs border border-emerald-500/30">
+            <span className="whitespace-nowrap inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-good-soft text-good font-bold text-xs border border-good/25">
               <span>{formatted}</span>
             </span>
-            <span className="text-[10px] text-slate-400 font-mono block pl-1">
-              Paid in: <strong className="text-emerald-400">{paidCurr}</strong>
+            <span className="text-[11px] text-muted-foreground tabular-nums block pl-1">
+              Paid in: <strong className="text-good">{paidCurr}</strong>
             </span>
           </div>
         );
@@ -302,7 +302,7 @@ export function PaymentsTableClient({ initialHistory }: PaymentsTableClientProps
       cell: ({ row }) => {
         const h = row.original;
         if (h.base_amount == null) {
-          return <span className="text-slate-500 text-sm font-mono pl-3">—</span>;
+          return <span className="text-muted-foreground text-sm tabular-nums pl-3">—</span>;
         }
 
         const baseAmt = Number(h.base_amount);
@@ -312,11 +312,11 @@ export function PaymentsTableClient({ initialHistory }: PaymentsTableClientProps
 
         return (
           <div className="space-y-0.5">
-            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-amber-500/15 text-amber-400 font-extrabold text-xs border border-amber-500/30">
+            <span className="whitespace-nowrap inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-brand-soft text-brand font-bold text-xs border border-brand/25">
               <span>{baseSymbol} {baseAmt.toFixed(2)}</span>
             </span>
-            <span className="text-[10px] text-slate-400 font-mono block pl-1">
-              Base: <strong className="text-amber-300">{baseCurr}</strong>
+            <span className="text-[11px] text-muted-foreground tabular-nums block pl-1">
+              Base: <strong className="text-brand">{baseCurr}</strong>
             </span>
           </div>
         );
@@ -328,11 +328,11 @@ export function PaymentsTableClient({ initialHistory }: PaymentsTableClientProps
       cell: ({ row }) => {
         const gateway = row.original.payment_gateway || "Google Play Billing";
         return (
-          <div className="flex items-center gap-1.5 text-xs text-slate-300">
-            <div className="h-6 w-6 rounded-lg bg-orange-500/15 border border-orange-500/30 flex items-center justify-center text-orange-400 shrink-0">
+          <div className="flex items-center gap-1.5 text-xs text-foreground/80">
+            <div className="h-6 w-6 rounded-lg bg-brand-soft border border-brand/25 flex items-center justify-center text-brand shrink-0">
               <CreditCard className="h-3.5 w-3.5" />
             </div>
-            <span className="font-semibold text-white">{gateway}</span>
+            <span className="font-semibold text-foreground">{gateway}</span>
           </div>
         );
       },
@@ -346,8 +346,8 @@ export function PaymentsTableClient({ initialHistory }: PaymentsTableClientProps
       accessorKey: "purchased_at",
       header: "Purchased Date",
       cell: ({ row }) => (
-        <div className="flex items-center gap-1.5 text-xs text-slate-300">
-          <Calendar className="h-3.5 w-3.5 text-slate-500 shrink-0" />
+        <div className="flex items-center gap-1.5 text-xs text-foreground/80">
+          <Calendar className="h-3.5 w-3.5 text-muted-foreground shrink-0" />
           <span>{formatDate(row.original.purchased_at)}</span>
         </div>
       ),
@@ -358,7 +358,7 @@ export function PaymentsTableClient({ initialHistory }: PaymentsTableClientProps
       cell: ({ row }) => {
         const exp = row.original.expires_at;
         return (
-          <span className="text-xs font-medium text-amber-400 font-mono">
+          <span className="text-xs font-medium text-brand tabular-nums">
             {exp ? formatDate(exp) : "Lifetime"}
           </span>
         );
@@ -372,9 +372,9 @@ export function PaymentsTableClient({ initialHistory }: PaymentsTableClientProps
         return (
           <button
             onClick={() => setSelectedItem(h)}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-orange-500/10 hover:bg-orange-500/20 border border-orange-500/25 text-xs font-bold text-orange-400 hover:text-orange-300 transition-colors"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-brand-soft hover:border-brand-solid border border-brand/25 text-xs font-bold text-brand hover:text-brand transition-colors"
           >
-            <Receipt className="h-3.5 w-3.5 text-orange-400" />
+            <Receipt className="h-3.5 w-3.5 text-brand" />
             <span>Details</span>
           </button>
         );
@@ -387,50 +387,50 @@ export function PaymentsTableClient({ initialHistory }: PaymentsTableClientProps
       {/* 4 Financial & Revenue Overview Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {/* Unified Total Gross Revenue (Converted to BDT) */}
-        <div className="rounded-2xl p-5 bg-slate-900/70 border border-white/10 backdrop-blur-md shadow-xl flex items-center justify-between">
+        <div className="rounded-2xl p-5 bg-card border border-border flex items-center justify-between">
           <div>
-            <span className="text-xs font-bold uppercase tracking-wider text-slate-400">
+            <span className="text-xs font-bold text-muted-foreground">
               Total Revenue (in BDT)
             </span>
-            <p className="text-2xl font-extrabold text-emerald-400 mt-1">
+            <p className="font-heading text-[2rem] leading-tight font-semibold text-foreground mt-1">
               ৳ {totalCombinedBdt.toLocaleString(undefined, {
                 minimumFractionDigits: 2,
                 maximumFractionDigits: 2,
               })}
             </p>
-            <p className="text-[10.5px] text-emerald-400/80 mt-0.5 font-medium">
+            <p className="text-[12px] text-good mt-0.5 font-medium">
               All currencies calculated in BDT
             </p>
           </div>
-          <div className="h-10 w-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+          <div className="h-10 w-10 rounded-xl bg-good-soft border border-good/25 flex items-center justify-center text-good">
             <DollarSign className="h-5 w-5" />
           </div>
         </div>
 
         {/* Active Pro Subscriptions */}
-        <div className="rounded-2xl p-5 bg-slate-900/70 border border-white/10 backdrop-blur-md shadow-xl flex items-center justify-between">
+        <div className="rounded-2xl p-5 bg-card border border-border flex items-center justify-between">
           <div>
-            <span className="text-xs font-bold uppercase tracking-wider text-slate-400">
+            <span className="text-xs font-bold text-muted-foreground">
               Active Subscriptions
             </span>
-            <p className="text-2xl font-extrabold text-amber-400 mt-1">{activeSubs}</p>
-            <p className="text-[10.5px] text-amber-400/80 mt-0.5">Recurring active pro members</p>
+            <p className="font-heading text-[2rem] leading-tight font-semibold text-foreground mt-1">{activeSubs}</p>
+            <p className="text-[12px] text-brand mt-0.5">Recurring active pro members</p>
           </div>
-          <div className="h-10 w-10 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400">
+          <div className="h-10 w-10 rounded-xl bg-brand-soft border border-brand/25 flex items-center justify-center text-brand">
             <Crown className="h-5 w-5" />
           </div>
         </div>
 
         {/* Apple In-App Orders */}
-        <div className="rounded-2xl p-5 bg-slate-900/70 border border-white/10 backdrop-blur-md shadow-xl flex items-center justify-between">
+        <div className="rounded-2xl p-5 bg-card border border-border flex items-center justify-between">
           <div>
-            <span className="text-xs font-bold uppercase tracking-wider text-slate-400">
+            <span className="text-xs font-bold text-muted-foreground">
               Apple In-App Orders
             </span>
-            <p className="text-2xl font-extrabold text-white mt-1">{appleItems.length}</p>
-            <p className="text-[10.5px] text-slate-400 mt-0.5">iOS App Store purchases</p>
+            <p className="font-heading text-[2rem] leading-tight font-semibold text-foreground mt-1">{appleItems.length}</p>
+            <p className="text-[12px] text-muted-foreground mt-0.5">iOS App Store purchases</p>
           </div>
-          <div className="h-10 w-10 rounded-xl bg-white/10 border border-white/20 flex items-center justify-center text-white">
+          <div className="h-10 w-10 rounded-xl bg-muted border border-border flex items-center justify-center text-foreground">
             <svg className="h-5 w-5 fill-current" viewBox="0 0 170 170">
               <path d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.75 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.35.13-9.16-1.9-14.42-6.08-3.7-3.04-7.69-7.83-11.96-14.38-6.19-9.57-10.9-20.2-14.13-31.9-3.23-11.7-4.85-22.56-4.85-32.58 0-14.54 3.7-26.68 11.1-36.43 7.4-9.74 16.79-14.73 28.17-14.95 4.58 0 9.87 1.25 15.86 3.75 6 2.5 10.02 3.86 12.06 4.08 1.94-.33 6.07-1.78 12.4-4.36 6.33-2.58 11.66-3.77 15.98-3.56 12.63.66 22.58 5.48 29.86 14.49-10.99 6.64-16.38 15.87-16.15 27.67.23 9.35 3.82 17.18 10.77 23.49 6.96 6.31 15.19 9.9 24.71 10.78-2.06 6.09-4.52 12.07-7.38 17.93zM119.22 33.64c0-7.3 2.66-14.14 7.99-20.52 5.33-6.38 11.91-10.36 19.74-11.93.98 7.4-1.57 14.44-7.65 21.12-6.08 6.68-13.06 10.51-20.93 11.51-.15-.06-.15-.12-.15-.18z" />
             </svg>
@@ -438,15 +438,15 @@ export function PaymentsTableClient({ initialHistory }: PaymentsTableClientProps
         </div>
 
         {/* Google Play Billing */}
-        <div className="rounded-2xl p-5 bg-slate-900/70 border border-white/10 backdrop-blur-md shadow-xl flex items-center justify-between">
+        <div className="rounded-2xl p-5 bg-card border border-border flex items-center justify-between">
           <div>
-            <span className="text-xs font-bold uppercase tracking-wider text-slate-400">
+            <span className="text-xs font-bold text-muted-foreground">
               Google Play In-App Orders
             </span>
-            <p className="text-2xl font-extrabold text-blue-400 mt-1">{googlePlayItems.length}</p>
-            <p className="text-[10.5px] text-slate-400 mt-0.5">Android Play Store purchases</p>
+            <p className="font-heading text-[2rem] leading-tight font-semibold text-foreground mt-1">{googlePlayItems.length}</p>
+            <p className="text-[12px] text-muted-foreground mt-0.5">Android Play Store purchases</p>
           </div>
-          <div className="h-10 w-10 rounded-xl bg-blue-500/15 border border-blue-500/30 flex items-center justify-center text-blue-400">
+          <div className="h-10 w-10 rounded-xl bg-note-soft border border-note/25 flex items-center justify-center text-note">
             <CreditCard className="h-5 w-5" />
           </div>
         </div>
@@ -454,48 +454,48 @@ export function PaymentsTableClient({ initialHistory }: PaymentsTableClientProps
 
       {/* ── Breakdown Toggle Bar & Sections ── */}
       <div className="space-y-4">
-        <div className="flex items-center justify-between pb-1">
-          <div className="flex items-center gap-2">
-            <span className="text-xs font-extrabold uppercase tracking-wider text-slate-300">
+        <div className="flex flex-wrap items-center justify-between gap-3 pb-1">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-xs font-bold text-foreground/80">
               Detailed Analytics &amp; Breakdown
             </span>
-            <span className="px-2 py-0.5 rounded-full bg-orange-500/15 border border-orange-500/30 text-orange-400 text-[10.5px] font-bold font-mono">
+            <span className="px-2 py-0.5 rounded-full bg-brand-soft border border-brand/25 text-brand text-[12px] font-bold tabular-nums whitespace-nowrap">
               {availableCurrencies.length} Currencies • Apple &amp; Google Play
             </span>
           </div>
 
           <button
             onClick={() => setIsBreakdownCollapsed(!isBreakdownCollapsed)}
-            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 hover:border-orange-500/30 text-xs font-bold text-slate-300 hover:text-white transition-all shadow-sm cursor-pointer"
+            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-muted hover:bg-accent border border-border hover:border-brand-solid text-xs font-bold text-foreground/80 hover:text-foreground transition-all cursor-pointer"
           >
             {isBreakdownCollapsed ? (
               <>
                 <span>Expand Cards</span>
-                <ChevronDown className="h-3.5 w-3.5 text-orange-400" />
+                <ChevronDown className="h-3.5 w-3.5 text-brand" />
               </>
             ) : (
               <>
                 <span>Collapse Cards</span>
-                <ChevronUp className="h-3.5 w-3.5 text-slate-400" />
+                <ChevronUp className="h-3.5 w-3.5 text-muted-foreground" />
               </>
             )}
           </button>
         </div>
 
         {!isBreakdownCollapsed && (
-          <div className="space-y-4 animate-in fade-in duration-300">
+          <div className="space-y-4 page-enter">
             {/* ── Section 1: Currency-Wise Revenue Breakdown ── */}
-            <div className="rounded-2xl border border-white/10 bg-slate-900/70 backdrop-blur-md p-5 shadow-xl space-y-4">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-white/10">
+            <div className="rounded-2xl border border-border bg-card p-5 space-y-4">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-border">
                 <div>
-                  <h3 className="text-sm font-extrabold text-white flex items-center gap-2">
-                    <Globe className="h-4 w-4 text-orange-400" /> Currency-Wise Revenue Breakdown
+                  <h3 className="text-sm font-bold text-foreground flex items-center gap-2">
+                    <Globe className="h-4 w-4 text-brand" /> Currency-Wise Revenue Breakdown
                   </h3>
-                  <p className="text-xs text-slate-400 mt-0.5">
+                  <p className="text-xs text-muted-foreground mt-0.5">
                     Exact gross revenue collected per individual currency
                   </p>
                 </div>
-                <div className="text-[11px] text-slate-400 font-mono">
+                <div className="text-[12px] text-muted-foreground tabular-nums">
                   {Object.keys(revenueByCurrency).length} Active Currencies
                 </div>
               </div>
@@ -506,36 +506,36 @@ export function PaymentsTableClient({ initialHistory }: PaymentsTableClientProps
                   return (
                     <div
                       key={curr}
-                      className="rounded-xl p-4 bg-black/40 border border-white/5 hover:border-orange-500/30 transition-all space-y-2"
+                      className="rounded-xl p-4 bg-muted border border-border hover:border-brand-solid transition-all space-y-2"
                     >
                       <div className="flex items-center justify-between">
-                        <span className="px-2 py-0.5 rounded-md bg-white/10 text-orange-400 font-bold text-xs font-mono">
+                        <span className="px-2 py-0.5 rounded-md bg-muted text-brand font-bold text-xs tabular-nums">
                           {curr}
                         </span>
-                        <span className="text-[10.5px] text-slate-400">
+                        <span className="text-[12px] text-muted-foreground">
                           {data.count} {data.count === 1 ? "order" : "orders"}
                         </span>
                       </div>
 
                       <div>
-                        <div className="text-xl font-extrabold text-white font-mono flex items-baseline gap-1">
-                          <span className="text-orange-400 text-sm">{data.symbol}</span>
+                        <div className="text-xl font-bold text-foreground tabular-nums flex items-baseline gap-1">
+                          <span className="text-brand text-sm">{data.symbol}</span>
                           <span>
                             {data.total.toLocaleString(undefined, {
                               minimumFractionDigits: data.total % 1 === 0 ? 0 : 2,
                               maximumFractionDigits: 2,
                             })}
                           </span>
-                          <span className="text-xs text-slate-400 font-sans">{curr}</span>
+                          <span className="text-xs text-muted-foreground font-sans">{curr}</span>
                         </div>
 
                         {!isBdt && (
-                          <p className="text-[11px] text-emerald-400/90 font-mono mt-1 font-semibold">
+                          <p className="text-[12px] text-good tabular-nums mt-1 font-semibold">
                             ≈ ৳{data.bdtEquivalent.toFixed(2)} BDT
                           </p>
                         )}
                         {isBdt && (
-                          <p className="text-[11px] text-slate-400 font-mono mt-1">
+                          <p className="text-[12px] text-muted-foreground tabular-nums mt-1">
                             Local Currency (BDT)
                           </p>
                         )}
@@ -547,85 +547,85 @@ export function PaymentsTableClient({ initialHistory }: PaymentsTableClientProps
             </div>
 
             {/* ── Section 2: In-App Billing Channels (Apple & Google Play) ── */}
-            <div className="rounded-2xl border border-white/10 bg-slate-900/70 backdrop-blur-md p-5 shadow-xl space-y-4">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-white/10">
+            <div className="rounded-2xl border border-border bg-card p-5 space-y-4">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-border">
                 <div>
-                  <h3 className="text-sm font-extrabold text-white flex items-center gap-2">
-                    <Smartphone className="h-4 w-4 text-blue-400" /> In-App Billing Channels &amp; Stores
+                  <h3 className="text-sm font-bold text-foreground flex items-center gap-2">
+                    <Smartphone className="h-4 w-4 text-note" /> In-App Billing Channels &amp; Stores
                   </h3>
-                  <p className="text-xs text-slate-400 mt-0.5">
+                  <p className="text-xs text-muted-foreground mt-0.5">
                     Comparison between Apple App Store (iOS) vs Google Play Billing (Android)
                   </p>
                 </div>
-                <div className="text-[11px] text-slate-400 font-mono">
+                <div className="text-[12px] text-muted-foreground tabular-nums">
                   {totalPurchases} Total In-App Orders
                 </div>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {/* Apple In-App Purchases Card */}
-                <div className="rounded-2xl p-4 bg-gradient-to-br from-white/10 via-slate-900/80 to-black/60 border border-white/20 space-y-3">
+                <div className="rounded-2xl p-4 border border-border space-y-3 bg-card">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2.5">
-                      <div className="h-9 w-9 rounded-xl bg-white/15 border border-white/20 flex items-center justify-center text-white">
+                      <div className="h-9 w-9 rounded-xl bg-muted border border-border flex items-center justify-center text-foreground">
                         <svg className="h-4.5 w-4.5 fill-current" viewBox="0 0 170 170">
                           <path d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.75 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.35.13-9.16-1.9-14.42-6.08-3.7-3.04-7.69-7.83-11.96-14.38-6.19-9.57-10.9-20.2-14.13-31.9-3.23-11.7-4.85-22.56-4.85-32.58 0-14.54 3.7-26.68 11.1-36.43 7.4-9.74 16.79-14.73 28.17-14.95 4.58 0 9.87 1.25 15.86 3.75 6 2.5 10.02 3.86 12.06 4.08 1.94-.33 6.07-1.78 12.4-4.36 6.33-2.58 11.66-3.77 15.98-3.56 12.63.66 22.58 5.48 29.86 14.49-10.99 6.64-16.38 15.87-16.15 27.67.23 9.35 3.82 17.18 10.77 23.49 6.96 6.31 15.19 9.9 24.71 10.78-2.06 6.09-4.52 12.07-7.38 17.93zM119.22 33.64c0-7.3 2.66-14.14 7.99-20.52 5.33-6.38 11.91-10.36 19.74-11.93.98 7.4-1.57 14.44-7.65 21.12-6.08 6.68-13.06 10.51-20.93 11.51-.15-.06-.15-.12-.15-.18z" />
                         </svg>
                       </div>
                       <div>
-                        <h4 className="text-sm font-bold text-white">Apple App Store</h4>
-                        <p className="text-[10.5px] text-slate-400">iOS In-App Purchases</p>
+                        <h4 className="text-sm font-bold text-foreground">Apple App Store</h4>
+                        <p className="text-[12px] text-muted-foreground">iOS In-App Purchases</p>
                       </div>
                     </div>
-                    <span className="px-2.5 py-1 rounded-full bg-white/10 text-white font-mono font-bold text-xs border border-white/20">
+                    <span className="px-2.5 py-1 rounded-full bg-muted text-foreground tabular-nums font-bold text-xs border border-border whitespace-nowrap">
                       {applePct}% share
                     </span>
                   </div>
 
-                  <div className="grid grid-cols-2 gap-2 pt-1 border-t border-white/5 text-xs">
+                  <div className="grid grid-cols-2 gap-2 pt-1 border-t border-border text-xs">
                     <div>
-                      <span className="text-slate-500 text-[10px] block">Transactions</span>
-                      <p className="font-bold text-white font-mono text-base">
-                        {appleCount} <span className="text-[10px] text-slate-400 font-sans">orders</span>
+                      <span className="text-muted-foreground text-[11px] block">Transactions</span>
+                      <p className="font-bold text-foreground tabular-nums text-base">
+                        {appleCount} <span className="text-[11px] text-muted-foreground font-sans">orders</span>
                       </p>
                     </div>
                     <div>
-                      <span className="text-slate-500 text-[10px] block">Collected Volume</span>
-                      <p className="font-bold text-white font-mono text-base">
-                        ৳{appleBdt.toFixed(2)} <span className="text-[10px] text-slate-400 font-sans">BDT</span>
+                      <span className="text-muted-foreground text-[11px] block">Collected Volume</span>
+                      <p className="font-bold text-foreground tabular-nums text-base">
+                        ৳{appleBdt.toFixed(2)} <span className="text-[11px] text-muted-foreground font-sans">BDT</span>
                       </p>
                     </div>
                   </div>
                 </div>
 
                 {/* Google Play In-App Billing Card */}
-                <div className="rounded-2xl p-4 bg-gradient-to-br from-blue-500/10 via-slate-900/80 to-black/60 border border-blue-500/25 space-y-3">
+                <div className="rounded-2xl p-4 border border-note/25 space-y-3 bg-card">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2.5">
-                      <div className="h-9 w-9 rounded-xl bg-blue-500/20 border border-blue-500/30 flex items-center justify-center text-blue-400">
+                      <div className="h-9 w-9 rounded-xl bg-note-soft border border-note/25 flex items-center justify-center text-note">
                         <Smartphone className="h-4.5 w-4.5" />
                       </div>
                       <div>
-                        <h4 className="text-sm font-bold text-white">Google Play Billing</h4>
-                        <p className="text-[10.5px] text-slate-400">Android In-App Purchases</p>
+                        <h4 className="text-sm font-bold text-foreground">Google Play Billing</h4>
+                        <p className="text-[12px] text-muted-foreground">Android In-App Purchases</p>
                       </div>
                     </div>
-                    <span className="px-2.5 py-1 rounded-full bg-blue-500/20 text-blue-300 font-mono font-bold text-xs border border-blue-500/30">
+                    <span className="px-2.5 py-1 rounded-full bg-note-soft text-note tabular-nums font-bold text-xs border border-note/25 whitespace-nowrap">
                       {googlePlayPct}% share
                     </span>
                   </div>
 
-                  <div className="grid grid-cols-2 gap-2 pt-1 border-t border-white/5 text-xs">
+                  <div className="grid grid-cols-2 gap-2 pt-1 border-t border-border text-xs">
                     <div>
-                      <span className="text-slate-500 text-[10px] block">Transactions</span>
-                      <p className="font-bold text-white font-mono text-base">
-                        {googlePlayCount} <span className="text-[10px] text-slate-400 font-sans">orders</span>
+                      <span className="text-muted-foreground text-[11px] block">Transactions</span>
+                      <p className="font-bold text-foreground tabular-nums text-base">
+                        {googlePlayCount} <span className="text-[11px] text-muted-foreground font-sans">orders</span>
                       </p>
                     </div>
                     <div>
-                      <span className="text-slate-500 text-[10px] block">Collected Volume</span>
-                      <p className="font-bold text-emerald-400 font-mono text-base">
-                        ৳{googlePlayBdt.toFixed(2)} <span className="text-[10px] text-slate-400 font-sans">BDT</span>
+                      <span className="text-muted-foreground text-[11px] block">Collected Volume</span>
+                      <p className="font-bold text-good tabular-nums text-base">
+                        ৳{googlePlayBdt.toFixed(2)} <span className="text-[11px] text-muted-foreground font-sans">BDT</span>
                       </p>
                     </div>
                   </div>
@@ -637,20 +637,20 @@ export function PaymentsTableClient({ initialHistory }: PaymentsTableClientProps
       </div>
 
       {/* ── Interactive Filters Toolbar (Plan, Currency, Store, Status) ── */}
-      <div className="rounded-2xl border border-white/10 bg-slate-900/70 backdrop-blur-md p-4 shadow-xl space-y-3">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2 border-b border-white/5">
+      <div className="rounded-2xl border border-border bg-card p-4 space-y-3">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2 border-b border-border">
           <div className="flex items-center gap-2">
-            <Filter className="h-4 w-4 text-orange-400" />
-            <span className="text-xs font-bold text-white">Filter Purchases &amp; Invoices</span>
-            <span className="text-[11px] text-slate-400">
-              (Showing <strong className="text-orange-400">{filteredHistory.length}</strong> of {history.length})
+            <Filter className="h-4 w-4 text-brand" />
+            <span className="text-xs font-bold text-foreground">Filter Purchases &amp; Invoices</span>
+            <span className="text-[12px] text-muted-foreground">
+              (Showing <strong className="text-brand">{filteredHistory.length}</strong> of {history.length})
             </span>
           </div>
 
           {isFilterActive && (
             <button
               onClick={handleResetFilters}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-red-500/15 hover:bg-red-500/25 border border-red-500/30 text-[11px] font-bold text-red-400 hover:text-red-300 transition-colors cursor-pointer w-fit"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-bad-soft hover:border-bad-solid border border-bad/25 text-[12px] font-bold text-bad hover:text-bad transition-colors cursor-pointer w-fit"
             >
               <RotateCcw className="h-3 w-3" />
               <span>Reset Filters</span>
@@ -661,33 +661,33 @@ export function PaymentsTableClient({ initialHistory }: PaymentsTableClientProps
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
           {/* 1. Plan Filter (Standard / Premium) */}
           <div>
-            <label className="text-[10.5px] font-bold text-slate-400 block mb-1">
+            <label className="text-[12px] font-bold text-muted-foreground block mb-1">
               Subscription Plan
             </label>
             <select
               value={selectedPlan}
               onChange={(e) => setSelectedPlan(e.target.value)}
-              className="w-full bg-black/40 border border-white/10 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-orange-500 transition-colors"
+              className="w-full bg-muted border border-border rounded-xl px-3 py-2 text-xs text-foreground focus:outline-none focus:border-brand-solid transition-colors"
             >
-              <option value="all" className="bg-slate-900 text-white">All Plans (Standard &amp; Premium)</option>
-              <option value="standard" className="bg-slate-900 text-white">Standard Plan (Monthly)</option>
-              <option value="premium" className="bg-slate-900 text-white">Premium Plan (Annual)</option>
+              <option value="all" className="bg-card text-foreground">All Plans (Standard &amp; Premium)</option>
+              <option value="standard" className="bg-card text-foreground">Standard Plan (Monthly)</option>
+              <option value="premium" className="bg-card text-foreground">Premium Plan (Annual)</option>
             </select>
           </div>
 
           {/* 2. Currency Filter */}
           <div>
-            <label className="text-[10.5px] font-bold text-slate-400 block mb-1">
+            <label className="text-[12px] font-bold text-muted-foreground block mb-1">
               Currency
             </label>
             <select
               value={selectedCurrency}
               onChange={(e) => setSelectedCurrency(e.target.value)}
-              className="w-full bg-black/40 border border-white/10 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-orange-500 transition-colors"
+              className="w-full bg-muted border border-border rounded-xl px-3 py-2 text-xs text-foreground focus:outline-none focus:border-brand-solid transition-colors"
             >
-              <option value="all" className="bg-slate-900 text-white">All Currencies</option>
+              <option value="all" className="bg-card text-foreground">All Currencies</option>
               {availableCurrencies.map((c) => (
-                <option key={c} value={c} className="bg-slate-900 text-white">
+                <option key={c} value={c} className="bg-card text-foreground">
                   {c}
                 </option>
               ))}
@@ -696,33 +696,33 @@ export function PaymentsTableClient({ initialHistory }: PaymentsTableClientProps
 
           {/* 3. Platform / Store Filter */}
           <div>
-            <label className="text-[10.5px] font-bold text-slate-400 block mb-1">
+            <label className="text-[12px] font-bold text-muted-foreground block mb-1">
               Billing Platform / Store
             </label>
             <select
               value={selectedPlatform}
               onChange={(e) => setSelectedPlatform(e.target.value)}
-              className="w-full bg-black/40 border border-white/10 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-orange-500 transition-colors"
+              className="w-full bg-muted border border-border rounded-xl px-3 py-2 text-xs text-foreground focus:outline-none focus:border-brand-solid transition-colors"
             >
-              <option value="all" className="bg-slate-900 text-white">All Platforms</option>
-              <option value="google" className="bg-slate-900 text-white">Google Play Store (Android)</option>
-              <option value="apple" className="bg-slate-900 text-white">Apple App Store (iOS)</option>
+              <option value="all" className="bg-card text-foreground">All Platforms</option>
+              <option value="google" className="bg-card text-foreground">Google Play Store (Android)</option>
+              <option value="apple" className="bg-card text-foreground">Apple App Store (iOS)</option>
             </select>
           </div>
 
           {/* 4. Status Filter */}
           <div>
-            <label className="text-[10.5px] font-bold text-slate-400 block mb-1">
+            <label className="text-[12px] font-bold text-muted-foreground block mb-1">
               Subscription Status
             </label>
             <select
               value={selectedStatus}
               onChange={(e) => setSelectedStatus(e.target.value)}
-              className="w-full bg-black/40 border border-white/10 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-orange-500 transition-colors"
+              className="w-full bg-muted border border-border rounded-xl px-3 py-2 text-xs text-foreground focus:outline-none focus:border-brand-solid transition-colors"
             >
-              <option value="all" className="bg-slate-900 text-white">All Statuses</option>
-              <option value="active" className="bg-slate-900 text-white">Active</option>
-              <option value="expired" className="bg-slate-900 text-white">Expired</option>
+              <option value="all" className="bg-card text-foreground">All Statuses</option>
+              <option value="active" className="bg-card text-foreground">Active</option>
+              <option value="expired" className="bg-card text-foreground">Expired</option>
             </select>
           </div>
         </div>
@@ -738,85 +738,85 @@ export function PaymentsTableClient({ initialHistory }: PaymentsTableClientProps
 
       {/* Purchase Receipt & Transaction Metadata Modal */}
       {selectedItem && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-md p-4 animate-in fade-in">
-          <div className="w-full max-w-lg rounded-3xl border border-white/10 bg-[#0c101c] p-6 sm:p-8 shadow-2xl space-y-6 text-slate-200 relative">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0f1938]/60 backdrop-blur-[2px] p-4 overlay-enter">
+          <div className="w-full max-w-lg rounded-3xl border border-border bg-card p-6 sm:p-8 dialog-enter shadow-2xl space-y-6 text-foreground relative">
             <button
               onClick={() => setSelectedItem(null)}
-              className="absolute top-6 right-6 p-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-400 hover:text-white transition-colors"
+              className="absolute top-6 right-6 p-2 rounded-xl bg-muted hover:bg-accent text-muted-foreground hover:text-foreground transition-colors"
             >
               <X className="h-5 w-5" />
             </button>
 
-            <div className="flex items-center gap-3 border-b border-white/10 pb-5">
-              <div className="h-12 w-12 rounded-2xl bg-gradient-to-tr from-orange-500 to-amber-500 flex items-center justify-center text-white font-extrabold shadow-lg">
+            <div className="flex items-center gap-3 border-b border-border pb-5">
+              <div className="h-12 w-12 rounded-2xl flex items-center justify-center text-primary-foreground font-bold bg-primary">
                 <Receipt className="h-6 w-6" />
               </div>
               <div>
-                <h3 className="text-lg font-bold text-white">Purchase Invoice #{selectedItem.id}</h3>
-                <p className="text-xs text-slate-400">Google Play In-App Billing Transaction</p>
+                <h3 className="text-lg font-bold text-foreground">Purchase Invoice #{selectedItem.id}</h3>
+                <p className="text-xs text-muted-foreground">Google Play In-App Billing Transaction</p>
               </div>
             </div>
 
             <div className="space-y-3 text-xs">
-              <div className="bg-black/30 p-3.5 rounded-2xl border border-white/5 space-y-1">
-                <span className="text-slate-500 text-[10.5px]">Subscriber Details</span>
-                <p className="font-bold text-white text-sm">
+              <div className="bg-muted p-3.5 rounded-2xl border border-border space-y-1">
+                <span className="text-muted-foreground text-[12px]">Subscriber Details</span>
+                <p className="font-bold text-foreground text-sm">
                   {selectedItem.user?.full_name || "App Customer"} ({selectedItem.user?.email || "No email"})
                 </p>
                 {selectedItem.user?.phone && (
-                  <p className="text-slate-400 font-mono text-[11px]">{selectedItem.user.phone}</p>
+                  <p className="text-muted-foreground tabular-nums text-[12px]">{selectedItem.user.phone}</p>
                 )}
               </div>
 
               <div className="grid grid-cols-2 gap-2.5">
-                <div className="bg-black/30 p-3 rounded-2xl border border-white/5">
-                  <span className="text-slate-500 text-[10px] block">Plan Name</span>
-                  <span className="font-bold text-orange-400">{selectedItem.plan_name}</span>
+                <div className="bg-muted p-3 rounded-2xl border border-border">
+                  <span className="text-muted-foreground text-[11px] block">Plan Name</span>
+                  <span className="font-bold text-brand">{selectedItem.plan_name}</span>
                 </div>
-                <div className="bg-black/30 p-3 rounded-2xl border border-white/5">
-                  <span className="text-slate-500 text-[10px] block">Amount Paid (Actual)</span>
-                  <span className="font-bold text-emerald-400 text-sm">
+                <div className="bg-muted p-3 rounded-2xl border border-border">
+                  <span className="text-muted-foreground text-[11px] block">Amount Paid (Actual)</span>
+                  <span className="font-bold text-good text-sm">
                     {selectedItem.formatted_price || `${selectedItem.currency_symbol || "$"}${selectedItem.amount}`}
                   </span>
                 </div>
                 {selectedItem.base_amount != null && (
-                  <div className="bg-black/30 p-3 rounded-2xl border border-white/5">
-                    <span className="text-slate-500 text-[10px] block">Base Plan Price (Catalog)</span>
-                    <span className="font-mono font-bold text-amber-400 text-xs">
+                  <div className="bg-muted p-3 rounded-2xl border border-border">
+                    <span className="text-muted-foreground text-[11px] block">Base Plan Price (Catalog)</span>
+                    <span className="tabular-nums font-bold text-brand text-xs">
                       {((selectedItem.base_currency || selectedItem.currency || "BDT").toUpperCase() === "BDT" ? "৳" : "$")}{" "}
                       {Number(selectedItem.base_amount).toFixed(2)}{" "}
                       {(selectedItem.base_currency || selectedItem.currency || "BDT").toUpperCase()}
                     </span>
                   </div>
                 )}
-                <div className="bg-black/30 p-3 rounded-2xl border border-white/5">
-                  <span className="text-slate-500 text-[10px] block">Country / Region</span>
-                  <span className="font-medium text-white">{selectedItem.country || "Global"}</span>
+                <div className="bg-muted p-3 rounded-2xl border border-border">
+                  <span className="text-muted-foreground text-[11px] block">Country / Region</span>
+                  <span className="font-medium text-foreground">{selectedItem.country || "Global"}</span>
                 </div>
-                <div className="bg-black/30 p-3 rounded-2xl border border-white/5">
-                  <span className="text-slate-500 text-[10px] block">Currency</span>
-                  <span className="font-mono font-bold text-slate-200">{selectedItem.currency || "USD"}</span>
+                <div className="bg-muted p-3 rounded-2xl border border-border">
+                  <span className="text-muted-foreground text-[11px] block">Currency</span>
+                  <span className="tabular-nums font-bold text-foreground">{selectedItem.currency || "USD"}</span>
                 </div>
-                <div className="bg-black/30 p-3 rounded-2xl border border-white/5">
-                  <span className="text-slate-500 text-[10px] block">Product ID / SKU</span>
-                  <span className="font-mono text-slate-300 text-[11px] truncate block" title={selectedItem.product_id || ""}>
+                <div className="bg-muted p-3 rounded-2xl border border-border">
+                  <span className="text-muted-foreground text-[11px] block">Product ID / SKU</span>
+                  <span className="tabular-nums text-foreground/80 text-[12px] truncate block" title={selectedItem.product_id || ""}>
                     {selectedItem.product_id || "motocare_pro"}
                   </span>
                 </div>
-                <div className="bg-black/30 p-3 rounded-2xl border border-white/5">
-                  <span className="text-slate-500 text-[10px] block">Gateway</span>
-                  <span className="font-bold text-white">{selectedItem.payment_gateway || "Google Play"}</span>
+                <div className="bg-muted p-3 rounded-2xl border border-border">
+                  <span className="text-muted-foreground text-[11px] block">Gateway</span>
+                  <span className="font-bold text-foreground">{selectedItem.payment_gateway || "Google Play"}</span>
                 </div>
               </div>
 
               <div className="grid grid-cols-2 gap-2.5">
-                <div className="bg-black/30 p-3 rounded-2xl border border-white/5">
-                  <span className="text-slate-500 text-[10px] block">Purchased Date</span>
-                  <span className="font-bold text-slate-200">{formatDate(selectedItem.purchased_at)}</span>
+                <div className="bg-muted p-3 rounded-2xl border border-border">
+                  <span className="text-muted-foreground text-[11px] block">Purchased Date</span>
+                  <span className="font-bold text-foreground">{formatDate(selectedItem.purchased_at)}</span>
                 </div>
-                <div className="bg-black/30 p-3 rounded-2xl border border-white/5">
-                  <span className="text-slate-500 text-[10px] block">Expiry Date</span>
-                  <span className="font-mono font-bold text-amber-400">
+                <div className="bg-muted p-3 rounded-2xl border border-border">
+                  <span className="text-muted-foreground text-[11px] block">Expiry Date</span>
+                  <span className="tabular-nums font-bold text-brand">
                     {selectedItem.expires_at ? formatDate(selectedItem.expires_at) : "Lifetime"}
                   </span>
                 </div>
@@ -824,30 +824,30 @@ export function PaymentsTableClient({ initialHistory }: PaymentsTableClientProps
 
               {/* Purchase Token with Copy Button */}
               {selectedItem.purchase_token && (
-                <div className="bg-black/40 p-3 rounded-2xl border border-white/5 space-y-1.5">
+                <div className="bg-muted p-3 rounded-2xl border border-border space-y-1.5">
                   <div className="flex items-center justify-between">
-                    <span className="text-slate-500 text-[10.5px] flex items-center gap-1">
-                      <Key className="h-3 w-3 text-orange-400" /> Google Play Purchase Token
+                    <span className="text-muted-foreground text-[12px] flex items-center gap-1">
+                      <Key className="h-3 w-3 text-brand" /> Google Play Purchase Token
                     </span>
                     <button
                       onClick={() => handleCopy(selectedItem.purchase_token!)}
-                      className="text-[11px] text-orange-400 hover:text-orange-300 flex items-center gap-1 font-semibold"
+                      className="text-[12px] text-brand hover:text-brand flex items-center gap-1 font-semibold"
                     >
-                      {copiedToken ? <Check className="h-3 w-3 text-emerald-400" /> : <Copy className="h-3 w-3" />}
+                      {copiedToken ? <Check className="h-3 w-3 text-good" /> : <Copy className="h-3 w-3" />}
                       <span>{copiedToken ? "Copied" : "Copy Token"}</span>
                     </button>
                   </div>
-                  <p className="font-mono text-[10.5px] text-slate-300 break-all bg-black/60 p-2 rounded-xl border border-white/5">
+                  <p className="tabular-nums text-[12px] text-foreground/80 break-all bg-muted p-2 rounded-xl border border-border">
                     {selectedItem.purchase_token}
                   </p>
                 </div>
               )}
             </div>
 
-            <div className="flex justify-end pt-4 border-t border-white/10">
+            <div className="flex justify-end pt-4 border-t border-border">
               <button
                 onClick={() => setSelectedItem(null)}
-                className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 text-white font-bold text-xs shadow-md hover:from-orange-600 hover:to-amber-600 transition-colors"
+                className="px-6 py-2.5 rounded-xl text-primary-foreground font-bold text-xs transition-colors bg-primary hover:bg-primary/90"
               >
                 Close Receipt
               </button>

@@ -399,12 +399,12 @@ export function ContentEditor({ contentType, defaultTitle, defaultContent }: Con
   ];
 
   return (
-    <Card className="max-w-5xl shadow-xl border-border/80">
+    <Card className="max-w-5xl border-border/80">
       <CardHeader className="pb-3 border-b">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <CardTitle className="text-base flex items-center gap-2">
-              <FileText className="h-4 w-4 text-orange-500" /> Managing HTML Content: {defaultTitle}
+              <FileText className="h-4 w-4 text-brand" /> Managing HTML Content: {defaultTitle}
             </CardTitle>
             <CardDescription className="text-xs mt-0.5">
               Full Tiptap Editor Suite with Line Spacing, Auto Adjust & Gap Fixer.
@@ -422,7 +422,7 @@ export function ContentEditor({ contentType, defaultTitle, defaultContent }: Con
               }
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-1.5 h-8 px-3 rounded-md text-xs font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 hover:bg-emerald-500/20 transition-colors shadow-2xs"
+              className="inline-flex items-center justify-center gap-1.5 h-8 px-3 rounded-md text-xs font-semibold bg-good-soft text-good border border-good/25 hover:border-good-solid transition-colors"
             >
               <Eye className="h-3.5 w-3.5" /> View Live Page
             </a>
@@ -433,7 +433,7 @@ export function ContentEditor({ contentType, defaultTitle, defaultContent }: Con
               variant="default"
               size="sm"
               onClick={handleAutoAdjustSpacing}
-              className="h-8 text-xs gap-1.5 bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white font-bold shadow-sm border-none"
+              className="h-8 text-xs gap-1.5 text-primary-foreground font-bold border-none bg-primary hover:bg-primary/90"
               title="Auto Adjust Text Spacing, Fix Gaps & Format Beautifully"
             >
               <Wand2 className="h-3.5 w-3.5" /> Auto Adjust & Fix Gaps
@@ -475,9 +475,9 @@ export function ContentEditor({ contentType, defaultTitle, defaultContent }: Con
 
           {/* Complete Tiptap Toolbar */}
           {!isCodeView && editor && (
-            <div className="rounded-t-lg bg-muted/90 border border-b-0 p-2.5 flex flex-wrap items-center gap-1.5 text-xs shadow-xs">
+            <div className="rounded-t-lg bg-muted/90 border border-b-0 p-2.5 flex flex-wrap items-center gap-1.5 text-xs">
               {/* Font Family Selector */}
-              <div className="flex items-center gap-1 bg-card px-2 py-1 rounded border border-border shadow-2xs" title="Font Family">
+              <div className="flex items-center gap-1 bg-card px-2 py-1 rounded border border-border" title="Font Family">
                 <Type className="h-3.5 w-3.5 text-muted-foreground" />
                 <select
                   onChange={(e) => {
@@ -497,8 +497,8 @@ export function ContentEditor({ contentType, defaultTitle, defaultContent }: Con
               </div>
 
               {/* Font Size Selector */}
-              <div className="flex items-center gap-1 bg-card px-2 py-1 rounded border border-border shadow-2xs">
-                <span className="text-[11px] font-bold text-muted-foreground">Size</span>
+              <div className="flex items-center gap-1 bg-card px-2 py-1 rounded border border-border">
+                <span className="text-[12px] font-bold text-muted-foreground">Size</span>
                 <select
                   onChange={(e) => {
                     const size = e.target.value;
@@ -517,7 +517,7 @@ export function ContentEditor({ contentType, defaultTitle, defaultContent }: Con
               </div>
 
               {/* Line Spacing / Line Height Dropdown */}
-              <div className="flex items-center gap-1 bg-card px-2 py-1 rounded border border-border shadow-2xs" title="Line Spacing">
+              <div className="flex items-center gap-1 bg-card px-2 py-1 rounded border border-border" title="Line Spacing">
                 <LineHeightIcon className="h-3.5 w-3.5 text-muted-foreground" />
                 <select
                   onChange={(e) => {
@@ -557,7 +557,7 @@ export function ContentEditor({ contentType, defaultTitle, defaultContent }: Con
                   else if (val === "h3") editor.chain().focus().toggleHeading({ level: 3 }).run();
                   else if (val === "h4") editor.chain().focus().toggleHeading({ level: 4 }).run();
                 }}
-                className="h-8 rounded border bg-card px-2 text-xs font-semibold focus:ring-1 focus:ring-ring text-foreground shadow-2xs"
+                className="h-8 rounded border bg-card px-2 text-xs font-semibold focus:ring-1 focus:ring-ring text-foreground"
               >
                 <option value="p">Normal Paragraph</option>
                 <option value="h1">Heading 1 (Large)</option>
@@ -573,7 +573,7 @@ export function ContentEditor({ contentType, defaultTitle, defaultContent }: Con
                 type="button"
                 variant={editor.isActive("bold") ? "default" : "ghost"}
                 size="sm"
-                className={`h-8 w-8 p-0 ${editor.isActive("bold") ? "bg-orange-500 text-white font-bold" : ""}`}
+                className={`h-8 w-8 p-0 ${editor.isActive("bold") ? "bg-primary text-primary-foreground font-bold" : ""}`}
                 title="Bold (Ctrl+B)"
                 onClick={() => editor.chain().focus().toggleBold().run()}
               >
@@ -584,7 +584,7 @@ export function ContentEditor({ contentType, defaultTitle, defaultContent }: Con
                 type="button"
                 variant={editor.isActive("italic") ? "default" : "ghost"}
                 size="sm"
-                className={`h-8 w-8 p-0 ${editor.isActive("italic") ? "bg-orange-500 text-white font-bold" : ""}`}
+                className={`h-8 w-8 p-0 ${editor.isActive("italic") ? "bg-primary text-primary-foreground font-bold" : ""}`}
                 title="Italic (Ctrl+I)"
                 onClick={() => editor.chain().focus().toggleItalic().run()}
               >
@@ -595,7 +595,7 @@ export function ContentEditor({ contentType, defaultTitle, defaultContent }: Con
                 type="button"
                 variant={editor.isActive("underline") ? "default" : "ghost"}
                 size="sm"
-                className={`h-8 w-8 p-0 ${editor.isActive("underline") ? "bg-orange-500 text-white font-bold" : ""}`}
+                className={`h-8 w-8 p-0 ${editor.isActive("underline") ? "bg-primary text-primary-foreground font-bold" : ""}`}
                 title="Underline (Ctrl+U)"
                 onClick={() => editor.chain().focus().toggleUnderline().run()}
               >
@@ -606,7 +606,7 @@ export function ContentEditor({ contentType, defaultTitle, defaultContent }: Con
                 type="button"
                 variant={editor.isActive("strike") ? "default" : "ghost"}
                 size="sm"
-                className={`h-8 w-8 p-0 ${editor.isActive("strike") ? "bg-orange-500 text-white font-bold" : ""}`}
+                className={`h-8 w-8 p-0 ${editor.isActive("strike") ? "bg-primary text-primary-foreground font-bold" : ""}`}
                 title="Strikethrough"
                 onClick={() => editor.chain().focus().toggleStrike().run()}
               >
@@ -682,7 +682,7 @@ export function ContentEditor({ contentType, defaultTitle, defaultContent }: Con
               <div className="h-5 w-px bg-border my-auto mx-1" />
 
               {/* Interactive Color Picker */}
-              <div className="flex items-center gap-1 bg-card px-2 py-0.5 rounded border border-border shadow-2xs" title="Text Color">
+              <div className="flex items-center gap-1 bg-card px-2 py-0.5 rounded border border-border" title="Text Color">
                 <Palette className="h-3.5 w-3.5 text-muted-foreground" />
                 <input
                   type="color"
@@ -703,7 +703,7 @@ export function ContentEditor({ contentType, defaultTitle, defaultContent }: Con
                       editor.chain().focus().setColor(color).run();
                     }
                   }}
-                  className="h-6 bg-transparent text-[11px] font-semibold focus:outline-hidden text-foreground cursor-pointer"
+                  className="h-6 bg-transparent text-[12px] font-semibold focus:outline-hidden text-foreground cursor-pointer"
                   title="Preset Text Colors"
                 >
                   {presetColors.map((c) => (
@@ -715,7 +715,7 @@ export function ContentEditor({ contentType, defaultTitle, defaultContent }: Con
               </div>
 
               {/* Highlight Picker */}
-              <div className="flex items-center gap-1 bg-card px-2 py-0.5 rounded border border-border shadow-2xs" title="Highlight Color">
+              <div className="flex items-center gap-1 bg-card px-2 py-0.5 rounded border border-border" title="Highlight Color">
                 <Highlighter className="h-3.5 w-3.5 text-muted-foreground" />
                 <input
                   type="color"
@@ -818,7 +818,7 @@ export function ContentEditor({ contentType, defaultTitle, defaultContent }: Con
                 type="button"
                 variant="secondary"
                 size="sm"
-                className="h-8 px-2 gap-1 text-xs text-orange-600 bg-orange-50 hover:bg-orange-100 dark:bg-orange-950/40 dark:text-orange-400 font-semibold"
+                className="h-8 px-2 gap-1 text-xs text-brand bg-brand-soft hover:border-brand-solid font-semibold"
                 title="Insert Image URL"
                 onClick={handleInsertImage}
               >
@@ -838,12 +838,12 @@ export function ContentEditor({ contentType, defaultTitle, defaultContent }: Con
 
               {/* Table Quick Controls if Table Active */}
               {editor.isActive("table") && (
-                <div className="flex items-center gap-1 bg-orange-500/10 p-1 rounded border border-orange-500/20">
+                <div className="flex items-center gap-1 bg-brand-soft p-1 rounded border border-brand/25">
                   <Button
                     type="button"
                     variant="ghost"
                     size="sm"
-                    className="h-6 text-[10px] px-1.5 text-orange-600"
+                    className="h-6 text-[11px] px-1.5 text-brand"
                     title="Add Row"
                     onClick={() => editor.chain().focus().addRowAfter().run()}
                   >
@@ -853,7 +853,7 @@ export function ContentEditor({ contentType, defaultTitle, defaultContent }: Con
                     type="button"
                     variant="ghost"
                     size="sm"
-                    className="h-6 text-[10px] px-1.5 text-orange-600"
+                    className="h-6 text-[11px] px-1.5 text-brand"
                     title="Add Column"
                     onClick={() => editor.chain().focus().addColumnAfter().run()}
                   >
@@ -913,15 +913,15 @@ export function ContentEditor({ contentType, defaultTitle, defaultContent }: Con
 
           {/* Editor Container */}
           {!isCodeView ? (
-            <div className="rounded-b-lg border bg-card p-6 min-h-[420px] max-h-[650px] overflow-y-auto focus-within:ring-1 focus-within:ring-ring leading-relaxed shadow-inner">
+            <div className="rounded-b-lg border bg-card p-6 min-h-[420px] max-h-[650px] overflow-y-auto focus-within:ring-1 focus-within:ring-ring leading-relaxed">
               <EditorContent editor={editor} className="prose-editor privacy-policy html-content-view" />
             </div>
           ) : (
             /* HTML Source Code View */
             <div className="space-y-1.5">
               <div className="flex items-center justify-between">
-                <label className="text-[11px] font-mono text-muted-foreground">Raw HTML Source Code</label>
-                <span className="text-[11px] text-orange-600 font-medium">Paste HTML code here directly</span>
+                <label className="text-[12px] tabular-nums text-muted-foreground">Raw HTML Source Code</label>
+                <span className="text-[12px] text-brand font-medium">Paste HTML code here directly</span>
               </div>
               <textarea
                 value={htmlContent}
@@ -933,7 +933,7 @@ export function ContentEditor({ contentType, defaultTitle, defaultContent }: Con
                   }
                 }}
                 rows={18}
-                className="w-full rounded-lg border bg-card p-4 font-mono text-xs text-foreground focus:ring-1 focus:ring-ring focus:outline-hidden leading-relaxed shadow-inner"
+                className="w-full rounded-lg border bg-card p-4 font-mono text-xs text-foreground focus:ring-1 focus:ring-ring focus:outline-hidden leading-relaxed"
                 required
               />
             </div>
@@ -941,9 +941,9 @@ export function ContentEditor({ contentType, defaultTitle, defaultContent }: Con
 
           {/* Realtime Stats & Save Action */}
           <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-3 border-t">
-            <div className="flex items-center gap-4 text-[11px] text-muted-foreground font-medium">
+            <div className="flex items-center gap-4 text-[12px] text-muted-foreground font-medium">
               <span className="flex items-center gap-1.5">
-                <CheckCircle2 className="h-4 w-4 text-emerald-500" /> Tiptap Suite Active
+                <CheckCircle2 className="h-4 w-4 text-good" /> Tiptap Suite Active
               </span>
               {editor && (
                 <>
@@ -956,7 +956,7 @@ export function ContentEditor({ contentType, defaultTitle, defaultContent }: Con
             <Button
               type="submit"
               disabled={isSaving}
-              className="gap-2 px-6 gradient-button hover:opacity-95 text-white font-semibold border-none shadow-md"
+              className="gap-2 px-6 gradient-button hover:opacity-95 text-foreground font-semibold border-none"
             >
               <Save className="h-4 w-4" /> {isSaving ? "Saving..." : "Save & Publish Live"}
             </Button>
