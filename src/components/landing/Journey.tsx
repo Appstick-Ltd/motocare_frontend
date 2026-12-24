@@ -10,6 +10,7 @@ import {
 } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import type { City } from "./cityScene";
+import { AiNotice } from "./MotoAi";
 import { MOMENTS } from "./content";
 import { DRIVE_ID } from "./goTo";
 import { HOLD, STOPS, kmAt } from "./trip";
@@ -24,7 +25,8 @@ const HEADLINE = ["Know what", "every kilometre", "costs you"];
 function Hero({ still = false }: { still?: boolean }) {
   return (
     <>
-      <h1 className="font-display text-[clamp(3.6rem,min(7.4vw,12.5svh),7rem)] leading-[0.98] tracking-[-0.01em] text-(--navy)">
+      <AiNotice />
+      <h1 className="font-display mt-5 text-[clamp(3.6rem,min(7.4vw,12.5svh),7rem)] [@media(max-height:820px)]:text-[clamp(2.6rem,min(9.5svh,13.5vw),5rem)] leading-[0.98] tracking-[-0.01em] text-(--navy)">
         {HEADLINE.map((line, i) => (
           <span key={line} className="block overflow-hidden pb-[0.12em] -mb-[0.12em]">
             <span
@@ -44,7 +46,7 @@ function Hero({ still = false }: { still?: boolean }) {
         </p>
         <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
           <PlayButton />
-          <span className="text-[0.95rem] font-medium text-(--soft)">
+          <span className="text-[0.95rem] font-medium text-(--soft) max-md:[@media(max-height:660px)]:hidden">
             iPhone app coming soon
           </span>
         </div>
@@ -190,8 +192,8 @@ function Drive({ onFail }: { onFail: () => void }) {
           className="absolute inset-0"
           style={{ opacity: heroOpacity, y: heroY, visibility: heroVisibility }}
         >
-          <div className="absolute inset-x-0 -bottom-20 top-0 bg-[linear-gradient(var(--sky)_52%,transparent_70%)] opacity-90 md:hidden" />
-          <div className="landing-wrap relative flex h-full flex-col justify-start pt-24 md:justify-center md:pb-24 md:pt-16">
+          <div className="absolute inset-x-0 -bottom-20 top-0 bg-[linear-gradient(var(--sky)_52%,transparent_70%)] opacity-90 lg:hidden" />
+          <div className="landing-wrap relative flex h-full flex-col justify-start pt-24 md:pt-32 lg:justify-center lg:pb-24 lg:pt-16 [@media(max-height:820px)]:pt-20">
             <Hero />
           </div>
         </motion.div>
@@ -205,7 +207,7 @@ function Drive({ onFail }: { onFail: () => void }) {
               <Odometer
                 value={km}
                 label={reading(STOPS[0].km)}
-                className="text-[1.5rem] md:text-[2.3rem]"
+                className="text-[1.5rem] md:text-[2.3rem] [@media(max-height:820px)]:text-[1.5rem]"
               />
               <p className="mt-1.5 text-xs text-(--soft) md:text-sm">Toyota Camry, sample</p>
             </div>

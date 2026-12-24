@@ -1,7 +1,6 @@
 export interface BlogPost {
   slug: string;
   title: string;
-  banglaTitle?: string;
   excerpt: string;
   category: "Mileage" | "Maintenance" | "BRTA & Legal" | "Cost Saving";
   readTime: string;
@@ -19,8 +18,7 @@ export interface BlogPost {
 export const blogPosts: BlogPost[] = [
   {
     slug: "how-to-calculate-bike-mileage-in-bangladesh",
-    title: "How to Accurately Calculate Motorcycle Mileage in Bangladesh (ট্যাংক-টু-ট্যাংক পদ্ধতি)",
-    banglaTitle: "কীভাবে মোটরসাইকেলের সঠিক মাইলেজ হিসাব করবেন (ট্যাংক-টু-ট্যাংক পদ্ধতি)",
+    title: "How to Accurately Calculate Motorcycle Mileage in Bangladesh (Tank-to-Tank Method)",
     excerpt:
       "Learn the most accurate Full Tank-to-Full Tank method to calculate your bike's fuel mileage (km/L) amidst Dhaka and Chittagong traffic conditions.",
     category: "Mileage",
@@ -40,72 +38,71 @@ export const blogPosts: BlogPost[] = [
       "petrol octane mileage bangladesh",
     ],
     content: `
-## মোটরসাইকেলের সঠিক মাইলেজ জানা কেন জরুরি?
+## Why does it matter to know your real mileage?
 
-বাংলাদেশে প্রতিদিনের যাতায়াতে বাইকের ফুয়েল খরচ অন্যতম বড় একটি ব্যয়। বিশেষ করে ঢাকা বা চট্টগ্রামের মতো যানজটপূর্ণ শহরে অনেকেই লক্ষ্য করেন তাদের বাইক কোম্পানি-দাবিকৃত মাইলেজ (যেমন ৪৫-৫০ কিমি/লিটার) দিতে পারছে না। 
+Fuel is one of the biggest costs of commuting by bike in Bangladesh. In cities with heavy traffic, such as Dhaka or Chittagong, many riders notice that their bike does not reach the mileage the manufacturer claims (45-50 km/L, for example).
 
-সঠিকভাবে মাইলেজ পরিমাপ না করতে পারলে ইঞ্জিনের অভ্যন্তরীণ সমস্যা, ভুল টায়ার প্রেশার বা ভেজাল ফুয়েলের ক্ষতি সময়মতো চিহ্নিত করা সম্ভব হয় না।
-
----
-
-## ১. ট্যাংক-টু-ট্যাংক (Full Tank to Full Tank) পদ্ধতি – সবচেয়ে নির্ভুল উপায়
-
-মোটরসাইকেলের ফুয়েল গেজ মিটারের কাটা সব সময় ১০০% সঠিক রিডিং দেয় না। তাই সবচেয়ে গ্রহণযোগ্য পদ্ধতি হলো **Full Tank to Full Tank** মেথড:
-
-### ধাপ ১: ট্যাংক ফুল করুন
-কাছের কোনো বিশ্বস্ত পেট্রোল পাম্প থেকে আপনার বাইকের ফুয়েল ট্যাংক একদম কানায় কানায় ফুল (Full Tank) করে নিন।
-
-### ধাপ ২: ট্রিপ মিটার রিসেট করুন
-ট্যাংক ফুল করার সাথে সাথে আপনার স্পিডোমিটারের **Trip A** বা **Trip Meter** শূন্য (0.0 km)-তে সেট করুন। যদি ট্রিপ মিটার না থাকে, তবে বর্তমান ওডোমিটারের মোট কিলোমিটার সংখ্যা লিখে রাখুন (যেমন: ১২,৪৫০ কিমি)।
-
-### ধাপ ৩: সাধারণ নিয়মে বাইক চালান
-এরপর অন্তত ১০০ থেকে ২০০ কিলোমিটার সাধারণ ট্রাফিক ও রাস্তায় স্বাভাবিকভাবে বাইক চালান। হুট করে টেস্ট করার জন্য অতিরিক্ত ধীরে চালাবেন না—স্বাভাবিক রাইডিং স্টাইল বজায় রাখুন।
-
-### ধাপ ৪: পুনরায় ট্যাংক ফুল করুন
-এবার আবার একই পাম্প থেকে ট্যাংক ফুল করুন। ফুয়েল মেশিনের ডিসপ্লে থেকে লক্ষ্য করুন:
-1. **কত লিটার ফুয়েল লেগেছে** (ধরি: ৩.৫ লিটার)
-2. **কত টাকা খরচ হয়েছে** (ধরি: ৪৫৫ টাকা)
-
-### ধাপ ৫: ট্রিপ মিটারের দূরত্ব নোট করুন
-এবার দেখুন ট্রিপ মিটারে কত কিলোমিটার উঠেছে (ধরি: ১৪০ কিমি)।
+If you do not measure mileage correctly, you cannot catch internal engine problems, wrong tyre pressure or the damage done by adulterated fuel in time.
 
 ---
 
-## ২. মাইলেজ ক্যালকুলেশন সূত্র (Mileage Formula)
+## 1. Full tank to full tank: the most accurate method
 
-$$\\text{Mileage (km/L)} = \\frac{\\text{অতিক্রান্ত দূরত্ব (কিমি)}}{\\text{ব্যবহৃত ফুয়েল (লিটার)}}$$
+The needle of a motorcycle's fuel gauge is not always 100% accurate. That is why the most widely accepted way is the **Full Tank to Full Tank** method:
 
-উপরের উদাহরণের জন্য:
-- দূরত্ব = ১৪০ কিলোমিটার
-- ফুয়েল = ৩.৫ লিটার
-- **মাইলেজ = ১৪০ ÷ ৩.৫ = ৪০ কিমি/লিটার!**
+### Step 1: Fill the tank
+Go to a petrol pump you trust and fill your bike's tank right up to the brim.
 
-### প্রতি কিলোমিটার খরচ (Cost Per KM in BDT):
-$$\\text{খরচ প্রতি কিমি} = \\frac{\\text{মোট টাকার খরচ}}{\\text{অতিক্রান্ত দূরত্ব}} = \\frac{৪৫৫}{১৪০} = ৩.২৫ \\text{ টাকা/কিমি}$$
+### Step 2: Reset the trip meter
+As soon as the tank is full, set **Trip A** or the **Trip Meter** on your speedometer to zero (0.0 km). If your bike has no trip meter, write down the total kilometres on the odometer (for example: 12,450 km).
+
+### Step 3: Ride as you normally do
+Now ride at least 100 to 200 kilometres in ordinary traffic and on ordinary roads. Do not ride extra slowly for the sake of the test. Keep to your usual riding style.
+
+### Step 4: Fill the tank again
+Go back to the same pump and fill the tank again. Note these two figures from the display of the fuel dispenser:
+1. **How many litres it took** (say: 3.5 litres)
+2. **How much it cost** (say: 455 taka)
+
+### Step 5: Note the distance on the trip meter
+Now check how many kilometres the trip meter shows (say: 140 km).
 
 ---
 
-## ৩. ঢাকা শহরে বাইকের মাইলেজ কমে যাওয়ার ৫টি প্রধান কারণ
+## 2. Mileage formula
 
-1. **অতিরিক্ত ট্রাফিক ও আইডলিং:** জ্যামে ইঞ্জিন চালু রেখে দাঁড়িয়ে থাকলে ফুয়েল খরচ হলেও কিলোমিটার বাড়ে না।
-2. **ভুল টায়ার প্রেশার (Low Tyre Pressure):** টায়ারে প্রেশার ২-৩ PSI কম থাকলেও মাইলেজ ৮-১২% পর্যন্ত কমে যেতে পারে।
-3. **নোংরা এয়ার ফিল্টার (Clogged Air Filter):** বাতাসের ঘাটতিতে ফুয়েল বেশি পুড়ে ও মাইলেজ কমে।
-4. **ঘন ঘন ক্লাচ চাপা (Half-Clutch Riding):** জ্যামের মধ্যে হাফ-ক্লাচে এক্সিলারেটর বেশি দিলে দ্রুত ক্লাচ প্লেট নষ্ট হয় এবং ফুয়েল অপচয় হয়।
-5. **ভেজাল অকটেন বা পেট্রোল:** সবসময় নির্ভরযোগ্য পাম্প থেকে ফুয়েল সংগ্রহ করুন।
+$$\\text{Mileage (km/L)} = \\frac{\\text{Distance covered (km)}}{\\text{Fuel used (litres)}}$$
+
+For the example above:
+- Distance = 140 kilometres
+- Fuel = 3.5 litres
+- **Mileage = 140 ÷ 3.5 = 40 km/L**
+
+### Cost per kilometre (BDT)
+$$\\text{Cost per km} = \\frac{\\text{Total cost}}{\\text{Distance covered}} = \\frac{455}{140} = 3.25 \\text{ taka/km}$$
 
 ---
 
-## ৪. MotoCare অ্যাপ কীভাবে স্বয়ংক্রিয়ভাবে সাহায্য করে?
+## 3. Five main reasons why bike mileage drops in Dhaka
 
-খাতায় বা মোবাইলের নোটে প্রতিবার এই হিসাব মনে রাখা কঠিন। **MotoCare** অ্যাপে:
-- প্রতিবার তেল নেওয়ার সময় শুধু ওডোমিটার এবং লিটার এন্ট্রি দিলেই অ্যাপ স্বয়ংক্রিয়ভাবে আপনার গড় মাইলেজ ও প্রতি কিমি খরচ (BDT) গ্রাফ আকারে ট্র্যাক করে।
-- মাইলেজ হঠাৎ কমে গেলে অ্যাপ আপনাকে সার্ভিসিং বা এয়ার ফিল্টার চেকের নোটিফিকেশন দেয়।
+1. **Heavy traffic and idling:** When the engine keeps running in a jam, it burns fuel without adding any kilometres.
+2. **Low tyre pressure:** Even 2-3 PSI too little can lower mileage by 8-12%.
+3. **Clogged air filter:** Without enough air, the engine burns more fuel and mileage falls.
+4. **Half-clutch riding:** Opening the throttle on a half-pressed clutch in a jam wears out the clutch plates quickly and wastes fuel.
+5. **Adulterated octane or petrol:** Always buy fuel from a pump you can rely on.
+
+---
+
+## 4. How does the MotoCare app do this for you?
+
+It is hard to keep these sums in a notebook or in your phone's notes every time. In the **MotoCare** app:
+- Enter just the odometer reading and the litres at each fill-up, and the app tracks your average mileage and cost per km (BDT) as a graph.
+- If your mileage suddenly drops, the app notifies you to check the air filter or book a service.
     `,
   },
   {
     slug: "motorcycle-service-checklist-bangladesh",
     title: "Essential Motorcycle Service Checklist for Bangladesh Road Conditions",
-    banglaTitle: "বাংলাদেশের রাস্তার জন্য মোটরসাইকেল সার্ভিসিং চেকলিস্ট",
     excerpt:
       "A complete periodic maintenance guide for bike owners in Bangladesh covering engine oil intervals, chain lubrication, spark plugs, and brake pads.",
     category: "Maintenance",
@@ -125,53 +122,52 @@ $$\\text{খরচ প্রতি কিমি} = \\frac{\\text{মোট ট�
       "motorcycle chain lube cleaner bangladesh",
     ],
     content: `
-## নিয়মিত সার্ভিসিং কেন জরুরি?
+## Why is regular servicing important?
 
-বাংলাদেশে ধুলাবালি, অতিরিক্ত তাপমাত্রা এবং বর্ষাকালের ভাঙাচোরা রাস্তা বাইকের ইঞ্জিন ও যন্ত্রাংশের দ্রুত ক্ষতি করে। নিয়মিত সার্ভিসিং না করালে বাইকের পারফরম্যান্স কমে যায়, মাইলেজ পড়ে যায় এবং হঠাৎ বড় ধরণের আর্থিক ক্ষতি হতে পারে।
+Dust, high temperatures and broken roads in the rainy season quickly wear out a bike's engine and parts in Bangladesh. Without regular servicing, performance goes down, mileage falls and you may face a large, sudden repair bill.
 
-নিচে কিলোমিটার ভিত্তিক স্ট্যান্ডার্ড সার্ভিস চেকলিস্ট তুলে ধরা হলো:
-
----
-
-## ১. প্রতি ১,০০০ – ১,৫০০ কিলোমিটার অন্তর চেকলিস্ট
-
-* **ইঞ্জিন অয়েল (Engine Oil) পরিবর্তন:** 
-  - মিনারেল অয়েল (Mineral Oil) ব্যবহার করলে ১০০০-১২০০ কিমির মধ্যে পরিবর্তন করুন।
-  - সেমি-সিন্থেটিক অয়েল ব্যবহার করলে ২০০০-২৫০০ কিমি।
-  - ফুল সিন্থেটিক অয়েল ব্যবহার করলে ৩০০০-৩৫০০ কিমি পর্যন্ত চালানো যায়।
-* **ড্রাইভ চেইন ক্লিনিং ও লুব্রিকেশন (Chain Lube & Slack Adjustment):**
-  - প্রতি ৫০০-৮০০ কিমিতে চেইন পরিষ্কার করে লুব্রিকেট করুন। চেইনে কখনো পোড়া মবিল বা ডিজেল বেশি সময় লাগিয়ে রাখবেন না।
-* **টায়ার প্রেশার চেক:**
-  - প্রতি সপ্তাহে অন্তত একবার কোল্ড টায়ার প্রেশার মাপুন (সামনে সাধারণত 25-28 PSI, পেছনে 32-36 PSI)।
+Here is a standard service checklist by kilometre:
 
 ---
 
-## ২. প্রতি ৩,০০০ – ৫,০০০ কিলোমিটার অন্তর চেকলিস্ট
+## 1. Every 1,000 – 1,500 kilometres
 
-* **অয়েল ফিল্টার (Oil Filter) রিপ্লেসমেন্ট:** প্রতিবার বা প্রতি দুইবার ইঞ্জিন অয়েল পরিবর্তনের সময় অয়েল ফিল্টার নতুন লাগান।
-* **এয়ার ফিল্টার (Air Filter) ক্লিন বা চেঞ্জ:** বাংলাদেশের ধুলাবালিময় রাস্তায় এয়ার ফিল্টার দ্রুত জ্যাম হয়। পেপার ফিল্টার হলে প্রতি ৪০০০-৫০০০ কিমিতে পরিবর্তন করুন।
-* **স্পার্ক প্লাগ ক্লিনিং ও গ্যাপ চেক:** কার্বন জমে থাকলে স্পার্ক দুর্বল হয়, যা কোল্ড স্টার্ট ও পিক-আপে সমস্যা তৈরি করে।
-* **ব্রেক শু / ব্রেক প্যাড চেক:** ব্রেক প্যাডের লাইনিং কতটুকু অবশিষ্ট আছে তা নিশ্চিত করুন।
-
----
-
-## ৩. প্রতি ১০,০০০ কিলোমিটার মেজর সার্ভিসিং
-
-* **ফ্রন্ট ফর্ক অয়েল ও সাসপেনশন সিল চেক:** ভাঙা রাস্তার ঝাঁকুনিতে সাসপেনশন অয়েল লিক হচ্ছে কিনা দেখুন।
-* **থ্রোটল ও ক্লাচ ক্যাবল লুব্রিকেশন বা পরিবর্তন:** ক্যাবল জ্যাম থাকলে রাইডিং স্মুথ হয় না।
-* **কার্বুরেটর বা এফআই (FI) থ্রোটল বডি টিউনিং:** সঠিক ফুয়েল-এয়ার রেশিও নিশ্চিত করুন।
-* **ব্যাটারি ভোল্টেজ ও ইলেকট্রিক্যাল তারের ইনসুলেশন পরীক্ষা:** ব্যাটারির টার্মিনালে গ্রিজ লাগান যাতে সালফার না জমে।
+* **Change the engine oil:**
+  - Mineral oil: change it within 1,000-1,200 km.
+  - Semi-synthetic oil: change it within 2,000-2,500 km.
+  - Full synthetic oil: it can run for up to 3,000-3,500 km.
+* **Clean and lubricate the drive chain (chain lube and slack adjustment):**
+  - Clean and lubricate the chain every 500-800 km. Never leave used engine oil or diesel on the chain for long.
+* **Check the tyre pressure:**
+  - Measure the cold tyre pressure at least once a week (usually 25-28 PSI at the front and 32-36 PSI at the rear).
 
 ---
 
-## MotoCare অ্যাপে সার্ভিস রিমাইন্ডার সেট করুন
-কোন পার্টস কত কিলোমিটারে বদলেছেন তা মনে রাখা কঠিন। MotoCare অ্যাপে আপনার বাইক যোগ করুন এবং কিলোমিটার অনুযায়ী প্রতিটি পার্টসের অটোমেটিক পুশ নোটিফিকেশন রিমাইন্ডার পান।
+## 2. Every 3,000 – 5,000 kilometres
+
+* **Replace the oil filter:** Fit a new oil filter at every engine oil change, or at every second one.
+* **Clean or change the air filter:** Air filters clog quickly on the dusty roads of Bangladesh. Replace a paper filter every 4,000-5,000 km.
+* **Clean the spark plug and check its gap:** Carbon build-up weakens the spark, which causes trouble with cold starts and pick-up.
+* **Check the brake shoes and brake pads:** Make sure you know how much of the lining is left.
+
+---
+
+## 3. Major service every 10,000 kilometres
+
+* **Check the front fork oil and the suspension seals:** See whether the jolts of broken roads have made the suspension leak oil.
+* **Lubricate or replace the throttle and clutch cables:** The bike does not ride smoothly when a cable sticks.
+* **Tune the carburettor or the fuel injection (FI) throttle body:** Make sure the fuel-air ratio is right.
+* **Test the battery voltage and the insulation of the wiring:** Put grease on the battery terminals so that no sulphate builds up.
+
+---
+
+## Set service reminders in the MotoCare app
+It is hard to remember which part you changed at how many kilometres. Add your bike to the MotoCare app and get an automatic push notification for each part, based on the kilometres you ride.
     `,
   },
   {
     slug: "brta-vehicle-document-renewal-guide",
-    title: "Complete BRTA Tax Token, Fitness & Insurance Renewal Guide (জরিমানা এড়ানোর উপায়)",
-    banglaTitle: "বিআরটিএ ট্যাক্স টোকেন, ফিটনেস ও ইন্স্যুরেন্স রিনিউয়াল গাইড",
+    title: "Complete BRTA Tax Token, Fitness & Insurance Renewal Guide (How to Avoid Fines)",
     excerpt:
       "Avoid hefty traffic police fines in Bangladesh. Understand renewal cycles, bank payment procedures, and grace periods for bike and car documents.",
     category: "BRTA & Legal",
@@ -191,51 +187,50 @@ $$\\text{খরচ প্রতি কিমি} = \\frac{\\text{মোট ট�
       "brta service portal fees payment",
     ],
     content: `
-## রাস্তায় ট্রাফিক পুলিশ ও সড়ক পরিবহন আইন ২০১৮
+## Traffic police and the Road Transport Act 2018
 
-সড়ক পরিবহন আইন ২০১৮ অনুযায়ী বৈধ ট্যাক্স টোকেন, ফিটনেস সার্টিফিকেট এবং ড্রাইভিং লাইসেন্স ব্যতীত গাড়ি বা মোটরসাইকেল চালানো আইনত দণ্ডনীয় অপরাধ। মেয়াদোত্তীর্ণ কাগজপত্রের কারণে বড় অঙ্কের মামলা ও জরিমানা হতে পারে।
-
----
-
-## ১. কোন ডকুমেন্টের মেয়াদ কত দিন?
-
-### মোটরসাইকেল (Motorcycle)
-* **ট্যাক্স টোকেন (Tax Token):**
-  - প্রথম রেজিস্ট্রেশনের পর সাধারণত ২ বছর মেয়াদি হয়।
-  - পরবর্তীতে প্রতি ২ বছর অথবা প্রতি বছর ব্যাংকের মাধ্যমে নবায়ন করতে হয়।
-* **ফিটনেস সার্টিফিকেট:** ব্যক্তিগত মোটরসাইকেলের জন্য আলাদা ফিটনেস নবায়নের প্রয়োজন হয় না।
-* **ইন্স্যুরেন্স (Third Party / Comprehensive):** বার্ষিক ভিত্তিতে নবায়নযোগ্য।
-
-### প্রাইভেট কার ও মাইক্রোবাস (Private Car)
-* **ট্যাক্স টোকেন:** প্রতি বছর নির্দিষ্ট তারিখে নবায়ন বাধ্যতামূলক।
-* **ফিটনেস সার্টিফিকেট:** সাধারণত ১ বছর মেয়াদি (নতুন গাড়ির ক্ষেত্রে শুরুতে শিথিলতা থাকতে পারে)।
-* **রুট পারমিট:** বাণিজ্যিক গাড়ির জন্য প্রযোজ্য।
+Under the Road Transport Act 2018, it is a punishable offence to drive a car or ride a motorcycle without a valid tax token, fitness certificate and driving licence. Expired papers can lead to a case against you and a heavy fine.
 
 ---
 
-## ২. নবায়ন করার আধুনিক সহজ ধাপসমূহ
+## 1. How long is each document valid?
 
-1. **অনলাইন বিআরটিএ সার্ভিস পোর্টাল (BSP):** এখন ঘরে বসেই বিএসপি (bsp.brta.gov.bd) অ্যাকাউন্টের মাধ্যমে ফি চেক করা যায়।
-2. **ব্যাংক পেমেন্ট:** বিকাশ, রকেট বা নির্ধারিত ব্যাংকে (Dutch Bangla, One Bank, NCC Bank ইত্যাদি) ফি জমা দেওয়া যায়।
-3. **সার্টিফিকেট সংগ্রহ:** ব্যাংকের জমা স্লিপ ও মূল কাগজ নিয়ে ট্যাক্স টোকেন প্রিন্ট করিয়ে নিন।
+### Motorcycle
+* **Tax token:**
+  - It is usually valid for 2 years after the first registration.
+  - After that it has to be renewed through a bank, every 2 years or every year.
+* **Fitness certificate:** A private motorcycle does not need a separate fitness renewal.
+* **Insurance (third party / comprehensive):** Renewed once a year.
+
+### Private car and microbus
+* **Tax token:** Must be renewed by a fixed date every year.
+* **Fitness certificate:** Usually valid for 1 year (new cars may get some leeway at the start).
+* **Route permit:** Applies to commercial vehicles.
 
 ---
 
-## ৩. মেয়াদ পার হলে জরিমানা এড়ানোর টিপস
+## 2. Simple steps to renew
 
-* মেয়াদের শেষ তারিখের অন্তত ১৫ দিন পূর্বে নোটিফিকেশন পেলে সময়মতো ব্যাংক পেমেন্ট করা যায়।
-* ব্যাংকের সার্ভার ডাউন থাকার ঝুঁকি এড়াতে মাসের শেষ দিনের অপেক্ষা করবেন না।
+1. **Online BRTA Service Portal (BSP):** You can now check the fees from home with a BSP account (bsp.brta.gov.bd).
+2. **Bank payment:** Pay the fee through bKash, Rocket or one of the listed banks (Dutch Bangla, One Bank, NCC Bank and others).
+3. **Collect the certificate:** Take the bank deposit slip and the original papers and have the tax token printed.
 
 ---
 
-## MotoCare অ্যাপে ডকুমেন্ট এক্সপায়ারি অ্যালার্ট
-MotoCare অ্যাপে আপনার ট্যাক্স টোকেন, ফিটনেস ও ইন্স্যুরেন্সের এক্সপায়ারি ডেট দিয়ে রাখলে মেয়াদ শেষ হওয়ার ৩০ দিন, ১৫ দিন ও ৭ দিন আগে স্বয়ংক্রিয় অ্যালার্ট পাবেন। কোনো প্রকার জরিমানা ছাড়াই নিশ্চিন্তে রাস্তায় চলুন!
+## 3. Tips to avoid a fine for late renewal
+
+* A notification at least 15 days before the expiry date leaves you enough time to pay at the bank.
+* Do not wait for the last day of the month, because the bank's server may be down.
+
+---
+
+## Document expiry alerts in the MotoCare app
+Enter the expiry dates of your tax token, fitness certificate and insurance in the MotoCare app, and it alerts you automatically 30 days, 15 days and 7 days before they run out. Drive with peace of mind and without any fines!
     `,
   },
   {
     slug: "why-bike-mileage-drops-solutions",
     title: "Why Bike Mileage Drops Suddenly & Practical Solutions in Bangladesh",
-    banglaTitle: "বাইকের মাইলেজ হুট করে কমে যাওয়ার কারণ ও তাৎক্ষণিক সমাধান",
     excerpt:
       "Experiencing high fuel costs? Here are 6 technical reasons why your bike mileage drops in Dhaka commuting and how to restore peak fuel economy.",
     category: "Cost Saving",
@@ -255,41 +250,41 @@ MotoCare অ্যাপে আপনার ট্যাক্স টোকে�
       "engine tuning for better mileage bd",
     ],
     content: `
-## আপনার বাইক কি আগের চেয়ে বেশি তেল খাচ্ছে?
+## Is your bike using more fuel than before?
 
-নতুন অবস্থায় যে বাইক ৫০ কিমি/লিটার দিত, কয়েক মাস পর তা ৩৫-৩৮ কিমিতে নেমে আসার অভিযোগ প্রায় প্রতিটি বাইকারদের। তবে অধিকাংশ ক্ষেত্রেই ইঞ্জিনের স্থায়ী কোনো ক্ষতি হয় না, বরং ছোট ছোট কিছু রক্ষণাবেক্ষণের ঘাটতিই দায়ী।
-
----
-
-## মাইলেজ কমে যাওয়ার শীর্ষ ৬ কারণ ও সমাধান:
-
-### ১. কার্বুরেটর বা এফআই ফুয়েল ইনজেক্টরে ময়লা
-বাংলাদেশে ফুয়েল স্টেশনের তেলের ট্যাংকে অনেক সময় পানি বা সূক্ষ্ম ময়লা থাকে। এতে ইনজেক্টর নজল ব্লক হয়ে অসম স্প্রে তৈরি হয়।
-* **সমাধান:** প্রতি ৬০০০-৮০০০ কিমিতে এফআই ক্লিনার স্প্রে ব্যবহার করুন অথবা থ্রোটল বডি ওয়াশ করান।
-
-### ২. টায়ারের প্রেসার কমে যাওয়া
-বাতাসের চাপ সঠিক না থাকলে টায়ার ও রাস্তার মধ্যে ঘর্ষণ (Rolling Resistance) বেড়ে যায়। এতে একই গতিতে বাইক চালাতে ইঞ্জিনে বেশি শক্তি খরচ হয়।
-* **সমাধান:** সপ্তাহে একবার কোল্ড টায়ার প্রেশার মাপুন।
-
-### ৩. টাইট বা লুজ ড্রাইভ চেইন
-ড্রাইভ চেইন অতিরিক্ত শক্ত থাকলে গিয়ারবক্স ও হুইল রোটেশনে বাধা সৃষ্টি হয়। আবার অতিরিক্ত ঢিলা থাকলে পাওয়ার লস হয়।
-* **সমাধান:** চেইনের ফ্রি-প্লে (Free play) ২০-২৫ মিলিমিটারের মধ্যে রাখুন।
-
-### ৪. ভুল গ্রেডের ইঞ্জিন অয়েল ব্যবহার
-প্রস্তুতকারক যদি 10W-30 রেকমেন্ড করে আর আপনি 20W-50 বা নিম্নমানের লোকাল মবিল ব্যবহার করেন, তবে ইঞ্জিনের পিস্টন মুভমেন্টে রেজিস্ট্যান্স তৈরি হবে এবং তেল বেশি পুড়বে।
-* **সমাধান:** ইউজার ম্যানুয়াল অনুযায়ী অনুমোদিত গ্রেডের জেনুইন ইঞ্জিন অয়েল দিন।
-
-### ৫. অতিরিক্ত ব্রেক ড্র্যাগিং (Brake Dragging)
-ডিস্ক ব্রেকের ক্যালিপার পিস্টনে ধুলা জমে জ্যাম হয়ে থাকলে ব্রেক প্যাড হালকা চেপে ধরে রাখে। চাকা হাত দিয়ে ঘুরিয়ে দেখুন অবাধে ঘুরছে কিনা।
-* **সমাধান:** ব্রেক ক্যালিপার সার্ভিসিং করান।
-
-### ৬. অহেতুক রেভ ও রাশ রাইডিং
-জ্যামে ঘন ঘন এক্সিলারেটর বাড়ানো এবং হুট করে কড়া ব্রেক করার অভ্যাস ফুয়েল খরচ ২০-৩০% বাড়িয়ে দেয়।
+Almost every rider has the same complaint: a bike that gave 50 km/L when it was new drops to 35-38 km/L after a few months. In most cases the engine has no lasting damage. A few small gaps in maintenance are to blame.
 
 ---
 
-## তেলের হিসাব ট্র্যাক করুন MotoCare দিয়ে
-প্রতিবার ফুয়েল নেওয়ার সাথে সাথে MotoCare অ্যাপে এন্ট্রি দিন। অ্যাপটি আপনার মাইলেজের গ্রাফ বিশ্লেষণ করে জানিয়ে দেবে আপনার ফুয়েল কনজাম্পশন স্বাভাবিক নাকি কোনো সার্ভিসিং প্রয়োজন।
+## The 6 main reasons why mileage drops, and how to fix them
+
+### 1. Dirt in the carburettor or fuel injector
+The storage tanks of fuel stations in Bangladesh often contain water or fine dirt. It blocks the injector nozzle and makes the spray uneven.
+* **Solution:** Use an FI cleaner spray every 6,000-8,000 km, or have the throttle body washed.
+
+### 2. Low tyre pressure
+When the air pressure is not right, the rolling resistance between the tyre and the road goes up. The engine then needs more power to keep the same speed.
+* **Solution:** Measure the cold tyre pressure once a week.
+
+### 3. A drive chain that is too tight or too loose
+A drive chain that is too tight holds back the gearbox and the wheel. One that is too loose loses power.
+* **Solution:** Keep the free play of the chain between 20 and 25 millimetres.
+
+### 4. The wrong grade of engine oil
+If the manufacturer recommends 10W-30 and you use 20W-50 or a poor local oil, the pistons meet more resistance and the engine burns more fuel.
+* **Solution:** Use genuine engine oil of the grade approved in the user manual.
+
+### 5. Brake dragging
+When dust jams the piston of a disc brake caliper, the brake pad keeps pressing lightly on the disc. Turn the wheel by hand and see whether it spins freely.
+* **Solution:** Have the brake caliper serviced.
+
+### 6. Needless revving and rash riding
+Opening the throttle again and again in a jam and braking hard all of a sudden raise fuel use by 20-30%.
+
+---
+
+## Track your fuel with MotoCare
+Log each fill-up in the MotoCare app right away. The app studies the graph of your mileage and tells you whether your fuel consumption is normal or the bike needs a service.
     `,
   },
 ];

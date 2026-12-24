@@ -36,6 +36,7 @@ export const metadata: Metadata = {
 export default function TaxInsuranceFitnessReminderPage() {
   return (
     <SeoLandingPage
+      place="town"
       badge="BRTA Compliance &amp; Legal Guard"
       h1Title="Never Face a Traffic Fine for Expired BRTA Tax Token or Fitness"
       subtitle="Track your Bangladesh Road Transport Authority (BRTA) documents effortlessly. Receive automatic notifications 30 days, 15 days, and 7 days before Tax Token, Fitness, or Insurance expiration."

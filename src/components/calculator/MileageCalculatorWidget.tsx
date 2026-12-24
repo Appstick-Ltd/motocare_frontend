@@ -1,13 +1,78 @@
 "use client";
 
-import React, { useState } from "react";
-import { Calculator, Sparkles, ArrowRight, CheckCircle2, RotateCcw } from "lucide-react";
-import { GooglePlayButton } from "@/components/landing/LandingPageClient";
+import { useState } from "react";
+import { RotateCcw } from "lucide-react";
+import { PlayButton } from "@/components/landing/parts";
+
+interface FieldProps {
+  id: string;
+  label: string;
+  unit: string;
+  hint?: string;
+  placeholder: string;
+  value: string;
+  onChange: (value: string) => void;
+}
+
+function Field({ id, label, unit, hint, placeholder, value, onChange }: FieldProps) {
+  return (
+    <div>
+      <label htmlFor={id} className="font-semibold">
+        {label}
+      </label>
+      <div className="mt-2.5 flex h-14 items-center rounded-[10px] bg-(--sky) pr-1.5 focus-within:outline-3 focus-within:outline-(--amber)">
+        <input
+          id={id}
+          type="number"
+          step="any"
+          inputMode="decimal"
+          value={value}
+          onChange={(e) => onChange(e.target.value)}
+          placeholder={placeholder}
+          aria-describedby={hint ? `${id}-hint` : undefined}
+          className="h-full min-w-0 flex-1 bg-transparent px-4 text-lg font-semibold outline-none! placeholder:font-normal placeholder:text-(--soft)"
+        />
+        <span className="grid h-11 place-items-center rounded-md bg-white px-3.5 text-sm font-semibold">
+          {unit}
+        </span>
+      </div>
+      {hint && (
+        <p id={`${id}-hint`} className="mt-2 text-sm text-(--soft)">
+          {hint}
+        </p>
+      )}
+    </div>
+  );
+}
+
+/** The figure on the drums of a counter, as in the app. */
+function Counter({ value }: { value: string }) {
+  return (
+    <span className="font-display flex gap-1 text-[clamp(3rem,5vw,4.4rem)] leading-none">
+      <span className="sr-only">{value}</span>
+      {[...value].map((digit, i) =>
+        digit === "." ? (
+          <span key={i} aria-hidden className="self-end">
+            .
+          </span>
+        ) : (
+          <span
+            key={i}
+            aria-hidden
+            className="grid h-[1.24em] w-[0.72em] place-items-center rounded-[0.12em] bg-[linear-gradient(#dfe5f1,#fff_50%,#dfe5f1)] text-(--navy)"
+          >
+            {digit}
+          </span>
+        ),
+      )}
+    </span>
+  );
+}
 
 export function MileageCalculatorWidget() {
-  const [distance, setDistance] = useState<string>("150");
-  const [fuelLiters, setFuelLiters] = useState<string>("3.75");
-  const [fuelCost, setFuelCost] = useState<string>("500");
+  const [distance, setDistance] = useState("150");
+  const [fuelLiters, setFuelLiters] = useState("3.75");
+  const [fuelCost, setFuelCost] = useState("500");
 
   const distNum = parseFloat(distance) || 0;
   const fuelNum = parseFloat(fuelLiters) || 0;
@@ -24,141 +89,80 @@ export function MileageCalculatorWidget() {
   };
 
   return (
-    <div className="rounded-3xl bg-[#0B0F1C] border border-orange-500/40 p-6 sm:p-10 shadow-2xl shadow-orange-500/10 text-left relative overflow-hidden">
-      {/* Background Accent */}
-      <div className="absolute -top-20 -right-20 w-64 h-64 bg-orange-500/10 rounded-full blur-[80px] pointer-events-none" />
-
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-white/10 pb-6 mb-8">
-        <div>
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-orange-500/10 text-orange-400 text-xs font-bold border border-orange-500/20 mb-2">
-            <Sparkles className="w-3.5 h-3.5" /> Free Interactive Tool
-          </div>
-          <h2 className="text-xl sm:text-2xl font-black text-white">
+    <div className="overflow-hidden rounded-[10px] bg-white lg:grid lg:grid-cols-[1.25fr_1fr]">
+      <div className="p-6 md:p-10">
+        <div className="flex flex-wrap items-start justify-between gap-5">
+          <h2 className="font-display text-[clamp(2.2rem,3.6vw,3.2rem)] leading-[1.05] text-balance md:max-w-[70%]">
             Online Tank-to-Tank Mileage Calculator
           </h2>
-          <p className="text-xs sm:text-sm text-slate-400 mt-1">
-            Calculate your bike or car fuel economy and cost per kilometer instantly.
-          </p>
+          <button
+            onClick={handleReset}
+            type="button"
+            className="flex h-11 shrink-0 cursor-pointer items-center gap-2 rounded-[10px] bg-[#e3e8f2] px-4 text-sm font-semibold transition-colors hover:bg-[#d5dcea]"
+          >
+            <RotateCcw aria-hidden className="size-4" /> Reset
+          </button>
         </div>
-
-        <button
-          onClick={handleReset}
-          type="button"
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 text-xs font-semibold transition-colors cursor-pointer"
-        >
-          <RotateCcw className="w-3.5 h-3.5" /> Reset
-        </button>
+        <p className="mt-3 max-w-lg leading-relaxed text-(--soft)">
+          Calculate your bike or car fuel economy and cost per kilometer instantly.
+        </p>
+        <div className="mt-8 grid grid-cols-1 gap-6">
+          <Field
+            id="calc-distance"
+            label="Distance Traveled (Kilometers)"
+            unit="KM"
+            hint="(Current Odometer - Starting Odometer on previous fill-up)"
+            placeholder="e.g. 150"
+            value={distance}
+            onChange={setDistance}
+          />
+          <Field
+            id="calc-fuel"
+            label="Fuel Added to Refill Tank (Liters)"
+            unit="Liters"
+            hint="Exact volume indicated on fuel dispenser pump meter"
+            placeholder="e.g. 3.75"
+            value={fuelLiters}
+            onChange={setFuelLiters}
+          />
+          <Field
+            id="calc-cost"
+            label="Total Cost in BDT (৳ Taka)"
+            unit="BDT ৳"
+            placeholder="e.g. 500"
+            value={fuelCost}
+            onChange={setFuelCost}
+          />
+        </div>
       </div>
 
-      <div className="grid md:grid-cols-12 gap-8 items-center">
-        {/* Input Fields */}
-        <div className="md:col-span-7 space-y-5">
-          {/* Distance Driven */}
-          <div>
-            <label className="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">
-              1. Distance Traveled (Kilometers)
-            </label>
-            <div className="relative">
-              <input
-                type="number"
-                step="any"
-                value={distance}
-                onChange={(e) => setDistance(e.target.value)}
-                placeholder="e.g. 150"
-                className="w-full h-12 px-4 rounded-xl bg-slate-900 border border-white/15 focus:border-orange-500 focus:outline-none text-white text-base font-bold transition-colors pr-14"
-              />
-              <span className="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-semibold text-slate-400">
-                KM
-              </span>
-            </div>
-            <p className="text-[11px] text-slate-500 mt-1">
-              (Current Odometer - Starting Odometer on previous fill-up)
-            </p>
-          </div>
-
-          {/* Fuel Purchased */}
-          <div>
-            <label className="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">
-              2. Fuel Added to Refill Tank (Liters)
-            </label>
-            <div className="relative">
-              <input
-                type="number"
-                step="any"
-                value={fuelLiters}
-                onChange={(e) => setFuelLiters(e.target.value)}
-                placeholder="e.g. 3.75"
-                className="w-full h-12 px-4 rounded-xl bg-slate-900 border border-white/15 focus:border-orange-500 focus:outline-none text-white text-base font-bold transition-colors pr-16"
-              />
-              <span className="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-semibold text-slate-400">
-                Liters
-              </span>
-            </div>
-            <p className="text-[11px] text-slate-500 mt-1">
-              Exact volume indicated on fuel dispenser pump meter
-            </p>
-          </div>
-
-          {/* Total Cost */}
-          <div>
-            <label className="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">
-              3. Total Cost in BDT (৳ Taka)
-            </label>
-            <div className="relative">
-              <input
-                type="number"
-                step="any"
-                value={fuelCost}
-                onChange={(e) => setFuelCost(e.target.value)}
-                placeholder="e.g. 500"
-                className="w-full h-12 px-4 rounded-xl bg-slate-900 border border-white/15 focus:border-orange-500 focus:outline-none text-white text-base font-bold transition-colors pr-14"
-              />
-              <span className="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-semibold text-slate-400">
-                BDT ৳
-              </span>
-            </div>
-          </div>
+      <div className="flex flex-col justify-between gap-10 bg-[linear-gradient(150deg,#26376b,#0f1938)] p-6 text-white md:p-10">
+        <div aria-live="polite">
+          <h3 className="text-lg font-semibold">Calculated Mileage</h3>
+          <p className="mt-4 flex items-end gap-3">
+            <Counter value={mileageKmpl} />
+            <span className="font-display text-3xl text-(--glow)">km/L</span>
+          </p>
+          <dl className="mt-9">
+            {[
+              ["Cost per Kilometer", `৳${costPerKm} / km`],
+              ["Calculated Fuel Rate", `৳${costPerLiter} / L`],
+            ].map(([label, figure]) => (
+              <div
+                key={label}
+                className="flex items-baseline justify-between gap-4 border-t border-[#3d4d80] py-4"
+              >
+                <dt className="text-[#c9d1e6]">{label}</dt>
+                <dd className="font-display text-2xl">{figure}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
-
-        {/* Calculation Result Card */}
-        <div className="md:col-span-5 rounded-2xl bg-gradient-to-br from-orange-500/20 via-orange-600/10 to-amber-500/5 border border-orange-500/40 p-6 sm:p-7 text-center flex flex-col justify-between">
-          <div>
-            <span className="text-[11px] font-bold uppercase tracking-wider text-orange-400 block mb-1">
-              Calculated Mileage
-            </span>
-            <div className="flex items-baseline justify-center gap-1.5 my-2">
-              <span className="text-5xl font-black text-white tracking-tight">
-                {mileageKmpl}
-              </span>
-              <span className="text-base font-bold text-orange-400">km/L</span>
-            </div>
-
-            <div className="mt-5 pt-4 border-t border-white/10 space-y-3 text-left">
-              <div className="flex items-center justify-between text-xs">
-                <span className="text-slate-400">Cost per Kilometer:</span>
-                <span className="font-extrabold text-white text-sm">৳ {costPerKm} / km</span>
-              </div>
-              <div className="flex items-center justify-between text-xs">
-                <span className="text-slate-400">Calculated Fuel Rate:</span>
-                <span className="font-bold text-slate-200">৳ {costPerLiter} / L</span>
-              </div>
-            </div>
-          </div>
-
-          <div className="mt-6 pt-4 border-t border-white/10">
-            <p className="text-[11px] text-slate-300 mb-3">
-              Want automatic mileage calculations, monthly expense charts, and oil change reminders?
-            </p>
-            <a
-              href="https://play.google.com/store/apps/details?id=com.appstick.motocare.motocare"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-bold text-xs uppercase tracking-wider transition-colors shadow-lg shadow-orange-500/30"
-            >
-              <span>Download MotoCare App</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </a>
-          </div>
+        <div>
+          <p className="leading-relaxed text-[#c9d1e6]">
+            Want automatic mileage calculations, monthly expense charts, and oil change reminders?
+          </p>
+          <PlayButton light className="mt-5 w-full" />
         </div>
       </div>
     </div>

@@ -13,6 +13,7 @@
   background: var(--sky);
   color: var(--navy);
   font-family: var(--font-taka), var(--font-inter), system-ui, sans-serif;
+  color-scheme: light;
 }
 
 .root :global(.landing-wrap) {
@@ -66,6 +67,78 @@ body:has(.root) {
 @media (prefers-reduced-motion: reduce) {
   .rise,
   .appear {
+    animation: none;
+  }
+}
+
+/* The shared styles for database texts read these; the site has no dark mode. */
+.root {
+  --color-foreground: var(--ink);
+  --color-border: var(--line);
+}
+
+.root :global(.html-content-view) :is(h1, h2, h3, strong) {
+  color: var(--navy);
+}
+
+.root :global(.html-content-view) > :first-child,
+.root :global(.html-content-view) > :first-child > :first-child {
+  margin-top: 0;
+}
+
+/* Moto AI: the instruments wake up as when the ignition is switched on. */
+.roll {
+  animation: roll 2.2s cubic-bezier(0.25, 0.8, 0.2, 1) both;
+}
+
+.needle {
+  transform-box: view-box;
+  transform-origin: 280px 280px;
+  animation: needle 2.4s cubic-bezier(0.35, 0.1, 0.2, 1) both;
+}
+
+.dial {
+  stroke-dasharray: 1;
+  animation: dial 2.4s cubic-bezier(0.35, 0.1, 0.2, 1) both;
+}
+
+.signal {
+  animation: signal 0.75s steps(1) 0.8s 8;
+}
+
+.asleep :is(.roll, .needle, .dial) {
+  animation-play-state: paused;
+}
+
+@keyframes roll {
+  from {
+    transform: none;
+  }
+}
+
+@keyframes needle {
+  from {
+    transform: rotate(-240deg);
+  }
+}
+
+@keyframes dial {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+@keyframes signal {
+  50% {
+    opacity: 0.15;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .roll,
+  .needle,
+  .dial,
+  .signal {
     animation: none;
   }
 }

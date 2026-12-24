@@ -36,6 +36,7 @@ export const metadata: Metadata = {
 export default function VehicleServiceHistoryPage() {
   return (
     <SeoLandingPage
+      place="garage"
       badge="Digital Vehicle Logbook"
       h1Title="Permanent Digital Service History for Bikes &amp; Cars in Bangladesh"
       subtitle="Say goodbye to lost paper service booklets and forgotten mechanic receipts. MotoCare organizes every oil change, brake replacement, and workshop visit into a clean digital portfolio."

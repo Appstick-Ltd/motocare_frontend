@@ -36,6 +36,7 @@ export const metadata: Metadata = {
 export default function BikeMaintenanceScheduleBangladeshPage() {
   return (
     <SeoLandingPage
+      place="garage"
       badge="Periodic Service Guide"
       h1Title="The Definitive Bike Maintenance Schedule for Bangladesh Roads"
       subtitle="Follow this kilometer-based and seasonal motorcycle service checklist. Maximize engine life, maintain 45+ km/L mileage, and keep your ride safe in every weather condition."

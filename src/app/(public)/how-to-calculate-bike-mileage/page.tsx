@@ -37,8 +37,9 @@ export const metadata: Metadata = {
 export default function HowToCalculateBikeMileagePage() {
   return (
     <SeoLandingPage
+      place="fuel"
       badge="Fuel Economy Guide &amp; Tool"
-      h1Title="How to Calculate Motorcycle Mileage in Bangladesh (ট্যাংক-টু-ট্যাংক পদ্ধতি)"
+      h1Title="How to Calculate Motorcycle Mileage in Bangladesh (Tank-to-Tank Method)"
       subtitle="The accurate, verified method to measure your bike's actual kilometer per liter (km/L) and cost per kilometer in BDT amidst congested Bangladesh traffic."
       heroHighlight="Try the free interactive calculator widget below to check your vehicle's fuel economy instantly"
       featuresTitle="The 4-Step Tank-to-Tank Methodology"

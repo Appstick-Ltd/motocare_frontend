@@ -36,6 +36,7 @@ export const metadata: Metadata = {
 export default function FuelMileageTrackerPage() {
   return (
     <SeoLandingPage
+      place="fuel"
       badge="Fuel &amp; Mileage Telemetry"
       h1Title="The Smartest Bike &amp; Car Fuel Mileage Tracker in Bangladesh"
       subtitle="Stop guessing your fuel economy. MotoCare automatically calculates real-world km/L, cost per kilometer in BDT, and notifies you when mileage drops."

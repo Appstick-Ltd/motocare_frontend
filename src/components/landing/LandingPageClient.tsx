@@ -2,43 +2,24 @@
 
 import * as Dialog from "@radix-ui/react-dialog";
 import { X } from "lucide-react";
-import localFont from "next/font/local";
 import { useState } from "react";
+import { NAV } from "./content";
 import { Footer } from "./Footer";
 import { Header } from "./Header";
 import { Journey } from "./Journey";
-import styles from "./landing.module.css";
+import { MotoAi } from "./MotoAi";
 import { PlayButton } from "./parts";
+import { siteTheme } from "./theme";
 import { Costs, Download, Guides, ServiceHistory, Steps, Vehicles } from "./Sections";
-
-// Used by the blog, the calculator and the SEO pages.
-export { AppStoreButton, GooglePlayButton } from "./StoreButtons";
-
-const display = localFont({
-  src: "./fonts/BarlowCondensed-SemiBold.woff2",
-  weight: "600",
-  variable: "--font-display",
-});
-
-// Only the taka sign, which neither Barlow Condensed nor Inter has.
-const taka = localFont({
-  src: "./fonts/HindSiliguri-Taka.woff2",
-  weight: "100 900",
-  variable: "--font-taka",
-  preload: false,
-  adjustFontFallback: false,
-  declarations: [{ prop: "unicode-range", value: "U+09F3" }],
-});
-
-const root = `${styles.root} ${display.variable} ${taka.variable}`;
 
 export default function LandingPageClient() {
   const [isDownloadOpen, setIsDownloadOpen] = useState(false);
   return (
-    <div className={root}>
-      <Header onDownload={() => setIsDownloadOpen(true)} />
+    <div className={siteTheme}>
+      <Header nav={NAV} onDownload={() => setIsDownloadOpen(true)} />
       <main>
         <Journey />
+        <MotoAi />
         <Costs />
         <Vehicles />
         <ServiceHistory />
@@ -52,7 +33,7 @@ export default function LandingPageClient() {
         <Dialog.Portal>
           <Dialog.Overlay className="fixed inset-0 z-50 bg-[#0f1938]/60 backdrop-blur-sm" />
           <Dialog.Content
-            className={`${root} fixed left-1/2 top-1/2 z-50 w-[calc(100%-2.5rem)] max-w-md -translate-x-1/2 -translate-y-1/2 rounded-[10px] p-7 md:p-9`}
+            className={`${siteTheme} fixed left-1/2 top-1/2 z-50 w-[calc(100%-2.5rem)] max-w-md -translate-x-1/2 -translate-y-1/2 rounded-[10px] p-7 md:p-9`}
           >
             <Dialog.Title className="font-display pr-10 text-4xl">
               Get MotoCare on your phone

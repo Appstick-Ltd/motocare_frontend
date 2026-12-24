@@ -2,10 +2,11 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
-import { NAV } from "./content";
+import { PLAY_URL } from "./content";
 import { goTo, hideHash } from "./goTo";
 
 export function Logo({ light = false }: { light?: boolean }) {
@@ -19,7 +20,34 @@ export function Logo({ light = false }: { light?: boolean }) {
   );
 }
 
-export function Header({ onDownload }: { onDownload: () => void }) {
+function DownloadButton({
+  onDownload,
+  className,
+}: {
+  onDownload?: () => void;
+  className: string;
+}) {
+  const classes = `cursor-pointer items-center justify-center whitespace-nowrap rounded-[10px] bg-(--navy) font-semibold text-white transition-colors hover:bg-[#243569] ${className}`;
+  return onDownload ? (
+    <button type="button" onClick={onDownload} className={classes}>
+      Download app
+    </button>
+  ) : (
+    <a href={PLAY_URL} target="_blank" rel="noopener noreferrer" className={classes}>
+      Download app
+    </a>
+  );
+}
+
+interface HeaderProps {
+  nav: { href: string; label: string }[];
+  /** Without it the button is a link to Google Play. */
+  onDownload?: () => void;
+}
+
+export function Header({ nav, onDownload }: HeaderProps) {
+  const pathname = usePathname();
+  const isHere = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
   const { scrollY } = useScroll();
   const [solid, setSolid] = useState(false);
   const [open, setOpen] = useState(false);
@@ -39,26 +67,24 @@ export function Header({ onDownload }: { onDownload: () => void }) {
     >
       <div className="landing-wrap flex h-18 items-center justify-between gap-6">
         <Logo />
-        <nav aria-label="Main" className="hidden items-center gap-8 lg:flex">
-          {NAV.map(({ href, label }) => (
+        <nav aria-label="Main" className="hidden items-center gap-5 whitespace-nowrap lg:flex xl:gap-8">
+          {nav.map(({ href, label }) => (
             <Link
               key={href}
               href={href}
               onClick={(e) => goTo(e, href)}
-              className="text-[0.95rem] font-medium decoration-(--amber) decoration-2 underline-offset-8 hover:underline"
+              aria-current={isHere(href) ? "page" : undefined}
+              className="text-[0.95rem] font-medium decoration-(--amber) decoration-2 underline-offset-8 hover:underline aria-[current]:underline"
             >
               {label}
             </Link>
           ))}
         </nav>
         <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={onDownload}
-            className="hidden h-11 cursor-pointer rounded-[10px] bg-(--navy) px-5 text-[0.95rem] font-semibold text-white transition-colors hover:bg-[#243569] sm:block"
-          >
-            Download app
-          </button>
+          <DownloadButton
+            onDownload={onDownload}
+            className="hidden h-11 px-5 text-[0.95rem] sm:flex"
+          />
           <button
             type="button"
             aria-label={open ? "Close menu" : "Open menu"}
@@ -80,7 +106,7 @@ export function Header({ onDownload }: { onDownload: () => void }) {
             exit={{ height: 0 }}
             transition={{ duration: 0.25 }}
           >
-            {NAV.map(({ href, label }) => (
+            {nav.map(({ href, label }) => (
               <Link
                 key={href}
                 href={href}
@@ -93,16 +119,16 @@ export function Header({ onDownload }: { onDownload: () => void }) {
                 {label}
               </Link>
             ))}
-            <button
-              type="button"
-              onClick={() => {
-                setOpen(false);
-                onDownload();
-              }}
-              className="my-4 h-13 cursor-pointer rounded-[10px] bg-(--navy) font-semibold text-white sm:hidden"
-            >
-              Download app
-            </button>
+            <DownloadButton
+              onDownload={
+                onDownload &&
+                (() => {
+                  setOpen(false);
+                  onDownload();
+                })
+              }
+              className="my-4 flex h-13 sm:hidden"
+            />
           </motion.nav>
         )}
       </AnimatePresence>

@@ -36,6 +36,7 @@ export const metadata: Metadata = {
 export default function CarExpenseTrackerPage() {
   return (
     <SeoLandingPage
+      place="parking"
       badge="Total Cost of Ownership"
       h1Title="The Ultimate Private Car Expense &amp; Maintenance Tracker in BD"
       subtitle="Gain complete visibility into your true car operating costs. Track Octane, CNG, workshop repairs, tolls, driver salaries, and BRTA renewals in BDT."

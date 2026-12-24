@@ -37,6 +37,7 @@ export const metadata: Metadata = {
 export default function MotorcycleMaintenanceAppPage() {
   return (
     <SeoLandingPage
+      place="garage"
       badge="Biker-First Telemetry"
       h1Title="The #1 Motorcycle Maintenance &amp; Care App for Bikers in Bangladesh"
       subtitle="Built specifically for Yamaha, Honda, Suzuki, Bajaj, TVS, and Lifan owners. Track daily fuel, oil changes, chain lubrication, and parts replacement in one unified digital logbook."

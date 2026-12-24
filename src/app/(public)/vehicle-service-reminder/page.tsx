@@ -36,6 +36,7 @@ export const metadata: Metadata = {
 export default function VehicleServiceReminderPage() {
   return (
     <SeoLandingPage
+      place="garage"
       badge="Automated Maintenance Alerts"
       h1Title="Never Miss an Engine Oil Change or Vehicle Service Again"
       subtitle="Automated kilometer-driven and calendar-based reminders for motorbikes and cars. Protect engine health and prevent expensive repair bills."

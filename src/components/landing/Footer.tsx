@@ -112,7 +112,10 @@ export function Footer() {
               Appstick Ltd
             </a>
           </p>
-          <p className="flex gap-7">
+          <p className="flex flex-wrap gap-x-7 gap-y-3">
+            <Link href="/about-us" className={link}>
+              About us
+            </Link>
             <Link href="/privacy-policy" className={link}>
               Privacy policy
             </Link>

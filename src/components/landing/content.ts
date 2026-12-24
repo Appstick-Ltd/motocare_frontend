@@ -11,6 +11,15 @@ export const NAV = [
   { href: "/blog", label: "Guides" },
 ];
 
+/** Menu of the guides and the other pages around the landing page. */
+export const SITE_NAV = [
+  { href: "/fuel-mileage-tracker", label: "Fuel tracker" },
+  { href: "/vehicle-service-reminder", label: "Service reminder" },
+  { href: "/tax-insurance-fitness-reminder", label: "Document renewal" },
+  { href: "/how-to-calculate-bike-mileage", label: "Mileage calculator" },
+  { href: "/blog", label: "Guides" },
+];
+
 /** One per entry of STOPS in trip.ts. */
 export const MOMENTS = [
   {
@@ -51,6 +60,25 @@ export const COSTS = [
   { label: "Other", amount: 1480, colour: "#8691AB" },
 ];
 export const COST_DISTANCE = 2100;
+
+/** What Moto AI can be asked; the answers follow from the sample data on this page. */
+export const AI_QUESTIONS = [
+  {
+    question: "When is my next service due?",
+    answer:
+      "Your engine oil change is due now, at 24,850 km. The front brake pads come next, at 25,100 km.",
+  },
+  {
+    question: "Summarize my expenses for this month.",
+    answer:
+      "You spent ৳28,000 over 2,100 km. Fuel took the largest part, ৳18,420, followed by servicing at ৳4,900.",
+  },
+  {
+    question: "Show my recent service history.",
+    answer:
+      "Air filter on 30 November, wheel alignment on 21 October, engine oil and filter on 5 September.",
+  },
+];
 
 export const VEHICLES = [
   { id: "bike", name: "Bike", note: "Logged in km and km/L, with chain, tyres and oil on their own reminders." },
