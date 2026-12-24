@@ -2,7 +2,7 @@ export interface BlogPost {
   slug: string;
   title: string;
   excerpt: string;
-  category: "Mileage" | "Maintenance" | "BRTA & Legal" | "Cost Saving";
+  category: "Mileage" | "Maintenance" | "Documents" | "Cost Saving";
   readTime: string;
   publishedDate: string;
   updatedDate: string;
@@ -17,10 +17,10 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
-    slug: "how-to-calculate-bike-mileage-in-bangladesh",
-    title: "How to Accurately Calculate Motorcycle Mileage in Bangladesh (Tank-to-Tank Method)",
+    slug: "how-to-calculate-bike-mileage",
+    title: "How to Accurately Calculate Motorcycle Mileage (Tank-to-Tank Method)",
     excerpt:
-      "Learn the most accurate Full Tank-to-Full Tank method to calculate your bike's fuel mileage (km/L) amidst Dhaka and Chittagong traffic conditions.",
+      "Learn the most accurate Full Tank-to-Full Tank method to calculate your bike's fuel mileage (km/L) in everyday traffic.",
     category: "Mileage",
     readTime: "5 min read",
     publishedDate: "2026-03-15",
@@ -31,16 +31,16 @@ export const blogPosts: BlogPost[] = [
       avatar: "/logo.png",
     },
     keywords: [
-      "calculate bike mileage bangladesh",
+      "calculate bike mileage",
       "bike mileage calculation formula",
       "tank to tank mileage test",
-      "how to increase motorcycle mileage in dhaka",
-      "petrol octane mileage bangladesh",
+      "how to increase motorcycle mileage",
+      "motorcycle fuel economy test",
     ],
     content: `
 ## Why does it matter to know your real mileage?
 
-Fuel is one of the biggest costs of commuting by bike in Bangladesh. In cities with heavy traffic, such as Dhaka or Chittagong, many riders notice that their bike does not reach the mileage the manufacturer claims (45-50 km/L, for example).
+Fuel is one of the biggest costs of commuting by bike. In cities with heavy traffic, many riders notice that their bike does not reach the mileage the manufacturer claims (45-50 km/L, for example).
 
 If you do not measure mileage correctly, you cannot catch internal engine problems, wrong tyre pressure or the damage done by adulterated fuel in time.
 
@@ -62,7 +62,7 @@ Now ride at least 100 to 200 kilometres in ordinary traffic and on ordinary road
 ### Step 4: Fill the tank again
 Go back to the same pump and fill the tank again. Note these two figures from the display of the fuel dispenser:
 1. **How many litres it took** (say: 3.5 litres)
-2. **How much it cost** (say: 455 taka)
+2. **How much it cost** (say: $4.20)
 
 ### Step 5: Note the distance on the trip meter
 Now check how many kilometres the trip meter shows (say: 140 km).
@@ -78,33 +78,33 @@ For the example above:
 - Fuel = 3.5 litres
 - **Mileage = 140 ÷ 3.5 = 40 km/L**
 
-### Cost per kilometre (BDT)
-$$\\text{Cost per km} = \\frac{\\text{Total cost}}{\\text{Distance covered}} = \\frac{455}{140} = 3.25 \\text{ taka/km}$$
+### Cost per kilometre
+$$\\text{Cost per km} = \\frac{\\text{Total cost}}{\\text{Distance covered}} = \\frac{4.20}{140} = 0.03 \\text{ dollars/km}$$
 
 ---
 
-## 3. Five main reasons why bike mileage drops in Dhaka
+## 3. Five main reasons why bike mileage drops in the city
 
 1. **Heavy traffic and idling:** When the engine keeps running in a jam, it burns fuel without adding any kilometres.
 2. **Low tyre pressure:** Even 2-3 PSI too little can lower mileage by 8-12%.
 3. **Clogged air filter:** Without enough air, the engine burns more fuel and mileage falls.
 4. **Half-clutch riding:** Opening the throttle on a half-pressed clutch in a jam wears out the clutch plates quickly and wastes fuel.
-5. **Adulterated octane or petrol:** Always buy fuel from a pump you can rely on.
+5. **Adulterated fuel:** Always buy fuel from a pump you can rely on.
 
 ---
 
 ## 4. How does the MotoCare app do this for you?
 
 It is hard to keep these sums in a notebook or in your phone's notes every time. In the **MotoCare** app:
-- Enter just the odometer reading and the litres at each fill-up, and the app tracks your average mileage and cost per km (BDT) as a graph.
+- Enter just the odometer reading and the litres at each fill-up, and the app tracks your average mileage and cost per km as a graph.
 - If your mileage suddenly drops, the app notifies you to check the air filter or book a service.
     `,
   },
   {
-    slug: "motorcycle-service-checklist-bangladesh",
-    title: "Essential Motorcycle Service Checklist for Bangladesh Road Conditions",
+    slug: "motorcycle-service-checklist",
+    title: "Essential Motorcycle Service Checklist by Kilometre",
     excerpt:
-      "A complete periodic maintenance guide for bike owners in Bangladesh covering engine oil intervals, chain lubrication, spark plugs, and brake pads.",
+      "A complete periodic maintenance guide for bike owners covering engine oil intervals, chain lubrication, spark plugs, and brake pads.",
     category: "Maintenance",
     readTime: "6 min read",
     publishedDate: "2026-03-10",
@@ -115,16 +115,16 @@ It is hard to keep these sums in a notebook or in your phone's notes every time.
       avatar: "/logo.png",
     },
     keywords: [
-      "motorcycle service checklist bangladesh",
-      "bike engine oil change period bangladesh",
+      "motorcycle service checklist",
+      "bike engine oil change interval",
       "bike periodic maintenance schedule",
-      "yamaha honda bajaj service schedule bd",
-      "motorcycle chain lube cleaner bangladesh",
+      "yamaha honda bajaj service schedule",
+      "motorcycle chain lube and cleaning",
     ],
     content: `
 ## Why is regular servicing important?
 
-Dust, high temperatures and broken roads in the rainy season quickly wear out a bike's engine and parts in Bangladesh. Without regular servicing, performance goes down, mileage falls and you may face a large, sudden repair bill.
+Dust, high temperatures and broken roads in the rainy season quickly wear out a bike's engine and parts. Without regular servicing, performance goes down, mileage falls and you may face a large, sudden repair bill.
 
 Here is a standard service checklist by kilometre:
 
@@ -146,7 +146,7 @@ Here is a standard service checklist by kilometre:
 ## 2. Every 3,000 – 5,000 kilometres
 
 * **Replace the oil filter:** Fit a new oil filter at every engine oil change, or at every second one.
-* **Clean or change the air filter:** Air filters clog quickly on the dusty roads of Bangladesh. Replace a paper filter every 4,000-5,000 km.
+* **Clean or change the air filter:** Air filters clog quickly on dusty roads. Replace a paper filter every 4,000-5,000 km.
 * **Clean the spark plug and check its gap:** Carbon build-up weakens the spark, which causes trouble with cold starts and pick-up.
 * **Check the brake shoes and brake pads:** Make sure you know how much of the lining is left.
 
@@ -166,73 +166,72 @@ It is hard to remember which part you changed at how many kilometres. Add your b
     `,
   },
   {
-    slug: "brta-vehicle-document-renewal-guide",
-    title: "Complete BRTA Tax Token, Fitness & Insurance Renewal Guide (How to Avoid Fines)",
+    slug: "vehicle-document-renewal-guide",
+    title: "Complete Road Tax, Inspection & Insurance Renewal Guide (How to Avoid Fines)",
     excerpt:
-      "Avoid hefty traffic police fines in Bangladesh. Understand renewal cycles, bank payment procedures, and grace periods for bike and car documents.",
-    category: "BRTA & Legal",
-    readTime: "7 min read",
+      "Avoid fines for expired papers. Understand which bike and car documents run out, how to renew them on time, and what to check with your local authority.",
+    category: "Documents",
+    readTime: "3 min read",
     publishedDate: "2026-03-05",
-    updatedDate: "2026-03-12",
+    updatedDate: "2026-12-25",
     author: {
-      name: "MotoCare Legal & Compliance",
-      role: "BRTA Regulatory Advisor",
+      name: "MotoCare Documents Team",
+      role: "Vehicle Paperwork Guides",
       avatar: "/logo.png",
     },
     keywords: [
-      "brta tax token renewal process",
-      "vehicle fitness certificate renewal fees bangladesh",
-      "bike registration document renewal bangladesh",
-      "traffic police fine tax token expired bd",
-      "brta service portal fees payment",
+      "road tax renewal",
+      "vehicle inspection certificate renewal",
+      "bike registration renewal",
+      "fine for expired vehicle documents",
+      "vehicle insurance renewal",
     ],
     content: `
-## Traffic police and the Road Transport Act 2018
+## Why expired papers are expensive
 
-Under the Road Transport Act 2018, it is a punishable offence to drive a car or ride a motorcycle without a valid tax token, fitness certificate and driving licence. Expired papers can lead to a case against you and a heavy fine.
+Almost everywhere, a vehicle on a public road needs valid papers, and the driver needs a valid licence. If one of them has expired, you may face a fine, lose time at the roadside or have trouble with an insurance claim.
+
+The exact rules, fees and deadlines differ from country to country, and sometimes from region to region. This guide explains what to look for. Always confirm the details with your local vehicle authority.
 
 ---
 
-## 1. How long is each document valid?
+## 1. Which papers expire, and how often?
 
-### Motorcycle
-* **Tax token:**
-  - It is usually valid for 2 years after the first registration.
-  - After that it has to be renewed through a bank, every 2 years or every year.
-* **Fitness certificate:** A private motorcycle does not need a separate fitness renewal.
-* **Insurance (third party / comprehensive):** Renewed once a year.
-
-### Private car and microbus
-* **Tax token:** Must be renewed by a fixed date every year.
-* **Fitness certificate:** Usually valid for 1 year (new cars may get some leeway at the start).
-* **Route permit:** Applies to commercial vehicles.
+* **Road tax or registration renewal:** Often paid once a year. Some places let you pay for several years at a time.
+* **Inspection certificate:** A safety or emissions test at fixed intervals. New vehicles are often exempt for the first few years, and the rules for motorcycles can differ from those for cars.
+* **Insurance (third party / comprehensive):** Usually renewed once a year. The policy document shows the exact end date.
+* **Driving licence:** Valid for several years, which is why its expiry date is easy to forget.
+* **Commercial permits:** Apply to vehicles that carry goods or passengers for money.
 
 ---
 
 ## 2. Simple steps to renew
 
-1. **Online BRTA Service Portal (BSP):** You can now check the fees from home with a BSP account (bsp.brta.gov.bd).
-2. **Bank payment:** Pay the fee through bKash, Rocket or one of the listed banks (Dutch Bangla, One Bank, NCC Bank and others).
-3. **Collect the certificate:** Take the bank deposit slip and the original papers and have the tax token printed.
+1. **Write down every expiry date:** Take the dates from the papers themselves, not from memory.
+2. **Check the fee and the requirements:** Look them up on the official website of your vehicle authority. Some renewals need a valid insurance policy or inspection first.
+3. **Book the inspection early:** Have the brakes, lights and tyres checked before the test, so the vehicle passes the first time.
+4. **Pay through an official channel:** Use the authority's own website, office or listed payment partners, and keep the receipt.
+5. **Store the new document:** Keep the original safe and a clear photo on your phone.
 
 ---
 
 ## 3. Tips to avoid a fine for late renewal
 
-* A notification at least 15 days before the expiry date leaves you enough time to pay at the bank.
-* Do not wait for the last day of the month, because the bank's server may be down.
+* A reminder at least 15 days before the expiry date leaves you enough time to pay and to fix anything the inspection finds.
+* Do not wait for the last day. Offices close on holidays, and payment websites can be down.
+* If you own more than one vehicle, keep all the dates in one place.
 
 ---
 
 ## Document expiry alerts in the MotoCare app
-Enter the expiry dates of your tax token, fitness certificate and insurance in the MotoCare app, and it alerts you automatically 30 days, 15 days and 7 days before they run out. Drive with peace of mind and without any fines!
+Enter the expiry dates of your road tax, inspection certificate and insurance in the MotoCare app, and it alerts you automatically 30 days, 15 days and 7 days before they run out. Drive with peace of mind and without any fines!
     `,
   },
   {
     slug: "why-bike-mileage-drops-solutions",
-    title: "Why Bike Mileage Drops Suddenly & Practical Solutions in Bangladesh",
+    title: "Why Bike Mileage Drops Suddenly & Practical Solutions",
     excerpt:
-      "Experiencing high fuel costs? Here are 6 technical reasons why your bike mileage drops in Dhaka commuting and how to restore peak fuel economy.",
+      "Experiencing high fuel costs? Here are 6 technical reasons why your bike mileage drops on the daily commute and how to restore peak fuel economy.",
     category: "Cost Saving",
     readTime: "5 min read",
     publishedDate: "2026-03-01",
@@ -244,10 +243,10 @@ Enter the expiry dates of your tax token, fitness certificate and insurance in t
     },
     keywords: [
       "why bike mileage drops",
-      "bike mileage problem solution bangladesh",
-      "dhaka traffic bike mileage tips",
+      "bike mileage problem solution",
+      "city traffic bike mileage tips",
       "fuel consumption reduction motorcycle",
-      "engine tuning for better mileage bd",
+      "engine tuning for better mileage",
     ],
     content: `
 ## Is your bike using more fuel than before?
@@ -259,7 +258,7 @@ Almost every rider has the same complaint: a bike that gave 50 km/L when it was 
 ## The 6 main reasons why mileage drops, and how to fix them
 
 ### 1. Dirt in the carburettor or fuel injector
-The storage tanks of fuel stations in Bangladesh often contain water or fine dirt. It blocks the injector nozzle and makes the spray uneven.
+The storage tanks of some fuel stations contain water or fine dirt. It blocks the injector nozzle and makes the spray uneven.
 * **Solution:** Use an FI cleaner spray every 6,000-8,000 km, or have the throttle body washed.
 
 ### 2. Low tyre pressure
@@ -271,7 +270,7 @@ A drive chain that is too tight holds back the gearbox and the wheel. One that i
 * **Solution:** Keep the free play of the chain between 20 and 25 millimetres.
 
 ### 4. The wrong grade of engine oil
-If the manufacturer recommends 10W-30 and you use 20W-50 or a poor local oil, the pistons meet more resistance and the engine burns more fuel.
+If the manufacturer recommends 10W-30 and you use 20W-50 or a poor-quality oil, the pistons meet more resistance and the engine burns more fuel.
 * **Solution:** Use genuine engine oil of the grade approved in the user manual.
 
 ### 5. Brake dragging

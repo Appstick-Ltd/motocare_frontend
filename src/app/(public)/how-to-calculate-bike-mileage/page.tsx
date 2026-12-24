@@ -12,22 +12,22 @@ import { SeoLandingPage } from "@/components/seo/SeoLandingPage";
 import { MileageCalculatorWidget } from "@/components/calculator/MileageCalculatorWidget";
 
 export const metadata: Metadata = {
-  title: "How to Calculate Bike Mileage in Bangladesh (Formula & Free Calculator Tool)",
+  title: "How to Calculate Bike Mileage (Formula & Free Calculator Tool)",
   description:
-    "Learn the full tank-to-tank formula to calculate motorcycle mileage (km/L) and cost per km in Bangladesh. Use our free interactive online mileage calculator.",
+    "Learn the full tank-to-tank formula to calculate motorcycle mileage (km/L) and cost per km. Use our free interactive online mileage calculator.",
   keywords: [
-    "how to calculate bike mileage in bangladesh",
+    "how to calculate bike mileage",
     "bike mileage calculation formula",
-    "tank to tank mileage test formula bd",
+    "tank to tank mileage test",
     "motorcycle mileage calculator online",
     "calculate km per liter motorcycle",
-    "petrol octane mileage test dhaka",
+    "fuel economy test",
   ],
   alternates: {
     canonical: "/how-to-calculate-bike-mileage",
   },
   openGraph: {
-    title: "How to Calculate Bike Mileage in Bangladesh | MotoCare",
+    title: "How to Calculate Bike Mileage | MotoCare",
     description:
       "Step-by-step formula and free interactive calculator to test your bike's fuel economy in km/L.",
     url: "/how-to-calculate-bike-mileage",
@@ -39,8 +39,8 @@ export default function HowToCalculateBikeMileagePage() {
     <SeoLandingPage
       place="fuel"
       badge="Fuel Economy Guide &amp; Tool"
-      h1Title="How to Calculate Motorcycle Mileage in Bangladesh (Tank-to-Tank Method)"
-      subtitle="The accurate, verified method to measure your bike's actual kilometer per liter (km/L) and cost per kilometer in BDT amidst congested Bangladesh traffic."
+      h1Title="How to Calculate Motorcycle Mileage (Tank-to-Tank Method)"
+      subtitle="The accurate, verified method to measure your bike's actual kilometer per liter (km/L) and cost per kilometer, even in congested traffic."
       heroHighlight="Try the free interactive calculator widget below to check your vehicle's fuel economy instantly"
       featuresTitle="The 4-Step Tank-to-Tank Methodology"
       featuresSubtitle="Never trust the fuel gauge needle alone. Follow the gold standard in vehicle fuel telemetry."
@@ -75,9 +75,9 @@ export default function HowToCalculateBikeMileagePage() {
         },
         {
           icon: <Coins className="w-6 h-6" />,
-          title: "Cost Per Kilometer Formula (BDT)",
+          title: "Cost Per Kilometer Formula",
           description:
-            "Calculate your exact driving cost: Cost (৳/km) = Total Money Spent (৳) ÷ Distance Driven (km).",
+            "Calculate your exact driving cost: Cost per km = Total Money Spent ÷ Distance Driven (km).",
         },
         {
           icon: <CheckCircle2 className="w-6 h-6" />,
@@ -86,14 +86,14 @@ export default function HowToCalculateBikeMileagePage() {
             "Don't carry notebooks or spreadsheets. Simply log your fill-up inside the MotoCare app and let our algorithms do the math.",
         },
       ]}
-      bangladeshContext={{
-        title: "Factors That Skew Bike Mileage in Bangladesh",
+      roadContext={{
+        title: "Factors That Skew Bike Mileage",
         subtitle:
           "Understanding why your test mileage may vary across seasons and traffic zones:",
         points: [
           {
-            title: "Dhaka Traffic Jam Idling",
-            desc: "Idling for 1 hour at Mohakhali or Mirpur burns approximately 0.25–0.4 liters of fuel with zero distance gained.",
+            title: "Traffic Jam Idling",
+            desc: "Idling for 1 hour in a jam burns approximately 0.25–0.4 liters of fuel with zero distance gained.",
           },
           {
             title: "Pump Dispenser Calibration",
@@ -111,14 +111,14 @@ export default function HowToCalculateBikeMileagePage() {
       }}
       faqs={[
         {
-          question: "Why does my bike show 50 km/L on the highway but only 35 km/L in Dhaka?",
+          question: "Why does my bike show 50 km/L on the highway but only 35 km/L in the city?",
           answer:
-            "In highway cruising, your engine operates in 5th gear at optimal RPM (4,000–5,000 RPM) with continuous momentum. In Dhaka city traffic, constant first-gear starts, brake-and-throttle cycles, and 40% idle time drastically reduce efficiency.",
+            "In highway cruising, your engine operates in 5th gear at optimal RPM (4,000–5,000 RPM) with continuous momentum. In city traffic, constant first-gear starts, brake-and-throttle cycles, and 40% idle time drastically reduce efficiency.",
         },
         {
-          question: "Does Octane give better mileage than Petrol in 150cc bikes in Bangladesh?",
+          question: "Does premium fuel give better mileage than regular in 150cc bikes?",
           answer:
-            "Modern high-compression 150cc–165cc bikes (e.g. Yamaha R15, Suzuki Gixxer, Honda X-Blade) feature compression ratios above 9.5:1. They run cooler and cleaner on Octane (RON 95), giving 2–4 km/L better mileage and smoother throttle response than lower RON Petrol.",
+            "Modern high-compression 150cc–165cc bikes (e.g. Yamaha R15, Suzuki Gixxer, Honda X-Blade) feature compression ratios above 9.5:1. They run cooler and cleaner on RON 95 fuel, giving 2–4 km/L better mileage and smoother throttle response than lower RON petrol.",
         },
         {
           question: "How can I improve my bike's mileage by 5-10 km/L?",
@@ -134,7 +134,7 @@ export default function HowToCalculateBikeMileagePage() {
         },
         {
           title: "Bike Maintenance Schedule",
-          href: "/bike-maintenance-schedule-bangladesh",
+          href: "/bike-maintenance-schedule",
           desc: "Follow periodic service guidelines to keep mileage high.",
         },
         {

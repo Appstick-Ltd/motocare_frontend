@@ -141,7 +141,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
 
       <AppBanner
         title="Track Fuel, Service &amp; Mileage in One Free App"
-        text="Join thousands of riders in Bangladesh using MotoCare to calculate km/L and set automatic oil change alerts."
+        text="Use MotoCare to calculate km/L and set automatic oil change alerts, wherever you ride."
       />
 
       {relatedPosts.length > 0 && (

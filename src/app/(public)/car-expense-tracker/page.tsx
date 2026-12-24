@@ -11,24 +11,24 @@ import {
 import { SeoLandingPage } from "@/components/seo/SeoLandingPage";
 
 export const metadata: Metadata = {
-  title: "Car Expense & Maintenance Cost Tracker in Bangladesh | MotoCare",
+  title: "Car Expense & Maintenance Cost Tracker | MotoCare",
   description:
-    "Track all private car expenses in BDT: octane, CNG, workshop repairs, driver salary, tolls, parking, and insurance. Complete vehicle cost analytics in BD.",
+    "Track all car expenses in your own currency: fuel, workshop repairs, driver salary, tolls, parking, and insurance. Complete vehicle cost analytics.",
   keywords: [
-    "car expense tracker bangladesh",
-    "private car cost calculator bd",
+    "car expense tracker",
+    "car cost calculator",
     "car maintenance logbook",
-    "track octane cng cost bangladesh",
-    "car annual ownership cost bd",
+    "track fuel cost",
+    "annual car ownership cost",
     "vehicle fleet expense tracker",
   ],
   alternates: {
     canonical: "/car-expense-tracker",
   },
   openGraph: {
-    title: "Car Expense & Maintenance Cost Tracker | MotoCare Bangladesh",
+    title: "Car Expense & Maintenance Cost Tracker | MotoCare",
     description:
-      "Monitor the true total cost of ownership for your private car or company fleet in Bangladesh.",
+      "Monitor the true total cost of ownership for your private car or company fleet.",
     url: "/car-expense-tracker",
   },
 };
@@ -38,17 +38,17 @@ export default function CarExpenseTrackerPage() {
     <SeoLandingPage
       place="parking"
       badge="Total Cost of Ownership"
-      h1Title="The Ultimate Private Car Expense &amp; Maintenance Tracker in BD"
-      subtitle="Gain complete visibility into your true car operating costs. Track Octane, CNG, workshop repairs, tolls, driver salaries, and BRTA renewals in BDT."
-      heroHighlight="Visual expense categorization charts and monthly cost breakdown in Taka (৳)"
-      featuresTitle="Every Vehicle Taka Accounted For"
-      featuresSubtitle="From daily office commutes to long highway road trips, understand where every Rupee and Taka goes."
+      h1Title="The Ultimate Private Car Expense &amp; Maintenance Tracker"
+      subtitle="Gain complete visibility into your true car operating costs. Track fuel, workshop repairs, tolls, driver salaries, and document renewals in your own currency."
+      heroHighlight="Visual expense categorization charts and monthly cost breakdown"
+      featuresTitle="Every Expense Accounted For"
+      featuresSubtitle="From daily office commutes to long highway road trips, understand where your money goes."
       features={[
         {
           icon: <Car className="w-6 h-6" />,
-          title: "Dual Fuel Tracking: Octane &amp; CNG",
+          title: "Dual Fuel Tracking: Petrol &amp; CNG",
           description:
-            "Effortlessly log both CNG cubic meters and Octane liters for converted or factory bi-fuel sedans and SUVs.",
+            "Effortlessly log both CNG cubic meters and petrol liters for converted or factory bi-fuel sedans and SUVs.",
           tag: "Bi-Fuel Support",
         },
         {
@@ -60,7 +60,7 @@ export default function CarExpenseTrackerPage() {
         },
         {
           icon: <Wallet className="w-6 h-6" />,
-          title: "True Cost Per KM (৳/km)",
+          title: "True Cost Per KM",
           description:
             "Calculate your car's true cost per kilometer including fuel consumption, maintenance wear-and-tear, and paperwork fees.",
           tag: "Financial Clarity",
@@ -84,14 +84,14 @@ export default function CarExpenseTrackerPage() {
             "Track AC-on vs AC-off fuel variations and highway vs city efficiency to adopt smarter, fuel-saving driving habits.",
         },
       ]}
-      bangladeshContext={{
-        title: "Managing Escalating Car Costs in Bangladesh Cities",
+      roadContext={{
+        title: "Managing the Rising Cost of Owning a Car",
         subtitle:
-          "Owning a car in Bangladesh entails significant recurring expenditures beyond initial purchase price:",
+          "Owning a car means significant recurring expenditures beyond initial purchase price:",
         points: [
           {
             title: "Toll & Expressway Charges",
-            desc: "Daily commuting on the Dhaka Elevated Expressway or Padma Bridge adds substantial monthly transit costs tracked within MotoCare.",
+            desc: "Daily commuting on toll roads and bridges adds substantial monthly costs, all tracked within MotoCare.",
           },
           {
             title: "Engine Sludge from Stop-and-Go Heat",
@@ -99,7 +99,7 @@ export default function CarExpenseTrackerPage() {
           },
           {
             title: "Suspension Maintenance on Rough Surfaces",
-            desc: "Potholes and monsoon road degradation wear shock absorbers, tie rod ends, and ball joints requiring systematic inspection logs.",
+            desc: "Potholes and broken roads wear shock absorbers, tie rod ends, and ball joints requiring systematic inspection logs.",
           },
           {
             title: "Driver Salary & Petty Cash Tracking",
@@ -116,7 +116,7 @@ export default function CarExpenseTrackerPage() {
         {
           question: "How do I calculate cost per kilometer for my car?",
           answer:
-            "MotoCare divides your total logged expenses (fuel + repairs + consumables) by total kilometers traveled, giving an accurate cost-per-kilometer figure in BDT.",
+            "MotoCare divides your total logged expenses (fuel + repairs + consumables) by total kilometers traveled, giving an accurate cost-per-kilometer figure in your currency.",
         },
         {
           question: "Can I export my car expense records to Excel or PDF?",
@@ -128,12 +128,12 @@ export default function CarExpenseTrackerPage() {
         {
           title: "Fuel & Mileage Tracker",
           href: "/fuel-mileage-tracker",
-          desc: "Calculate octane and CNG consumption with real-time mileage stats.",
+          desc: "Calculate petrol and CNG consumption with real-time mileage stats.",
         },
         {
-          title: "BRTA Tax & Fitness Reminder",
+          title: "Tax & Insurance Reminder",
           href: "/tax-insurance-fitness-reminder",
-          desc: "Avoid hefty BRTA fines with automated tax token and fitness expiration alerts.",
+          desc: "Avoid fines with automated road tax, inspection and insurance alerts.",
         },
         {
           title: "Vehicle Service History Log",

@@ -22,13 +22,13 @@ export const motocareSoftwareAppSchema = {
   applicationCategory: "UtilityApplication",
   applicationSubCategory: "Vehicle Management, Fuel & Mileage Tracker",
   description:
-    "The all-in-one vehicle care and fuel management app for motorcycle and car owners in Bangladesh. Track fuel logs, mileage (km/L), engine oil service intervals, and BRTA tax token/fitness renewal deadlines.",
+    "The all-in-one vehicle care and fuel management app for motorcycle and car owners worldwide. Track fuel logs, mileage (km/L), engine oil service intervals, and road tax, inspection and insurance renewal dates.",
   image: "https://motocare.appstick.com.bd/logo.png",
   url: "https://motocare.appstick.com.bd",
   offers: {
     "@type": "Offer",
     price: "0",
-    priceCurrency: "BDT",
+    priceCurrency: "USD",
     availability: "https://schema.org/InStock",
   },
   author: {
@@ -39,9 +39,9 @@ export const motocareSoftwareAppSchema = {
   installUrl:
     "https://play.google.com/store/apps/details?id=com.appstick.motocare.motocare",
   featureList: [
-    "Fuel & Mileage Tracking with BDT cost per kilometer",
+    "Fuel & Mileage Tracking with cost per kilometer in your own currency",
     "Smart Engine Oil & Filter Change Periodic Reminders",
-    "Bangladesh BRTA Tax Token, Fitness & Insurance Expiry Tracker",
+    "Road Tax, Inspection & Insurance Expiry Tracker",
     "Complete Vehicle Service History and Maintenance Digital Logbook",
     "Real-time expense reports with visual charts and analytics",
   ],
@@ -62,8 +62,8 @@ export const motocareOrganizationSchema = {
     "@type": "ContactPoint",
     telephone: "+8801404049797",
     contactType: "customer support",
-    areaServed: "BD",
-    availableLanguage: ["English", "Bengali"],
+    areaServed: "Worldwide",
+    availableLanguage: ["English"],
   },
   sameAs: [
     "https://play.google.com/store/apps/details?id=com.appstick.motocare.motocare",

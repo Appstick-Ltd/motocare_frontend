@@ -29,7 +29,7 @@ export interface SeoLandingPageProps {
   featuresTitle?: string;
   featuresSubtitle?: string;
   features: FeatureCard[];
-  bangladeshContext: {
+  roadContext: {
     title: string;
     subtitle: string;
     points: { title: string; desc: string }[];
@@ -41,7 +41,7 @@ export interface SeoLandingPageProps {
 
 const HEADING =
   "font-display text-[clamp(2.5rem,4.4vw,4rem)] leading-[1.03] tracking-[-0.01em] text-balance";
-const TRUST = ["100% Free to Use", "Bangladesh Currency (BDT ৳)", "Cloud Automatic Sync"];
+const TRUST = ["100% Free to Use", "Works in Your Currency", "Cloud Automatic Sync"];
 
 export function SeoLandingPage({
   place,
@@ -50,9 +50,9 @@ export function SeoLandingPage({
   subtitle,
   heroHighlight,
   featuresTitle = "Why Vehicle Owners Rely on MotoCare",
-  featuresSubtitle = "Engineered specifically to solve real-world daily challenges faced by Bangladeshi riders and car owners.",
+  featuresSubtitle = "Engineered specifically to solve real-world daily challenges that riders and car owners face everywhere.",
   features,
-  bangladeshContext,
+  roadContext,
   faqs,
   relatedPages,
   children,
@@ -129,14 +129,14 @@ export function SeoLandingPage({
       <section className="bg-[linear-gradient(100deg,#0f1938,#26376b)] py-20 text-white md:py-28">
         <div className="landing-wrap grid gap-12 lg:grid-cols-[1fr_1.45fr] lg:gap-20">
           <div>
-            <Sign amber>Bangladesh Local Road Context</Sign>
-            <h2 className={`mt-5 ${HEADING}`}>{bangladeshContext.title}</h2>
+            <Sign amber>Out on Real Roads</Sign>
+            <h2 className={`mt-5 ${HEADING}`}>{roadContext.title}</h2>
             <p className="mt-5 text-base leading-relaxed text-[#c9d1e6] md:text-lg">
-              {bangladeshContext.subtitle}
+              {roadContext.subtitle}
             </p>
           </div>
           <dl className="grid content-start gap-x-10 gap-y-9 sm:grid-cols-2">
-            {bangladeshContext.points.map(({ title, desc }) => (
+            {roadContext.points.map(({ title, desc }) => (
               <div key={title} className="border-t border-[#3d4d80] pt-6">
                 <dt className="text-lg font-semibold leading-snug text-(--glow)">{title}</dt>
                 <dd className="mt-2 leading-relaxed text-[#c9d1e6]">{desc}</dd>
@@ -151,7 +151,7 @@ export function SeoLandingPage({
           <div>
             <h2 className={HEADING}>Frequently Asked Questions</h2>
             <p className="mt-4 text-base leading-relaxed text-(--soft) md:text-lg">
-              Everything you need to know about vehicle tracking with MotoCare in Bangladesh.
+              Everything you need to know about vehicle tracking with MotoCare.
             </p>
           </div>
           <div>
@@ -198,7 +198,7 @@ export function SeoLandingPage({
 
       <AppBanner
         title="Start Tracking Your Vehicle with MotoCare"
-        text="Free download on Android. Take 1 minute to install and save thousands of Taka on fuel waste and unexpected engine repairs."
+        text="Free download on Android. Take 1 minute to install and save money on wasted fuel and unexpected engine repairs."
       />
     </>
   );

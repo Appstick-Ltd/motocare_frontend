@@ -11,24 +11,24 @@ import {
 import { SeoLandingPage } from "@/components/seo/SeoLandingPage";
 
 export const metadata: Metadata = {
-  title: "Vehicle Service & Engine Oil Reminder App Bangladesh | MotoCare",
+  title: "Vehicle Service & Engine Oil Reminder App | MotoCare",
   description:
     "Never miss an engine oil change, brake pad inspection, or periodic servicing. MotoCare alerts you by kilometers driven and calendar days for bikes & cars.",
   keywords: [
     "vehicle service reminder app",
-    "engine oil change reminder bd",
+    "engine oil change reminder",
     "bike periodic service alert",
     "car maintenance schedule reminder",
-    "motorcycle oil change interval bangladesh",
+    "motorcycle oil change interval",
     "vehicle maintenance tracker",
   ],
   alternates: {
     canonical: "/vehicle-service-reminder",
   },
   openGraph: {
-    title: "Vehicle Service & Engine Oil Reminder App | MotoCare BD",
+    title: "Vehicle Service & Engine Oil Reminder App | MotoCare",
     description:
-      "Automated mileage & date-based maintenance reminders for motorcycle and car owners in Bangladesh.",
+      "Automated mileage & date-based maintenance reminders for motorcycle and car owners.",
     url: "/vehicle-service-reminder",
   },
 };
@@ -84,18 +84,18 @@ export default function VehicleServiceReminderPage() {
             "When service is done, tap 'Completed'. Enter costs, notes, and mechanic name. MotoCare automatically schedules the next cycle.",
         },
       ]}
-      bangladeshContext={{
-        title: "Why Regular Service Intervals Matter on Bangladesh Roads",
+      roadContext={{
+        title: "Why Regular Service Intervals Matter",
         subtitle:
-          "High ambient temperatures exceeding 38°C in summer, humid monsoons, and extreme airborne dust drastically reduce oil lubricity:",
+          "Summer heat above 38°C, wet seasons, and airborne dust all shorten the life of oil and parts:",
         points: [
           {
             title: "Stop-and-Go Engine Heat",
-            desc: "Idling for 45 minutes in Dhaka traffic causes air-cooled motorcycle engines to overheat, burning oil viscosity faster than highway cruising.",
+            desc: "Idling for 45 minutes in city traffic causes air-cooled motorcycle engines to overheat, burning oil viscosity faster than highway cruising.",
           },
           {
-            title: "Monsoon Water Contamination",
-            desc: "Waterlogging during monsoon rains often contaminates drive chains, wheel bearings, and suspension seals requiring periodic inspection.",
+            title: "Rain and Flood Water",
+            desc: "Riding through standing water often contaminates drive chains, wheel bearings, and suspension seals requiring periodic inspection.",
           },
           {
             title: "Clogged Air Filters from Construction Dust",
@@ -131,14 +131,14 @@ export default function VehicleServiceReminderPage() {
           desc: "Track every fill-up and discover how regular oil changes improve your mileage.",
         },
         {
-          title: "BRTA Renewal Reminder",
+          title: "Document Renewal Reminder",
           href: "/tax-insurance-fitness-reminder",
-          desc: "Track tax token, fitness, and insurance renewal dates alongside your service log.",
+          desc: "Track road tax, inspection, and insurance renewal dates alongside your service log.",
         },
         {
-          title: "Bike Maintenance Schedule BD",
-          href: "/bike-maintenance-schedule-bangladesh",
-          desc: "Full periodic maintenance checklist customized for Bangladesh road conditions.",
+          title: "Bike Maintenance Schedule",
+          href: "/bike-maintenance-schedule",
+          desc: "Full periodic maintenance checklist by kilometer and by season.",
         },
       ]}
     />

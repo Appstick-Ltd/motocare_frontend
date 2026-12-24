@@ -7,7 +7,7 @@ const display = localFont({
   variable: "--font-display",
 });
 
-// Only the taka sign, which neither Barlow Condensed nor Inter has.
+// Only the taka sign, for the revenue figures of the admin panel.
 const taka = localFont({
   src: "./fonts/HindSiliguri-Taka.woff2",
   weight: "100 900",

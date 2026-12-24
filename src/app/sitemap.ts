@@ -50,7 +50,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     },
     {
-      url: `${baseUrl}/bike-maintenance-schedule-bangladesh`,
+      url: `${baseUrl}/bike-maintenance-schedule`,
       lastModified: now,
       changeFrequency: "monthly",
       priority: 0.8,

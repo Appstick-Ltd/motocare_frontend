@@ -27,7 +27,7 @@ export const MOMENTS = [
     title: "You fill the tank",
     text: "Type the litres and the price. Mileage and cost per kilometre are worked out for you.",
     screen: "fuel",
-    alt: "Add Fuel Log screen: 8.2 litres at 120 taka, total 984 taka",
+    alt: "Add Fuel Log screen: 8.2 litres at $1.20, total $9.84",
   },
   {
     sign: "25,100 km",
@@ -38,10 +38,10 @@ export const MOMENTS = [
   },
   {
     sign: "25,162 km",
-    title: "You reach Jessore",
+    title: "You reach Riverside",
     text: "The route was planned with its fuel cost, and with pumps and garages along the way.",
     screen: "map",
-    alt: "Live map screen with a 62.4 km route to Jessore",
+    alt: "Live map screen with a 62.4 km route to Riverside",
   },
   {
     sign: "Month end",
@@ -54,10 +54,10 @@ export const MOMENTS = [
 
 /** The figures of the Vehicle Analytics screen above. */
 export const COSTS = [
-  { label: "Fuel", amount: 18420, colour: "#EB8D00" },
-  { label: "Servicing", amount: 4900, colour: "#3A5FC4" },
-  { label: "Maintenance", amount: 3200, colour: "#0F9B7E" },
-  { label: "Other", amount: 1480, colour: "#8691AB" },
+  { label: "Fuel", amount: 184.2, colour: "#EB8D00" },
+  { label: "Servicing", amount: 49, colour: "#3A5FC4" },
+  { label: "Maintenance", amount: 32, colour: "#0F9B7E" },
+  { label: "Other", amount: 14.8, colour: "#8691AB" },
 ];
 export const COST_DISTANCE = 2100;
 
@@ -71,7 +71,7 @@ export const AI_QUESTIONS = [
   {
     question: "Summarize my expenses for this month.",
     answer:
-      "You spent ৳28,000 over 2,100 km. Fuel took the largest part, ৳18,420, followed by servicing at ৳4,900.",
+      "You spent $280.00 over 2,100 km. Fuel took the largest part, $184.20, followed by servicing at $49.00.",
   },
   {
     question: "Show my recent service history.",
@@ -83,17 +83,17 @@ export const AI_QUESTIONS = [
 export const VEHICLES = [
   { id: "bike", name: "Bike", note: "Logged in km and km/L, with chain, tyres and oil on their own reminders." },
   { id: "car", name: "Car", note: "Logged in km and km/L, with fuel, servicing and papers side by side." },
-  { id: "cng", name: "CNG", note: "Logged in km and km/L, with every fill-up and repair in one place." },
+  { id: "cng", name: "Tuk-tuk", note: "Logged in km and km/L, with every fill-up and repair in one place." },
   { id: "bus", name: "Bus", note: "Logged in km and km/L, with running cost for each kilometre." },
   { id: "truck", name: "Truck", note: "Logged in km and km/L, with running cost for each kilometre." },
   { id: "machine", name: "Machine", note: "Generators and other machines count hours and litres per hour instead of km." },
 ];
 
 export const LOGBOOK = [
-  { date: "12 Jul 2026", km: 17900, work: "Front brake pads", cost: 4500 },
-  { date: "5 Sep 2026", km: 19850, work: "Engine oil and filter", cost: 3200 },
-  { date: "21 Oct 2026", km: 21400, work: "Wheel alignment", cost: 1200 },
-  { date: "30 Nov 2026", km: 23150, work: "Air filter", cost: 900 },
+  { date: "12 Jul 2026", km: 17900, work: "Front brake pads", cost: 45 },
+  { date: "5 Sep 2026", km: 19850, work: "Engine oil and filter", cost: 32 },
+  { date: "21 Oct 2026", km: 21400, work: "Wheel alignment", cost: 12 },
+  { date: "30 Nov 2026", km: 23150, work: "Air filter", cost: 9 },
 ];
 
 export const STEPS = [
@@ -105,8 +105,8 @@ export const STEPS = [
 
 export const GUIDES = [
   { href: "/how-to-calculate-bike-mileage", label: "Work out your mileage with the calculator" },
-  { href: "/bike-maintenance-schedule-bangladesh", label: "Bike maintenance schedule" },
-  { href: "/blog/brta-vehicle-document-renewal-guide", label: "How to renew your vehicle documents" },
+  { href: "/bike-maintenance-schedule", label: "Bike maintenance schedule" },
+  { href: "/blog/vehicle-document-renewal-guide", label: "How to renew your vehicle documents" },
   { href: "/blog/why-bike-mileage-drops-solutions", label: "Why mileage drops, and how to fix it" },
 ];
 
@@ -127,11 +127,14 @@ export const FOOTER = [
     links: [
       { href: "/blog", label: "All guides" },
       { href: "/how-to-calculate-bike-mileage", label: "Mileage calculator" },
-      { href: "/bike-maintenance-schedule-bangladesh", label: "Maintenance schedule" },
-      { href: "/blog/brta-vehicle-document-renewal-guide", label: "Document renewal" },
+      { href: "/bike-maintenance-schedule", label: "Maintenance schedule" },
+      { href: "/blog/vehicle-document-renewal-guide", label: "Document renewal" },
       { href: "/blog/why-bike-mileage-drops-solutions", label: "Why mileage drops" },
     ],
   },
 ];
 
 export const number = (value: number) => value.toLocaleString("en-US");
+/** Amounts of the samples; the app itself shows the currency its user picked. */
+export const money = (value: number) =>
+  value.toLocaleString("en-US", { style: "currency", currency: "USD" });

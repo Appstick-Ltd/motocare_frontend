@@ -11,22 +11,22 @@ import {
 import { SeoLandingPage } from "@/components/seo/SeoLandingPage";
 
 export const metadata: Metadata = {
-  title: "Bike & Car Fuel Mileage Tracker App in Bangladesh (km/L & BDT Cost)",
+  title: "Bike & Car Fuel Mileage Tracker App (km/L & Cost per km)",
   description:
-    "Accurately calculate your motorcycle and car fuel mileage (km/L) and cost per kilometer in BDT. Track petrol, octane, and CNG fill-ups with automatic consumption analytics.",
+    "Accurately calculate your motorcycle and car fuel mileage (km/L) and cost per kilometer in your own currency. Track petrol, diesel, and CNG fill-ups with automatic consumption analytics.",
   keywords: [
-    "bike mileage tracker bangladesh",
+    "bike mileage tracker",
     "motorcycle fuel mileage app",
-    "fuel cost calculator bd",
-    "petrol octane consumption tracker",
-    "calculate km per liter bangladesh",
+    "fuel cost calculator",
+    "fuel consumption tracker",
+    "calculate km per liter",
     "car mileage logbook",
   ],
   alternates: {
     canonical: "/fuel-mileage-tracker",
   },
   openGraph: {
-    title: "Bike & Car Fuel Mileage Tracker App | MotoCare Bangladesh",
+    title: "Bike & Car Fuel Mileage Tracker App | MotoCare",
     description:
       "Calculate real-world mileage and cost per kilometer. Never wonder where your fuel budget went.",
     url: "/fuel-mileage-tracker",
@@ -38,11 +38,11 @@ export default function FuelMileageTrackerPage() {
     <SeoLandingPage
       place="fuel"
       badge="Fuel &amp; Mileage Telemetry"
-      h1Title="The Smartest Bike &amp; Car Fuel Mileage Tracker in Bangladesh"
-      subtitle="Stop guessing your fuel economy. MotoCare automatically calculates real-world km/L, cost per kilometer in BDT, and notifies you when mileage drops."
-      heroHighlight="Calculated using verified full-tank telemetry for Dhaka &amp; highway traffic"
+      h1Title="The Smartest Bike &amp; Car Fuel Mileage Tracker"
+      subtitle="Stop guessing your fuel economy. MotoCare automatically calculates real-world km/L, cost per kilometer in your currency, and notifies you when mileage drops."
+      heroHighlight="Calculated using the full-tank method, in city &amp; highway traffic"
       featuresTitle="Comprehensive Fuel Log &amp; Mileage Telemetry"
-      featuresSubtitle="Designed for motorbikes, private cars, CNG hybrids, and delivery fleets in Bangladesh."
+      featuresSubtitle="Designed for motorbikes, private cars, CNG hybrids, and delivery fleets."
       features={[
         {
           icon: <Gauge className="w-6 h-6" />,
@@ -53,9 +53,9 @@ export default function FuelMileageTrackerPage() {
         },
         {
           icon: <Coins className="w-6 h-6" />,
-          title: "Cost Per Kilometer in BDT (৳)",
+          title: "Cost Per Kilometer in Your Currency",
           description:
-            "Know exactly how many Taka each kilometer costs. Compare Octane vs Petrol efficiency across city vs highway rides.",
+            "Know exactly what each kilometer costs. Compare premium vs regular fuel efficiency across city vs highway rides.",
           tag: "Expense Tracking",
         },
         {
@@ -73,7 +73,7 @@ export default function FuelMileageTrackerPage() {
         },
         {
           icon: <Fuel className="w-6 h-6" />,
-          title: "Multi-Fuel Support: Octane, Petrol, CNG",
+          title: "Multi-Fuel Support: Petrol, Diesel, CNG",
           description:
             "Seamlessly track motorcycles, hybrid cars, and dual-fuel vehicles with accurate metrics tailored for each fuel type.",
         },
@@ -81,21 +81,21 @@ export default function FuelMileageTrackerPage() {
           icon: <AlertTriangle className="w-6 h-6" />,
           title: "Bad Fuel & Station Comparison",
           description:
-            "Identify which filling stations deliver better quality fuel by tracking mileage variations across different pumps in BD.",
+            "Identify which filling stations deliver better quality fuel by tracking mileage variations across different pumps.",
         },
       ]}
-      bangladeshContext={{
-        title: "Overcoming Fuel Inefficiencies on Bangladesh Roads",
+      roadContext={{
+        title: "Overcoming Fuel Waste in Everyday Driving",
         subtitle:
-          "Daily city traffic in Dhaka, Chittagong, and Rajshahi imposes severe stress on your engine. Here is how MotoCare keeps fuel costs under control:",
+          "Daily city traffic puts severe stress on any engine. Here is how MotoCare keeps fuel costs under control:",
         points: [
           {
             title: "Idling & Traffic Jam Factor",
-            desc: "Prolonged idling in Dhaka gridlocks consumes fuel with zero mileage gains. MotoCare isolates city commute logs from highway trips.",
+            desc: "Prolonged idling in gridlock consumes fuel with zero mileage gains. MotoCare isolates city commute logs from highway trips.",
           },
           {
-            title: "Octane vs Petrol Pricing",
-            desc: "With fluctuating fuel tariffs, tracking BDT cost per kilometer helps you identify whether premium Octane pays off in mileage.",
+            title: "Premium vs Regular Pricing",
+            desc: "With fluctuating fuel prices, tracking cost per kilometer helps you see whether premium fuel pays off in mileage.",
           },
           {
             title: "Tire Pressure Impact",
@@ -126,7 +126,7 @@ export default function FuelMileageTrackerPage() {
         {
           question: "Is MotoCare really 100% free?",
           answer:
-            "Yes, the core vehicle management, fuel tracking, and service reminder features are completely free to use for individual vehicle owners in Bangladesh.",
+            "Yes, the core vehicle management, fuel tracking, and service reminder features are completely free to use for individual vehicle owners.",
         },
       ]}
       relatedPages={[
@@ -141,7 +141,7 @@ export default function FuelMileageTrackerPage() {
           desc: "Set automatic engine oil change reminders based on your logged kilometers.",
         },
         {
-          title: "Motorcycle Care App BD",
+          title: "Motorcycle Care App",
           href: "/motorcycle-maintenance-app",
           desc: "Comprehensive maintenance tracking for Yamaha, Honda, Suzuki, TVS & Bajaj.",
         },

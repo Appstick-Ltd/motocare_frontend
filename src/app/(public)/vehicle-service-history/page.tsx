@@ -13,14 +13,14 @@ import { SeoLandingPage } from "@/components/seo/SeoLandingPage";
 export const metadata: Metadata = {
   title: "Vehicle Service History & Digital Maintenance Logbook | MotoCare",
   description:
-    "Build a permanent digital service record for your motorcycle or car. Preserve invoices, mechanic notes, and maintenance logs to boost resale value in Bangladesh.",
+    "Build a permanent digital service record for your motorcycle or car. Preserve invoices, mechanic notes, and maintenance logs to boost resale value.",
   keywords: [
     "vehicle service history app",
-    "digital vehicle logbook bangladesh",
+    "digital vehicle logbook",
     "car maintenance records online",
     "bike service history tracker",
-    "proof of vehicle maintenance bd",
-    "car resale value boost service log",
+    "proof of vehicle maintenance",
+    "car resale value service log",
   ],
   alternates: {
     canonical: "/vehicle-service-history",
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Vehicle Service History & Digital Logbook | MotoCare",
     description:
-      "A complete digital portfolio of every repair, oil change, and parts replacement for your vehicle in Bangladesh.",
+      "A complete digital portfolio of every repair, oil change, and parts replacement for your vehicle.",
     url: "/vehicle-service-history",
   },
 };
@@ -38,7 +38,7 @@ export default function VehicleServiceHistoryPage() {
     <SeoLandingPage
       place="garage"
       badge="Digital Vehicle Logbook"
-      h1Title="Permanent Digital Service History for Bikes &amp; Cars in Bangladesh"
+      h1Title="Permanent Digital Service History for Bikes &amp; Cars"
       subtitle="Say goodbye to lost paper service booklets and forgotten mechanic receipts. MotoCare organizes every oil change, brake replacement, and workshop visit into a clean digital portfolio."
       heroHighlight="Proven to increase vehicle resale value by up to 15-20% through verifiable maintenance records"
       featuresTitle="A Complete Life-Cycle Record for Every Vehicle"
@@ -55,7 +55,7 @@ export default function VehicleServiceHistoryPage() {
           icon: <Award className="w-6 h-6" />,
           title: "Maximize Resale Value",
           description:
-            "Buyers in Bangladesh often doubt used vehicle odometer readings. A verified MotoCare service history builds trust and commands top market value.",
+            "Buyers often doubt used vehicle odometer readings. A verified MotoCare service history builds trust and commands top market value.",
           tag: "High Resale Value",
         },
         {
@@ -84,18 +84,18 @@ export default function VehicleServiceHistoryPage() {
             "Show your phone screen directly to your motorcycle mechanic or auto electrician so they instantly understand your vehicle's recent repairs.",
         },
       ]}
-      bangladeshContext={{
-        title: "Why Paper Logbooks Fail in Bangladesh",
+      roadContext={{
+        title: "Why Paper Logbooks Fail",
         subtitle:
           "Traditional vehicle paperwork suffers from humidity, loss, and mechanic inconsistency:",
         points: [
           {
             title: "Physical Paper Damage",
-            desc: "Paper service books kept under motorcycle seats or glove boxes get wet, torn, or misplaced during rainy monsoons.",
+            desc: "Paper service books kept under motorcycle seats or glove boxes get wet, torn, or misplaced in the rainy season.",
           },
           {
             title: "Multiple Workshop Visits",
-            desc: "Owners frequently visit different local garages in Dhaka, Bogura, or Sylhet without standard recordkeeping.",
+            desc: "Owners frequently visit different local garages, at home and on trips, without standard recordkeeping.",
           },
           {
             title: "Used Market Odometer Fraud",
@@ -133,12 +133,12 @@ export default function VehicleServiceHistoryPage() {
         {
           title: "Car Expense Tracker",
           href: "/car-expense-tracker",
-          desc: "Track total ownership costs, parts invoices, and fuel in BDT.",
+          desc: "Track total ownership costs, parts invoices, and fuel in your currency.",
         },
         {
           title: "Motorcycle Maintenance App",
           href: "/motorcycle-maintenance-app",
-          desc: "Tailored bike maintenance logbook for Bangladeshi riders.",
+          desc: "Tailored bike maintenance logbook for every rider.",
         },
       ]}
     />

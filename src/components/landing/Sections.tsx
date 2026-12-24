@@ -18,6 +18,7 @@ import {
   LOGBOOK,
   STEPS,
   VEHICLES,
+  money,
   number,
 } from "./content";
 import { PlayButton } from "./parts";
@@ -38,14 +39,14 @@ function Amount({ amount, className = "" }: { amount: number; className?: string
       duration: 1.2,
       ease: EASE,
       onUpdate: (v) => {
-        if (ref.current) ref.current.textContent = `৳${number(Math.round(v))}`;
+        if (ref.current) ref.current.textContent = money(v);
       },
     });
     return () => controls.stop();
   }, [seen, amount, calm]);
   return (
     <span ref={ref} className={`font-display tabular-nums ${className}`}>
-      ৳{number(amount)}
+      {money(amount)}
     </span>
   );
 }
@@ -62,7 +63,7 @@ export function Costs() {
           <Amount amount={total} className="text-[clamp(2.7rem,5vw,4.5rem)] leading-none" />
         </div>
         <p className="mt-3 text-base text-(--soft) md:text-lg">
-          ৳{(total / COST_DISTANCE).toFixed(2)} for every kilometre. Sample figures
+          {money(total / COST_DISTANCE)} for every kilometre. Sample figures
           from one Toyota Camry.
         </p>
         {/* Watched from outside: a clipped bar would never count as visible. */}
@@ -85,7 +86,7 @@ export function Costs() {
                 <span className="size-3.5 rounded-[3px]" style={{ background: colour }} />
                 {label}
               </dt>
-              <dd className="font-display text-3xl sm:mt-1">৳{number(amount)}</dd>
+              <dd className="font-display text-3xl sm:mt-1">{money(amount)}</dd>
               <dd className="ml-auto text-(--soft)">{Math.round((amount / total) * 100)}%</dd>
             </div>
           ))}
@@ -175,7 +176,7 @@ export function ServiceHistory() {
             odometer reading. When you sell, the whole record is there to show.
           </p>
           <p className="mt-5 text-base leading-relaxed text-[#c9d1e6] md:text-lg">
-            Registration, tax token, insurance and fitness papers can be kept with
+            Registration, road tax, insurance and inspection papers can be kept with
             it, with a reminder before each one expires.
           </p>
         </div>
@@ -212,7 +213,7 @@ export function ServiceHistory() {
                       {number(km)} km on {date}
                     </span>
                   </td>
-                  <td className={`${cell} font-display text-right text-xl`}>৳{number(cost)}</td>
+                  <td className={`${cell} font-display text-right text-xl`}>{money(cost)}</td>
                 </tr>
               ))}
             </tbody>

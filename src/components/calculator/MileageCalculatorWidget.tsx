@@ -72,7 +72,7 @@ function Counter({ value }: { value: string }) {
 export function MileageCalculatorWidget() {
   const [distance, setDistance] = useState("150");
   const [fuelLiters, setFuelLiters] = useState("3.75");
-  const [fuelCost, setFuelCost] = useState("500");
+  const [fuelCost, setFuelCost] = useState("4.50");
 
   const distNum = parseFloat(distance) || 0;
   const fuelNum = parseFloat(fuelLiters) || 0;
@@ -80,7 +80,7 @@ export function MileageCalculatorWidget() {
 
   const mileageKmpl = fuelNum > 0 && distNum > 0 ? (distNum / fuelNum).toFixed(1) : "0.0";
   const costPerKm = distNum > 0 && costNum > 0 ? (costNum / distNum).toFixed(2) : "0.00";
-  const costPerLiter = fuelNum > 0 && costNum > 0 ? (costNum / fuelNum).toFixed(1) : "0.0";
+  const costPerLiter = fuelNum > 0 && costNum > 0 ? (costNum / fuelNum).toFixed(2) : "0.00";
 
   const handleReset = () => {
     setDistance("");
@@ -127,9 +127,9 @@ export function MileageCalculatorWidget() {
           />
           <Field
             id="calc-cost"
-            label="Total Cost in BDT (৳ Taka)"
-            unit="BDT ৳"
-            placeholder="e.g. 500"
+            label="Total Cost (Your Currency)"
+            unit="Cost"
+            placeholder="e.g. 4.50"
             value={fuelCost}
             onChange={setFuelCost}
           />
@@ -145,8 +145,8 @@ export function MileageCalculatorWidget() {
           </p>
           <dl className="mt-9">
             {[
-              ["Cost per Kilometer", `৳${costPerKm} / km`],
-              ["Calculated Fuel Rate", `৳${costPerLiter} / L`],
+              ["Cost per Kilometer", `${costPerKm} / km`],
+              ["Calculated Fuel Rate", `${costPerLiter} / L`],
             ].map(([label, figure]) => (
               <div
                 key={label}

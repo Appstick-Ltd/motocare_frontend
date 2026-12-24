@@ -7,7 +7,7 @@ import { PLACES, type Place } from "./places";
 export const PLACE_OF: Record<BlogPost["category"], Place> = {
   Mileage: "fuel",
   Maintenance: "garage",
-  "BRTA & Legal": "town",
+  Documents: "town",
   "Cost Saving": "parking",
 };
 

@@ -11,24 +11,24 @@ import {
 import { SeoLandingPage } from "@/components/seo/SeoLandingPage";
 
 export const metadata: Metadata = {
-  title: "BRTA Tax Token, Fitness & Insurance Renewal Reminder App | MotoCare",
+  title: "Road Tax, Inspection & Insurance Renewal Reminder App | MotoCare",
   description:
-    "Avoid heavy traffic police fines in Bangladesh. Track BRTA Tax Token, Fitness Certificate, Route Permit, and Vehicle Insurance expiration dates with automated alerts.",
+    "Avoid fines for expired vehicle papers. Track the expiry dates of your road tax, inspection certificate, permits, and vehicle insurance with automated alerts.",
   keywords: [
-    "brta tax token reminder app",
-    "vehicle fitness renewal tracker bangladesh",
-    "bike tax token expiry alert",
-    "car insurance expiry reminder bd",
-    "avoid traffic police fine bangladesh",
-    "brta document management app",
+    "road tax reminder app",
+    "vehicle inspection reminder",
+    "vehicle document expiry tracker",
+    "car insurance expiry reminder",
+    "motorcycle insurance renewal alert",
+    "vehicle document management app",
   ],
   alternates: {
     canonical: "/tax-insurance-fitness-reminder",
   },
   openGraph: {
-    title: "BRTA Tax Token, Fitness & Insurance Expiry Tracker | MotoCare",
+    title: "Road Tax, Inspection & Insurance Expiry Tracker | MotoCare",
     description:
-      "Automated deadline alerts for Tax Token, Fitness, and Insurance for bikes & cars in Bangladesh.",
+      "Automated deadline alerts for the road tax, inspection, and insurance of your bikes & cars.",
     url: "/tax-insurance-fitness-reminder",
   },
 };
@@ -37,73 +37,73 @@ export default function TaxInsuranceFitnessReminderPage() {
   return (
     <SeoLandingPage
       place="town"
-      badge="BRTA Compliance &amp; Legal Guard"
-      h1Title="Never Face a Traffic Fine for Expired BRTA Tax Token or Fitness"
-      subtitle="Track your Bangladesh Road Transport Authority (BRTA) documents effortlessly. Receive automatic notifications 30 days, 15 days, and 7 days before Tax Token, Fitness, or Insurance expiration."
-      heroHighlight="Save thousands of Taka in Road Transport Act 2018 non-compliance penalties"
+      badge="Documents &amp; Renewals"
+      h1Title="Never Face a Fine for Expired Road Tax or Insurance"
+      subtitle="Track the papers of every vehicle you own. Receive automatic notifications 30 days, 15 days, and 7 days before your road tax, inspection, or insurance expires."
+      heroHighlight="Avoid the fines and late fees that come with expired papers"
       featuresTitle="Comprehensive Document Renewal Tracking"
-      featuresSubtitle="Designed according to Bangladesh traffic regulations for private cars, motorbikes, microbuses, and commercial fleets."
+      featuresSubtitle="Made for private cars, motorbikes, vans, and commercial fleets, whatever the rules are where you drive."
       features={[
         {
           icon: <Calendar className="w-6 h-6" />,
-          title: "BRTA Tax Token Expiration Alert",
+          title: "Road Tax Expiration Alert",
           description:
-            "Set your 1-year, 2-year, or 10-year motorcycle tax token expiration date. Get early advance alerts so you can visit the bank or pay via bsp.brta.gov.bd on time.",
+            "Set the date your road tax runs out, whether you renew it every year or less often. Get early alerts so you can pay on time.",
           tag: "Zero Penalties",
         },
         {
           icon: <ShieldAlert className="w-6 h-6" />,
-          title: "Vehicle Fitness Certificate Tracker",
+          title: "Vehicle Inspection Tracker",
           description:
-            "Fitness renewal requires physical vehicle inspection at BRTA circles. MotoCare alerts you early so you can schedule maintenance before testing.",
+            "Many places require a regular safety or emissions test. MotoCare alerts you early so you can schedule maintenance before the inspection.",
           tag: "Inspection Alert",
         },
         {
           icon: <FileCheck className="w-6 h-6" />,
           title: "Third-Party & Comprehensive Insurance",
           description:
-            "Keep your motor vehicle insurance policy active with timely expiration reminders, preventing legal vulnerability during accidental claims.",
+            "Keep your vehicle insurance policy active with timely expiration reminders, so you are never without cover when you need to make a claim.",
           tag: "Financial Protection",
         },
         {
           icon: <AlertOctagon className="w-6 h-6" />,
-          title: "Commercial Route Permit Reminders",
+          title: "Commercial Permit Reminders",
           description:
-            "Essential for microbuses, pickups, and commercial trucks navigating inter-district routes under strict BRTA jurisdiction.",
+            "Essential for vans, pickups, buses, and trucks that need a permit to carry goods or passengers.",
         },
         {
           icon: <Clock className="w-6 h-6" />,
-          title: "Grace Period Countdown",
+          title: "Deadline Countdown",
           description:
-            "Real-time countdown shows exactly how many days remain until your paper deadline, preventing last-minute rush and delayed banking penalties.",
+            "A countdown shows exactly how many days remain until each deadline, preventing the last-minute rush and late fees.",
         },
         {
           icon: <CheckCircle2 className="w-6 h-6" />,
           title: "Document Photo Backup",
           description:
-            "Store high-resolution snapshots of your Smart Card, Tax Token, and Insurance inside MotoCare for quick reference when pulled over.",
+            "Store clear photos of your registration, road tax, and insurance inside MotoCare for quick reference when you need them.",
         },
       ]}
-      bangladeshContext={{
-        title: "Navigating Bangladesh Road Transport Law 2018 Penalties",
+      roadContext={{
+        title: "What Expired Papers Can Cost You",
         subtitle:
-          "Under the amended Road Transport Act 2018, operating vehicles with expired paperwork attracts stringent legal consequences:",
+          "The rules differ from country to country, but driving with expired papers tends to lead to the same four problems:",
         points: [
           {
-            title: "Hefty Monetary Fines",
-            desc: "Driving with an expired tax token or fitness certificate can lead to immediate traffic cases and fines ranging from ৳2,000 to ৳10,000+.",
+            title: "Fines",
+            desc: "Driving without valid road tax, inspection, or insurance can lead to a fine on the spot or in the post.",
           },
           {
             title: "Vehicle Impoundment Risk",
-            desc: "Serious delays in document renewal give traffic authorities legal grounds to impound vehicles, leading to tedious recovery hassles.",
+            desc: "In many places the authorities may impound a vehicle whose papers have expired, and getting it back takes time and money.",
           },
           {
-            title: "Banking & BSP System Delays",
-            desc: "Last-minute payment during bank closing hours or server congestion can push you past your deadline. Early reminders eliminate stress.",
+            title: "Payment Delays",
+            desc: "Offices close, websites go down, and payments take days to clear. Early reminders keep a slow system from pushing you past your deadline.",
           },
           {
-            title: "Insurance Claim Rejection",
-            desc: "If an accident occurs while your tax token or fitness certificate is expired, insurance firms in Bangladesh will reject claim settlements.",
+            title: "Insurance Claim Trouble",
+            desc: "An insurer may reduce or reject a claim if your papers were not valid on the day of the accident. Check the terms of your policy.",
           },
         ],
       }}
@@ -111,15 +111,15 @@ export default function TaxInsuranceFitnessReminderPage() {
         {
           question: "How far in advance does MotoCare alert me before document expiry?",
           answer:
-            "MotoCare sends notifications 30 days, 15 days, 7 days, and 1 day before your document expires, giving you plenty of time to clear bank fees and renew your certificates.",
+            "MotoCare sends notifications 30 days, 15 days, 7 days, and 1 day before your document expires, giving you plenty of time to pay the fees and renew your certificates.",
         },
         {
-          question: "Do personal motorcycles need yearly fitness renewal in Bangladesh?",
+          question: "Which documents does my motorcycle or car need?",
           answer:
-            "Under BRTA rules, personal motorcycles do not require annual fitness certificate renewals, but Tax Token renewal is mandatory (every 1 or 2 years depending on registration). Private cars and commercial vehicles require regular fitness renewal.",
+            "That depends on where the vehicle is registered. Most owners need a registration, road tax, and insurance, and many also need a regular inspection. Check the list with your local vehicle authority, then add each expiry date to MotoCare.",
         },
         {
-          question: "Can I store multiple vehicles' BRTA documents?",
+          question: "Can I store the documents of several vehicles?",
           answer:
             "Yes! You can manage document expiration dates for your entire family's bikes and cars or company transport fleet in one place.",
         },
@@ -133,12 +133,12 @@ export default function TaxInsuranceFitnessReminderPage() {
         {
           title: "Car Expense Tracker",
           href: "/car-expense-tracker",
-          desc: "Track renewal fee payments, fuel, and workshop expenses in BDT.",
+          desc: "Track renewal fee payments, fuel, and workshop expenses in your currency.",
         },
         {
-          title: "BRTA Document Renewal Guide",
-          href: "/blog/brta-vehicle-document-renewal-guide",
-          desc: "Step-by-step tutorial on renewing BRTA tax tokens and fitness certificates.",
+          title: "Vehicle Document Renewal Guide",
+          href: "/blog/vehicle-document-renewal-guide",
+          desc: "Step-by-step guide to renewing your road tax, inspection, and insurance on time.",
         },
       ]}
     />
