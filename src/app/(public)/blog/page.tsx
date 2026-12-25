@@ -4,7 +4,7 @@ import { GuideCard } from "@/components/site/GuideCard";
 import { blogPosts } from "@/data/blogPosts";
 
 export const metadata: Metadata = {
-  title: "Vehicle Care & Maintenance Guides | MotoCare Blog",
+  title: "Vehicle Care & Maintenance Guides",
   description:
     "Expert maintenance tips, bike mileage calculations, document renewal guides, and vehicle cost-saving strategies for riders and drivers everywhere.",
   keywords: [

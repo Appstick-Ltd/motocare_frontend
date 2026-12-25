@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { RotateCcw } from "lucide-react";
-import { PlayButton } from "@/components/landing/parts";
+import { Counter, PlayButton } from "@/components/landing/parts";
 
 interface FieldProps {
   id: string;
@@ -42,30 +42,6 @@ function Field({ id, label, unit, hint, placeholder, value, onChange }: FieldPro
         </p>
       )}
     </div>
-  );
-}
-
-/** The figure on the drums of a counter, as in the app. */
-function Counter({ value }: { value: string }) {
-  return (
-    <span className="font-display flex gap-1 text-[clamp(3rem,5vw,4.4rem)] leading-none">
-      <span className="sr-only">{value}</span>
-      {[...value].map((digit, i) =>
-        digit === "." ? (
-          <span key={i} aria-hidden className="self-end">
-            .
-          </span>
-        ) : (
-          <span
-            key={i}
-            aria-hidden
-            className="grid h-[1.24em] w-[0.72em] place-items-center rounded-[0.12em] bg-[linear-gradient(#dfe5f1,#fff_50%,#dfe5f1)] text-(--navy)"
-          >
-            {digit}
-          </span>
-        ),
-      )}
-    </span>
   );
 }
 
@@ -140,7 +116,7 @@ export function MileageCalculatorWidget() {
         <div aria-live="polite">
           <h3 className="text-lg font-semibold">Calculated Mileage</h3>
           <p className="mt-4 flex items-end gap-3">
-            <Counter value={mileageKmpl} />
+            <Counter value={mileageKmpl} className="text-[clamp(3rem,5vw,4.4rem)]" />
             <span className="font-display text-3xl text-(--glow)">km/L</span>
           </p>
           <dl className="mt-9">

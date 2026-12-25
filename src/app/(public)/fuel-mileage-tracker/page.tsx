@@ -124,9 +124,9 @@ export default function FuelMileageTrackerPage() {
             "Yes. You can log fuel purchases at the pump even when offline. Once you connect to mobile data or Wi-Fi, your records sync automatically to your secure cloud account.",
         },
         {
-          question: "Is MotoCare really 100% free?",
+          question: "Is MotoCare free?",
           answer:
-            "Yes, the core vehicle management, fuel tracking, and service reminder features are completely free to use for individual vehicle owners.",
+            "Yes. Every feature is in the free app, which shows ads. An optional Premium subscription removes them; you see its price in your own currency before you pay.",
         },
       ]}
       relatedPages={[

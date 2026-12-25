@@ -41,7 +41,7 @@ export interface SeoLandingPageProps {
 
 const HEADING =
   "font-display text-[clamp(2.5rem,4.4vw,4rem)] leading-[1.03] tracking-[-0.01em] text-balance";
-const TRUST = ["100% Free to Use", "Works in Your Currency", "Cloud Automatic Sync"];
+const TRUST = ["Free, With Optional Premium", "Works in Your Currency", "Cloud Automatic Sync"];
 
 export function SeoLandingPage({
   place,

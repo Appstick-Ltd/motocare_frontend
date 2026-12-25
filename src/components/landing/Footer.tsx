@@ -2,49 +2,9 @@
 
 import Link from "next/link";
 import { Mail, MapPin, MessageCircle } from "lucide-react";
-import { useState } from "react";
 import { EMAIL, FOOTER, WHATSAPP } from "./content";
 import { Logo } from "./Header";
-
-/**
- * There is no mailing list behind the site yet, so this writes an email to the
- * support address instead of pretending to subscribe.
- */
-function TipsByEmail() {
-  const [email, setEmail] = useState("");
-  return (
-    <form
-      onSubmit={(e) => {
-        e.preventDefault();
-        const subject = encodeURIComponent("Service tips by email");
-        const body = encodeURIComponent(`Please send service tips to ${email.trim()}`);
-        window.location.href = `mailto:${EMAIL}?subject=${subject}&body=${body}`;
-      }}
-    >
-      <label htmlFor="tips-email" className="font-semibold">
-        Service tips by email
-      </label>
-      <div className="mt-3 flex max-w-sm rounded-[10px] bg-[#1b2850] p-1.5">
-        <input
-          id="tips-email"
-          type="email"
-          required
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          placeholder="Your email address"
-          className="min-w-0 flex-1 bg-transparent px-3 text-white placeholder:text-(--dim)"
-          suppressHydrationWarning
-        />
-        <button
-          type="submit"
-          className="h-10 cursor-pointer rounded-md bg-(--glow) px-4 text-sm font-semibold text-(--navy) transition-colors hover:bg-[#ffc56d]"
-        >
-          Subscribe
-        </button>
-      </div>
-    </form>
-  );
-}
+import { NotifyForm } from "./NotifyForm";
 
 export function Footer() {
   const link = "text-[#c9d1e6] transition-colors hover:text-white";
@@ -55,7 +15,7 @@ export function Footer() {
           <div className="col-span-2 lg:col-span-1">
             <Logo light />
             <p className="mb-9 mt-4 text-(--dim)">Smart care. Smooth ride.</p>
-            <TipsByEmail />
+            <NotifyForm dark topic="service_tips" className="max-w-sm" />
           </div>
           {FOOTER.map(({ title, links }) => (
             <nav key={title} aria-label={title}>

@@ -11,7 +11,7 @@ import {
 import { SeoLandingPage } from "@/components/seo/SeoLandingPage";
 
 export const metadata: Metadata = {
-  title: "Road Tax, Inspection & Insurance Renewal Reminder App | MotoCare",
+  title: "Road Tax, Inspection & Insurance Renewal Reminder App",
   description:
     "Avoid fines for expired vehicle papers. Track the expiry dates of your road tax, inspection certificate, permits, and vehicle insurance with automated alerts.",
   keywords: [

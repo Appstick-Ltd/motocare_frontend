@@ -11,7 +11,7 @@ import {
 import { SeoLandingPage } from "@/components/seo/SeoLandingPage";
 
 export const metadata: Metadata = {
-  title: "Motorcycle Maintenance & Care App | MotoCare",
+  title: "Motorcycle Maintenance & Care App",
   description:
     "The all-in-one bike care app for Yamaha, Honda, Suzuki, Bajaj, and TVS owners. Manage fuel logs, oil intervals, chain care, and expenses.",
   keywords: [
