@@ -11,7 +11,7 @@ import {
 import { SeoLandingPage } from "@/components/seo/SeoLandingPage";
 
 export const metadata: Metadata = {
-  title: "Vehicle Service & Engine Oil Reminder App | MotoCare",
+  title: "Vehicle Service & Engine Oil Reminder App",
   description:
     "Never miss an engine oil change, brake pad inspection, or periodic servicing. MotoCare alerts you by kilometers driven and calendar days for bikes & cars.",
   keywords: [

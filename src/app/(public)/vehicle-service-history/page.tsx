@@ -11,7 +11,7 @@ import {
 import { SeoLandingPage } from "@/components/seo/SeoLandingPage";
 
 export const metadata: Metadata = {
-  title: "Vehicle Service History & Digital Maintenance Logbook | MotoCare",
+  title: "Vehicle Service History & Digital Maintenance Logbook",
   description:
     "Build a permanent digital service record for your motorcycle or car. Preserve invoices, mechanic notes, and maintenance logs to boost resale value.",
   keywords: [

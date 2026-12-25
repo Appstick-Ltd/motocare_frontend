@@ -11,7 +11,7 @@ import {
 import { SeoLandingPage } from "@/components/seo/SeoLandingPage";
 
 export const metadata: Metadata = {
-  title: "Car Expense & Maintenance Cost Tracker | MotoCare",
+  title: "Car Expense & Maintenance Cost Tracker",
   description:
     "Track all car expenses in your own currency: fuel, workshop repairs, driver salary, tolls, parking, and insurance. Complete vehicle cost analytics.",
   keywords: [

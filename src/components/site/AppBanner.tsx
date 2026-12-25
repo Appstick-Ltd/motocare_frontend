@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { PlayButton } from "@/components/landing/parts";
+import { PlayButton, PlayRating } from "@/components/landing/parts";
 
 /** Closes a page with the way to the app. */
 export function AppBanner({ title, text }: { title: string; text: string }) {
@@ -19,6 +19,7 @@ export function AppBanner({ title, text }: { title: string; text: string }) {
         </h2>
         <p className="mt-4 max-w-md text-base leading-relaxed text-(--ink) md:text-lg">{text}</p>
         <PlayButton className="mt-7" />
+        <PlayRating className="mt-4" />
       </div>
     </section>
   );

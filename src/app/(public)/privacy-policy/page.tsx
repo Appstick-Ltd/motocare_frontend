@@ -2,7 +2,7 @@ import { getAppContent, cleanAndUnescapeHtml } from "@/lib/supabase/content";
 import { LegalPage } from "@/components/site/LegalPage";
 
 export const metadata = {
-  title: "Privacy Policy | MotoCare",
+  title: "Privacy Policy",
   description: "Official MotoCare Privacy Policy and data protection terms.",
 };
 
@@ -25,19 +25,12 @@ export default async function PrivacyPolicyPage() {
   `;
 
   const cleanHtml = cleanAndUnescapeHtml(rawHtml);
-  const updatedAt = contentData?.created_at
-    ? new Date(contentData.created_at).toLocaleDateString("en-US", {
-        year: "numeric",
-        month: "long",
-        day: "numeric",
-      })
-    : "August 2026";
 
   return (
     <LegalPage
       sign="Official Privacy Policy"
       title={title}
-      updatedAt={updatedAt}
+      updatedAt={contentData?.updated_at}
       version={contentData?.version || 1}
       html={cleanHtml}
     />

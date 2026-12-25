@@ -1,9 +1,9 @@
 "use client";
 
 import Image from "next/image";
-import { Play } from "lucide-react";
+import { Play, Star } from "lucide-react";
 import type { ReactNode } from "react";
-import { PLAY_URL } from "./content";
+import { PLAY, PLAY_URL } from "./content";
 
 export function PlayButton({
   light = false,
@@ -29,6 +29,75 @@ export function PlayButton({
       />
       Get it on Google Play
     </a>
+  );
+}
+
+const FIVE_STARS = Array.from({ length: 5 }, (_, i) => (
+  <Star key={i} className="size-[1em] shrink-0 fill-current" />
+));
+
+/** Five stars, filled as far as the rating on Google Play goes. */
+export function Stars({ className = "" }: { className?: string }) {
+  return (
+    <span aria-hidden className={`relative inline-flex text-[#c3cbdb] ${className}`}>
+      {FIVE_STARS}
+      <span
+        className="absolute inset-y-0 left-0 flex overflow-hidden text-(--amber)"
+        style={{ width: `${Number(PLAY.rating) * 20}%` }}
+      >
+        {FIVE_STARS}
+      </span>
+    </span>
+  );
+}
+
+/** Belongs next to a PlayButton, which says where the reviews are. */
+export function PlayRating({ className = "" }: { className?: string }) {
+  return (
+    <p className={`flex items-center gap-2.5 text-[0.95rem] font-medium ${className}`}>
+      <Stars className="text-lg" />
+      {PLAY.rating} from {PLAY.reviews} reviews
+    </p>
+  );
+}
+
+/** A figure on the drums of a counter, as in the app. */
+export function Counter({
+  value,
+  dark = false,
+  className = "",
+}: {
+  value: string;
+  /** Dark drums, amber behind the point as on an odometer. */
+  dark?: boolean;
+  className?: string;
+}) {
+  const point = value.indexOf(".");
+  return (
+    <span className={`font-display flex gap-1 leading-none ${className}`}>
+      <span className="sr-only">{value}</span>
+      {[...value].map((digit, i) =>
+        i === point ? (
+          <span key={i} aria-hidden className="self-end">
+            .
+          </span>
+        ) : (
+          <span
+            key={i}
+            aria-hidden
+            className={`grid h-[1.24em] w-[0.72em] place-items-center rounded-[0.12em] ${
+              !dark
+                ? "bg-[linear-gradient(#dfe5f1,#fff_50%,#dfe5f1)] text-(--navy)"
+                : i > point
+                  ? "bg-[linear-gradient(#a85f00,#ffb02e_50%,#a85f00)] text-(--navy)"
+                  : "bg-[linear-gradient(#0a1128,#2e4078_50%,#0a1128)] text-white"
+            }`}
+          >
+            {digit}
+          </span>
+        ),
+      )}
+    </span>
   );
 }
 

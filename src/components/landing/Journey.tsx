@@ -11,7 +11,7 @@ import {
 import { useEffect, useRef, useState } from "react";
 import type { City } from "./cityScene";
 import { MOMENTS } from "./content";
-import { DRIVE_ID } from "./goTo";
+import { DRIVE_ID, goTo } from "./goTo";
 import { HOLD, STOPS, kmAt } from "./trip";
 import { Odometer, reading } from "./Odometer";
 import { Phone, PlayButton, Sign } from "./parts";
@@ -42,11 +42,18 @@ function Hero({ still = false }: { still?: boolean }) {
           service, and it works out your mileage, your cost per kilometre and
           when the next service is due.
         </p>
-        <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
+        <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3 md:max-xl:flex-col md:max-xl:items-start">
           <PlayButton />
-          <span className="text-[0.95rem] font-medium text-(--soft) max-md:[@media(max-height:660px)]:hidden">
-            iPhone app coming soon
-          </span>
+          <p className="text-[0.95rem] font-medium text-(--ink) max-md:[@media(max-height:660px)]:hidden">
+            iPhone app coming soon.{" "}
+            <a
+              href="#iphone"
+              onClick={(event) => goTo(event, "#iphone")}
+              className="underline decoration-(--amber) decoration-2 underline-offset-4"
+            >
+              Tell me when
+            </a>
+          </p>
         </div>
       </div>
     </>
@@ -190,9 +197,14 @@ function Drive({ onFail }: { onFail: () => void }) {
           className="absolute inset-0"
           style={{ opacity: heroOpacity, y: heroY, visibility: heroVisibility }}
         >
-          <div className="absolute inset-x-0 -bottom-20 top-0 bg-[linear-gradient(var(--sky)_52%,transparent_70%)] opacity-90 lg:hidden" />
           <div className="landing-wrap relative flex h-full flex-col justify-start pt-24 md:pt-32 lg:justify-center lg:pb-24 lg:pt-16 [@media(max-height:820px)]:pt-20">
-            <Hero />
+            <div className="relative">
+              {/* Keeps the city out of the text, however tall that gets. */}
+              <div className="absolute -inset-x-8 -bottom-20 -top-40 bg-[linear-gradient(0deg,transparent,var(--sky)_7rem)] opacity-90 lg:hidden" />
+              <div className="relative">
+                <Hero />
+              </div>
+            </div>
           </div>
         </motion.div>
         {MOMENTS.map((moment, i) => (

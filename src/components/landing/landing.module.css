@@ -86,6 +86,10 @@ body:has(.root) {
   margin-top: 0;
 }
 
+.root :global(.html-content-view) > img:first-child {
+  margin-bottom: 1.25rem;
+}
+
 /* Moto AI: the instruments wake up as when the ignition is switched on. */
 .roll {
   animation: roll 2.2s cubic-bezier(0.25, 0.8, 0.2, 1) both;

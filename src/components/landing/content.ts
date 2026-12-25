@@ -1,5 +1,16 @@
 export const PLAY_URL =
   "https://play.google.com/store/apps/details?id=com.appstick.motocare.motocare";
+/**
+ * What Google Play shows, checked on 25 December 2026; to be updated here by hand.
+ * The rating is per country, so visitors elsewhere may not see one on Google Play.
+ */
+export const PLAY = { rating: "5.0", reviews: 14, downloads: "100+" };
+/** From a public review of 25 September 2026. */
+export const REVIEW = {
+  text: "I can easily track fuel, mileage, maintenance and expenses in one place.",
+  author: "Motiur R.",
+};
+
 export const EMAIL = "motocare@appstick.com.bd";
 export const WHATSAPP = "https://wa.me/8801404049797";
 
@@ -8,6 +19,7 @@ export const NAV = [
   { href: "#vehicles", label: "Vehicles" },
   { href: "#service-history", label: "Service history" },
   { href: "#how-it-works", label: "How it works" },
+  { href: "#price", label: "Price" },
   { href: "/blog", label: "Guides" },
 ];
 
@@ -101,6 +113,13 @@ export const STEPS = [
   { title: "Add your vehicle", text: "Pick the type and model, then enter today’s odometer reading." },
   { title: "Set your reminders", text: "Choose a distance, a date or both for services and papers." },
   { title: "Log as you go", text: "Add each fill-up and repair. Your costs and mileage stay up to date." },
+];
+
+/** Prices of the subscriptions on Google Play in the United States, in dollars. */
+export const PLANS = [
+  { name: "Free", text: "With ads", price: 0 },
+  { name: "Premium", text: "A month without ads", price: 0.99 },
+  { name: "Premium", text: "A year without ads", price: 9.99 },
 ];
 
 export const GUIDES = [

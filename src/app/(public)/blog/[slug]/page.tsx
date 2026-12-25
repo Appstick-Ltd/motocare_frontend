@@ -29,14 +29,14 @@ export async function generateMetadata({
 
   if (!post) {
     return {
-      title: "Article Not Found | MotoCare",
+      title: "Article Not Found",
     };
   }
 
   const siteUrl = process.env.NEXT_PUBLIC_APP_URL || "https://motocare.appstick.com.bd";
 
   return {
-    title: `${post.title} | MotoCare Guide`,
+    title: post.title,
     description: post.excerpt,
     keywords: post.keywords,
     alternates: {

@@ -4,6 +4,7 @@ import { AnimatePresence, motion, useInView } from "framer-motion";
 import { useRef, useState } from "react";
 import { AI_QUESTIONS } from "./content";
 import styles from "./landing.module.css";
+import { NotifyForm } from "./NotifyForm";
 import { PlayButton, Sign } from "./parts";
 
 /** Two drums of an odometer that run through their digits and stop at "AI". */
@@ -148,10 +149,11 @@ export function MotoAi() {
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-x-6 gap-y-3 lg:col-span-2">
+        <div>
           <PlayButton light />
-          <span className="text-[#c9d1e6]">Install MotoCare now and get Moto AI with the update.</span>
+          <p className="mt-3 text-[#c9d1e6]">Install MotoCare now and get Moto AI with the update.</p>
         </div>
+        <NotifyForm dark topic="moto_ai" className="w-full max-w-[30rem] lg:mx-auto" />
       </div>
     </section>
   );

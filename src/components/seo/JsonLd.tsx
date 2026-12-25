@@ -18,7 +18,7 @@ export const motocareSoftwareAppSchema = {
   "@type": "SoftwareApplication",
   name: "MotoCare",
   alternateName: "MotoCare Vehicle Maintenance & Fuel Tracker",
-  operatingSystem: "Android, iOS",
+  operatingSystem: "Android",
   applicationCategory: "UtilityApplication",
   applicationSubCategory: "Vehicle Management, Fuel & Mileage Tracker",
   description:

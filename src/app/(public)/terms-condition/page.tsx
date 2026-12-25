@@ -2,7 +2,7 @@ import { getAppContent, cleanAndUnescapeHtml } from "@/lib/supabase/content";
 import { LegalPage } from "@/components/site/LegalPage";
 
 export const metadata = {
-  title: "Terms & Conditions | MotoCare",
+  title: "Terms & Conditions",
   description: "MotoCare Terms and Conditions of service.",
 };
 
@@ -29,19 +29,12 @@ export default async function TermsConditionPage() {
   `;
 
   const cleanHtml = cleanAndUnescapeHtml(rawHtml);
-  const updatedAt = contentData?.created_at
-    ? new Date(contentData.created_at).toLocaleDateString("en-US", {
-        year: "numeric",
-        month: "long",
-        day: "numeric",
-      })
-    : "August 2026";
 
   return (
     <LegalPage
       sign="Terms of Service"
       title={title}
-      updatedAt={updatedAt}
+      updatedAt={contentData?.updated_at}
       version={contentData?.version || 1}
       html={cleanHtml}
     />
